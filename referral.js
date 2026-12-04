@@ -19,12 +19,14 @@
   if (!sb) return;
 
   var code = null;
-  try { code = localStorage.getItem(KEY); } catch (e) { return; }
-  if (!code) return;
+  try { code = localStorage.getItem(KEY); } catch (e) { /* storage blocked: the signup metadata may still carry it */ }
 
   sb.auth.getSession().then(function (r) {
     if (!r.data || !r.data.session) return;            /* not signed in yet: try again on the next page */
-    return sb.rpc('claim_referral', { p_code: code }).then(function () {
+    var meta = (r.data.session.user && r.data.session.user.user_metadata) || {};
+    var c = code || (typeof meta.ref_code === 'string' && /^[a-z0-9]{4,32}$/i.test(meta.ref_code) ? meta.ref_code.toLowerCase() : null);
+    if (!c) return;
+    return sb.rpc('claim_referral', { p_code: c }).then(function () {
       try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
     });
   }).catch(function () { /* ignore: never block the page */ });
