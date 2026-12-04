@@ -95,6 +95,7 @@
   }
   async function signOut() {
     try { await sb.auth.signOut(); } catch (e) { /* ignore */ }
+    try { localStorage.removeItem('mt_country'); localStorage.removeItem('mt_currency'); } catch (e) { /* ignore */ }
     window.location.replace('login');
   }
 
@@ -179,7 +180,7 @@
     const q = function (p) { return p.then(function (r) { if (r.error) { console.warn('MeloTutor:', r.error.message); $('dataBanner').textContent = 'Some data could not be loaded. Pull down to refresh and try again.'; $('dataBanner').hidden = false; } return r; }, function (e) { console.warn(e); return { data: null }; }); };
 
     const r = await Promise.all([
-      q(sb.from('profiles').select('full_name,username,email,phone,country,created_at').eq('id', uid).maybeSingle()),
+      q(sb.from('profiles').select('full_name,username,email,phone,country,country_code,created_at').eq('id', uid).maybeSingle()),
       q(sb.from('tutor_earnings').select('id,amount_kes,status,note,created_at').eq('tutor_id', uid).order('created_at', { ascending: false })),
       loadSessions(uid),
       q(sb.from('withdrawals').select('id,amount_kes,method,status,reference,created_at').eq('tutor_id', uid).order('created_at', { ascending: false })),
@@ -225,7 +226,74 @@
   }
 
   /* ---------- render ---------- */
+  /* ---------- country chip + one-time prompt ---------- */
+  function renderCountry() {
+    const C = window.MT_COUNTRY;
+    const chip = $('countryChip');
+    if (!C || !chip) return;
+    const p = D.profile || {};
+    const code = C.norm(p.country_code || C.saved());
+    if (code) {
+      C.save(code);
+      chip.innerHTML = C.flagImg(code, 20) + '<span>' + esc(code) + ' · ' + esc(C.currencyFor(code)) + '</span>';
+      chip.title = C.name(code);
+      chip.hidden = false;
+      $('countryModal').hidden = true;
+      return;
+    }
+    chip.hidden = true;
+    const sel = $('cmSelect');
+    if (!sel.options.length) sel.innerHTML = C.optionsHtml('', 'Select your country');
+    $('countryModal').hidden = false;
+  }
+  (function wireCountry() {
+    const btn = $('cmSave');
+    if (!btn) return;
+    btn.addEventListener('click', async function () {
+      const C = window.MT_COUNTRY;
+      const msg = $('cmMsg');
+      const code = C.norm($('cmSelect').value);
+      msg.hidden = true;
+      if (!code) { msg.textContent = 'Please choose your country.'; msg.hidden = false; return; }
+      btn.disabled = true;
+      try {
+        await C.setMine(sb, code);
+        D.profile = D.profile || {};
+        D.profile.country_code = code;
+        renderCountry();
+        renderProfile();
+      } catch (e) {
+        msg.textContent = (e && e.message) || 'Could not save your country. Try again.';
+        msg.hidden = false;
+      }
+      btn.disabled = false;
+    });
+  })();
+
+  function renderHero() {
+    const el = $('hero');
+    if (!el) return;
+    const first = titleCase(String(name).trim().split(/\s+/)[0]) || 'there';
+    const hr = new Date().getHours();
+    const greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+    const p = D.prog;
+    const nx = p && p.next;
+    const ratio = !p ? 0 : nx ? Math.min(nx.min_sessions ? p.sessions / nx.min_sessions : 1, nx.min_weeks ? p.weeks / nx.min_weeks : 1) : 1;
+    const pct = Math.round(Math.max(0, Math.min(1, ratio)) * 100);
+    const upcoming = D.sessions.filter(function (s) { const e = effStatus(s); return e === 'upcoming' || e === 'live' || e === 'awaiting'; }).length;
+    const line = !p ? 'Your level and progress will show here once you start teaching.'
+      : nx ? 'You are ' + pct + '% of the way to ' + nx.name + '. Keep teaching to unlock +' + Number(nx.bonus_pct) + '% on every session.'
+      : 'You are at the top level. Thank you for teaching with MeloTutor.';
+    el.hidden = false;
+    el.innerHTML = '<div class="hero-t"><h2>' + esc(greet) + ', ' + esc(first) + '</h2><p>' + esc(line) + '</p>' +
+      '<div class="hero-m">' + upcoming + (upcoming === 1 ? ' upcoming session' : ' upcoming sessions') + '</div>' +
+      '<a class="btn btn-gold" href="#' + (p ? 'progress' : 'sessions') + '">' + (p ? 'View my progress' : 'View sessions') + '</a></div>' +
+      (p ? '<div class="ring" style="--v:' + pct + '"><b>' + pct + '%</b><span>' + (nx ? 'to ' + esc(nx.name) : 'top level') + '</span></div>' : '');
+  }
+
   function render() {
+    renderCountry();
+    renderHero();
     const first = String(name).trim().split(/\s+/)[0];
     $('avatar').textContent = (first[0] || 'T').toUpperCase();
 
@@ -481,27 +549,12 @@
     if (!cv || !cv.getContext) return;
     const c = cv.getContext('2d');
     const W = cv.width, H = cv.height;
-    const gold = '#f4d58d', amber = '#e9a23b';
-    const sans = "'Space Grotesk', 'Inter', system-ui, sans-serif";
+    const navy = '#14213d', gold = '#b08a2e', gold2 = '#d9bb6a', mut = '#667085';
+    const sans = "Inter, system-ui, sans-serif";
+    const serif = "'Cormorant Garamond', Georgia, serif";
+    const script = "'Pinyon Script', 'Brush Script MT', cursive";
 
-    const bg = c.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, '#0b0f17'); bg.addColorStop(1, '#121a28');
-    c.fillStyle = bg; c.fillRect(0, 0, W, H);
-    let g = c.createRadialGradient(180, 140, 0, 180, 140, 760);
-    g.addColorStop(0, 'rgba(233,162,59,.34)'); g.addColorStop(1, 'rgba(233,162,59,0)');
-    c.fillStyle = g; c.fillRect(0, 0, W, H);
-    g = c.createRadialGradient(W - 140, H - 120, 0, W - 140, H - 120, 700);
-    g.addColorStop(0, 'rgba(47,181,163,.26)'); g.addColorStop(1, 'rgba(47,181,163,0)');
-    c.fillStyle = g; c.fillRect(0, 0, W, H);
-
-    function frame(inset, width, alpha, radius) {
-      c.strokeStyle = 'rgba(244,213,141,' + alpha + ')'; c.lineWidth = width;
-      c.beginPath();
-      if (c.roundRect) c.roundRect(inset, inset, W - inset * 2, H - inset * 2, radius); else c.rect(inset, inset, W - inset * 2, H - inset * 2);
-      c.stroke();
-    }
-    frame(44, 3, 0.9, 36); frame(66, 1.5, 0.45, 26);
-
+    c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
     c.textAlign = 'center'; c.textBaseline = 'alphabetic';
     function text(t, x, y, font, color, spacing) {
       c.font = font; c.fillStyle = color;
@@ -509,39 +562,72 @@
       c.fillText(t, x, y);
       if ('letterSpacing' in c) c.letterSpacing = '0px';
     }
-    text('MELOTUTOR', W / 2, 190, '600 30px ' + sans, amber, 10);
-    text('Certificate of Recognition', W / 2, 300, '600 84px ' + sans, gold, 0);
-    text('This certifies that', W / 2, 400, '400 32px ' + sans, '#aab2bf', 1);
+    /* watermark */
+    text('M', W / 2, H * 0.78, '700 ' + Math.round(W * 0.34) + 'px ' + serif, 'rgba(20,33,61,.035)', 0);
+    /* borders */
+    c.strokeStyle = navy; c.lineWidth = 6; c.strokeRect(35, 35, W - 70, H - 70);
+    c.strokeStyle = gold; c.lineWidth = 2; c.strokeRect(50, 50, W - 100, H - 100);
+    /* diamond corners */
+    [[35, 35], [W - 35, 35], [35, H - 35], [W - 35, H - 35]].forEach(function (p) {
+      c.save(); c.translate(p[0], p[1]); c.rotate(Math.PI / 4);
+      c.fillStyle = '#fff'; c.fillRect(-48, -48, 96, 96);
+      c.strokeStyle = gold; c.lineWidth = 3; c.strokeRect(-48, -48, 96, 96); c.restore();
+    });
+    /* white mask so only the inner halves of the corner diamonds show */
+    c.fillStyle = '#fff'; c.fillRect(0, 0, 34, H); c.fillRect(W - 34, 0, 34, H); c.fillRect(0, 0, W, 34); c.fillRect(0, H - 34, W, 34);
+    c.strokeStyle = navy; c.lineWidth = 6; c.strokeRect(35, 35, W - 70, H - 70);
+    c.strokeStyle = gold; c.lineWidth = 2; c.strokeRect(50, 50, W - 100, H - 100);
+
+    /* brand */
+    c.fillStyle = navy; c.beginPath(); c.arc(W / 2 - 128, 150, 28, 0, Math.PI * 2); c.fill();
+    text('★', W / 2 - 128, 160, '700 28px ' + sans, gold2, 0);
+    c.textAlign = 'left'; text('MELOTUTOR', W / 2 - 88, 160, '700 30px ' + sans, navy, 8); c.textAlign = 'center';
+
+    text('CERTIFICATE', W / 2, 290, '600 100px ' + serif, navy, 5);
+    text('OF PROFESSIONAL COMPETENCE', W / 2, 345, '600 20px ' + sans, gold, 9);
+    const rl = c.createLinearGradient(W / 2 - 160, 0, W / 2 + 160, 0);
+    rl.addColorStop(0, 'rgba(176,138,46,0)'); rl.addColorStop(.5, gold); rl.addColorStop(1, 'rgba(176,138,46,0)');
+    c.fillStyle = rl; c.fillRect(W / 2 - 160, 385, 320, 3);
+
+    text('This is to certify that', W / 2, 455, 'italic 500 34px ' + serif, mut, 0);
 
     const nm = titleCase(name) || 'Tutor';
     let size = 130;
-    c.font = '700 ' + size + 'px ' + sans;
-    while (c.measureText(nm).width > W - 340 && size > 40) { size -= 4; c.font = '700 ' + size + 'px ' + sans; }
-    text(nm, W / 2, 560, '700 ' + size + 'px ' + sans, '#ffffff', 0);
+    c.font = '400 ' + size + 'px ' + script;
+    while (c.measureText(nm).width > W - 420 && size > 50) { size -= 4; c.font = '400 ' + size + 'px ' + script; }
+    text(nm, W / 2, 600, '400 ' + size + 'px ' + script, navy, 0);
+    const nw = Math.min(c.measureText(nm).width + 90, W - 300);
+    c.fillStyle = gold2; c.fillRect(W / 2 - nw / 2, 625, nw, 2);
 
-    const line = c.createLinearGradient(W / 2 - 420, 0, W / 2 + 420, 0);
-    line.addColorStop(0, 'rgba(244,213,141,0)'); line.addColorStop(.5, 'rgba(244,213,141,1)'); line.addColorStop(1, 'rgba(244,213,141,0)');
-    c.fillStyle = line; c.fillRect(W / 2 - 420, 600, 840, 3);
-
-    text('is a certified Swahili tutor with MeloTutor,', W / 2, 690, '400 36px ' + sans, '#dfe3ea', 0);
-    text('having met the standards to teach Swahili to learners around the world.', W / 2, 744, '400 36px ' + sans, '#dfe3ea', 0);
+    text('has successfully completed the MeloTutor assessment and certification process', W / 2, 700, '400 27px ' + sans, '#344054', 0);
+    c.font = '400 27px ' + sans;
+    const a = 'and is recognised as a ', b = 'Certified Swahili Tutor', z = ', qualified to deliver one-to-one instruction';
+    const wa = c.measureText(a).width; c.font = '700 27px ' + sans; const wb = c.measureText(b).width; c.font = '400 27px ' + sans; const wz = c.measureText(z).width;
+    let x = W / 2 - (wa + wb + wz) / 2; c.textAlign = 'left';
+    text(a, x, 745, '400 27px ' + sans, '#344054', 0); x += wa;
+    text(b, x, 745, '700 27px ' + sans, navy, 0); x += wb;
+    text(z, x, 745, '400 27px ' + sans, '#344054', 0); c.textAlign = 'center';
+    text('across the MeloTutor network.', W / 2, 790, '400 27px ' + sans, '#344054', 0);
 
     /* seal */
     const sx = W / 2, sy = 905;
-    const sg = c.createLinearGradient(sx - 70, sy - 70, sx + 70, sy + 70);
-    sg.addColorStop(0, '#ffe3a6'); sg.addColorStop(.6, amber); sg.addColorStop(1, '#c9731f');
-    c.fillStyle = sg; c.beginPath(); c.arc(sx, sy, 70, 0, Math.PI * 2); c.fill();
-    c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 3; c.beginPath(); c.arc(sx, sy, 58, 0, Math.PI * 2); c.stroke();
-    text('M', sx, sy + 24, '700 70px ' + sans, '#1b1206', 0);
+    const sg = c.createRadialGradient(sx - 20, sy - 25, 4, sx, sy, 78);
+    sg.addColorStop(0, '#f3dc92'); sg.addColorStop(1, gold);
+    c.fillStyle = sg; c.beginPath(); c.arc(sx, sy, 76, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 2; c.setLineDash([6, 5]); c.beginPath(); c.arc(sx, sy, 64, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+    text('★', sx, sy - 6, '700 36px ' + sans, '#fff', 0);
+    text('CERTIFIED', sx, sy + 20, '700 13px ' + sans, '#fff', 3);
+    text('TUTOR', sx, sy + 38, '700 13px ' + sans, '#fff', 3);
 
-    c.textAlign = 'left';
-    text('CERTIFICATE NO.', 150, 880, '600 22px ' + sans, '#8e97a6', 4);
-    text(certNumber(), 150, 930, '600 40px ' + sans, gold, 2);
-    c.textAlign = 'right';
-    text('DATE ISSUED', W - 150, 880, '600 22px ' + sans, '#8e97a6', 4);
-    text(certDate(), W - 150, 930, '600 40px ' + sans, gold, 0);
-    c.textAlign = 'center';
-    text('melotutor.site', W / 2, 1040, '500 24px ' + sans, '#6f7888', 3);
+    /* signatures */
+    [[230, 'A. Mwangi', 'Authorised Academic Officer', 'Academic Director'], [W - 230, 'R. Otieno', 'Certification Registrar', 'MeloTutor Certification']].forEach(function (s) {
+      text(s[1], s[0], 905, '400 52px ' + script, navy, 0);
+      c.fillStyle = navy; c.fillRect(s[0] - 150, 920, 300, 2);
+      text(s[2], s[0], 950, '600 20px ' + sans, navy, 0);
+      text(s[3], s[0], 977, '400 18px ' + sans, mut, 0);
+    });
+
+    text('Issued ' + certDate() + '   ·   Certificate No. ' + certNumber() + '   ·   Verify at melotutor.site/verify', W / 2, 1040, '500 19px ' + sans, mut, 1);
   }
 
   function renderCert() {
@@ -550,6 +636,9 @@
     }).join('') : '<div class="empty">Certificates you submit for review will be listed here.</div>';
     drawCertificate();
     /* draw again once the page fonts are ready, so the name uses the right typeface */
+    if (document.fonts && document.fonts.load) {
+      Promise.all([document.fonts.load("400 40px 'Pinyon Script'"), document.fonts.load("600 40px 'Cormorant Garamond'"), document.fonts.load('400 20px Inter'), document.fonts.load('700 20px Inter')]).then(drawCertificate, drawCertificate);
+    }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCertificate);
   }
 
@@ -565,13 +654,13 @@
       ['Name', titleCase(name) || '—'],
       ['Username', p.username ? '@' + p.username : '—'],
       ['Phone', p.phone || '—'],
-      ['Country', p.country || '—'],
+      ['Country', (function () { const C = window.MT_COUNTRY; const c = C && C.norm(p.country_code); return c ? { html: C.flagImg(c, 18) + ' ' + esc(C.name(c)) } : (p.country || '—'); })()],
       ['Email', maskEmail(p.email || user.email)],
       ['Specialty', (D.app && D.app.specialty) || '—'],
       ['Member since', since ? dateStr(since) : '—'],
       ['Status', 'Certified tutor']
     ];
-    $('profBox').innerHTML = rows.map(function (r) { return '<div><span>' + r[0] + '</span><b>' + esc(r[1]) + '</b></div>'; }).join('');
+    $('profBox').innerHTML = rows.map(function (r) { return '<div><span>' + r[0] + '</span><b>' + (r[1] && r[1].html ? r[1].html : esc(r[1])) + '</b></div>'; }).join('');
   }
 
   /* ---------- reservation requests (what the tutor applied for on the home page) ---------- */
