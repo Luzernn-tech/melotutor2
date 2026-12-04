@@ -8,7 +8,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="dashboard.css">
 <link rel="stylesheet" href="glass.css">
@@ -66,6 +66,7 @@
         <p class="sub" id="pageSub"></p>
       </div>
       <div class="top-actions">
+        <div class="country-chip" id="countryChip" hidden></div>
         <div class="bell-wrap">
           <button class="bell" id="bellBtn" type="button" aria-label="Notifications" aria-expanded="false">
             <svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg>
@@ -82,6 +83,7 @@
 
     <!-- OVERVIEW -->
     <section class="view" id="v-overview">
+      <div class="hero" id="hero" hidden></div>
       <div class="stats">
         <div class="stat gold"><div class="label">Available balance</div><strong id="sAvail">KSh 0</strong><small>Ready to withdraw</small></div>
         <div class="stat"><div class="label">Earned this month</div><strong id="sMonth">KSh 0</strong><small>Cleared earnings</small></div>
@@ -338,7 +340,17 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <div class="nav-scrim" id="navScrim" hidden></div>
+<div class="cmodal" id="countryModal" hidden role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+  <div class="cmodal-card">
+    <h2 id="cmTitle">Choose your country</h2>
+    <p>This sets your flag and your currency. You can only set it once, so pick carefully.</p>
+    <select id="cmSelect"></select>
+    <div class="cmodal-msg" id="cmMsg" hidden></div>
+    <button class="btn" id="cmSave" type="button">Save country</button>
+  </div>
+</div>
 <script src="config.js"></script>
+<script src="countries.js"></script>
 <script src="referral.js"></script>
 <script src="dashboard.js"></script>
 </body>
