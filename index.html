@@ -13,6 +13,7 @@
 
 <link rel="stylesheet" href="style.css">
 <script src="urls.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -185,18 +186,23 @@
         <div style="font-size:12px;color:#4ade80;font-weight:700">✓ Official digital &amp; printable credential</div>
       </div>
       <div class="cert-preview-frame">
-        <div class="cert-badge-top">★</div>
-        <div style="font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:#8c6d33;font-weight:800">MeloTutor International Academy</div>
-        <div style="font-size:18px;font-weight:800;color:#1c1710;margin:4px 0;font-family:Georgia,serif">Certificate of Professional Competence</div>
-        <div style="font-size:10.5px;color:#665c48;font-style:italic;margin-bottom:8px">This is proudly presented to</div>
-        <div><span class="cert-recipient-slot" id="certRenderName">Baraka Juma</span></div>
-        <p style="font-size:10.5px;color:#554c3d;max-width:340px;margin:8px auto;line-height:1.5">For successful completion of the MeloTutor Swahili teaching assessment and programme requirements.</p>
-        <div style="font-size:9.5px;font-weight:700;color:#443b2d;margin-top:6px">"MELOTUTOR COURSE CERTIFICATE" · <span id="certYearSpan">2026</span></div>
-        <div class="cert-sig-row">
-          <div><div class="cert-sig-line"></div><strong>Authorised Academic Officer</strong><br>Academic Director</div>
-          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#d4af37,#8c6d33);color:#fff;font-size:14px;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,0.2)">MT</div>
-          <div><div class="cert-sig-line"></div><strong>Certification Registrar</strong><br>Certification Registrar</div>
+        <div class="pc-wm">M</div><div class="pc-b1"></div><div class="pc-b2"></div>
+        <i class="pc-corner pc-c1"></i><i class="pc-corner pc-c2"></i><i class="pc-corner pc-c3"></i><i class="pc-corner pc-c4"></i>
+        <div class="pc-in">
+          <div class="pc-brand"><span class="pc-mark">★</span>MELOTUTOR</div>
+          <div class="pc-title">Certificate</div>
+          <div class="pc-sub">of Professional Competence</div>
+          <div class="pc-rule"></div>
+          <div class="pc-pre">This is to certify that</div>
+          <div class="pc-name" id="certRenderName">Baraka Juma</div>
+          <p class="pc-txt">has successfully completed the MeloTutor assessment and certification process and is recognised as a <b>Certified Swahili Tutor</b>.</p>
+          <div class="pc-foot">
+            <div class="pc-sig"><div class="pc-s">A. Mwangi</div><div class="pc-l"><strong>Authorised Academic Officer</strong>Academic Director</div></div>
+            <div class="pc-seal"><span>★<br>Certified<br>Tutor</span></div>
+            <div class="pc-sig"><div class="pc-s">R. Otieno</div><div class="pc-l"><strong>Certification Registrar</strong>MeloTutor Certification</div></div>
+          </div>
         </div>
+        <div class="pc-meta">Sample preview · <span id="certYearSpan">2026</span> · Verify at melotutor.site/verify</div>
       </div>
     </div>
   </section>
@@ -237,9 +243,9 @@
     <div class="onboard-grid">
       <div class="card fee-box">
         <div class="eyebrow">Tutor certification</div>
-        <div class="fee-price" id="feePriceDisplay">$1.00 <span style="font-size:13px;font-weight:500;color:var(--muted)">certificate fee</span></div>
+        <div class="fee-price" id="feePriceDisplay">KSh 200 <span style="font-size:13px;font-weight:500;color:var(--muted)">certificate fee</span></div>
         <span class="fee-hint" id="currencyHintArea">Prefer local currency? <button type="button" id="hintSwitchBtn">Switch to KES / TZS</button></span>
-        <p style="font-size:13px;color:var(--muted);margin-top:10px">The nominal $1 USD fee covers secure identity verification, platform credential generation, and instant anti-spam routing so only verified, dedicated instructors connect with global students.</p>
+        <p style="font-size:13px;color:var(--muted);margin-top:10px">The small one-time certificate fee covers secure identity verification, platform credential generation, and instant anti-spam routing so only verified, dedicated instructors connect with global students.</p>
         <div class="fee-list">
           <div><span>✓</span> Official MeloTutor Teaching Certificate</div>
           <div><span>✓</span> Priority access to global learner requests</div>
@@ -450,7 +456,7 @@
     </details>
     <details class="acc">
       <summary>What does the tutor certificate fee cover?</summary>
-      <div class="acc-body">The nominal $1 USD fee covers secure identity verification, platform credential generation, and instant anti-spam routing so only verified, dedicated instructors connect with global students.</div>
+      <div class="acc-body">The small one-time certificate fee covers secure identity verification, platform credential generation, and instant anti-spam routing so only verified, dedicated instructors connect with global students.</div>
     </details>
     <details class="acc">
       <summary>How and when do tutors get paid?</summary>
@@ -506,6 +512,7 @@
 <!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
+<script src="countries.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
