@@ -1,294 +1,259 @@
-/* MeloTutor — authentication for signup and login. */
-(function () {
-  /* ---------- SUPABASE ---------- */
-  var SUPABASE_URL = 'https://eyyfphdmtihmhzabnamv.supabase.co';
-  var SUPABASE_ANON_KEY = 'sb_publishable_iFPU8j_Vru0q6Nshp92_Yg_ENP1HcGI';
-  var sb = window.sb || window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b10">
+<meta name="description" content="Create your MeloTutor tutor account.">
 
-  var MIN_PASSWORD = 6;
-  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  var USERNAME_RE = /^[A-Za-z0-9_]{3,24}$/;
+<title>Create Account | MeloTutor</title>
 
-  function $(s) { return document.querySelector(s); }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  function setMsg(text, kind) {
-    var el = $('#authMessage');
-    if (!el) return;
-    el.textContent = text || '';
-    el.className = 'msg' + (kind ? ' ' + kind : '');
-  }
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-  function setBusy(busy) {
-    ['#signupBtn', '#loginBtn', '#googleBtn'].forEach(function (id) {
-      var b = $(id);
-      if (b) b.disabled = busy;
-    });
-  }
+<link rel="stylesheet" href="Auth.css">
+<script src="urls.js"></script>
+</head>
 
-  /* Folder this page lives in, so redirects work on any host or subfolder. */
-  function baseUrl() {
-    return location.origin + location.pathname.replace(/[^/]*$/, '');
-  }
+<body>
 
-  /* Where to go after logging in. */
-  var ALLOWED_NEXT = ['index', 'dashboard', 'certification'];
+<div class="shell">
 
-  function nextUrl() {
-    var next = (new URLSearchParams(window.location.search).get('next') || '').replace(/\.html$/, '');
-    if (next === 'index') return '/';
-    return ALLOWED_NEXT.indexOf(next) !== -1 ? next : 'dashboard';
-  }
+  <!-- LEFT: WELCOME + STEPS -->
+  <section class="panel-left">
 
-  /* Check username through secure Supabase RPC.
-     Does not expose profile records to anonymous visitors. */
-  async function isUsernameTaken(username) {
-    var res = await sb.rpc('is_username_taken', {
-      p_username: username
-    });
+    <a class="brand" href="/">
+      <span class="brand-mark">M</span>
+      <span class="brand-name">MeloTutor</span>
+    </a>
 
-    if (res.error) throw res.error;
-    return res.data === true;
-  }
+    <div class="hero">
 
-  /* Generate a unique fallback username for Google OAuth signups. */
-  async function generateUniqueUsername(user) {
-    var meta = user.user_metadata || {};
-    var raw = (meta.preferred_username || meta.full_name || meta.name || (user.email || 'tutor').split('@')[0])
-      .toLowerCase()
-      .replace(/[^a-z0-9_]/g, '')
-      .slice(0, 18);
+      <div class="pill">
+        <i></i>
+        Join the tutor network
+      </div>
 
-    if (raw.length < 3) raw = 'tutor_' + raw;
+      <h1>Start your teaching journey.</h1>
 
-    var candidate = raw;
+      <p>
+        Follow three simple steps to set up your tutor account.
+      </p>
 
-    for (var i = 0; i < 6; i++) {
-      var taken = await isUsernameTaken(candidate);
-      if (!taken) return candidate;
+    </div>
 
-      var suffix = Math.floor(100 + Math.random() * 9000);
-      candidate = raw.slice(0, 19) + '_' + suffix;
-    }
+    <div class="steps" aria-label="Setup steps">
 
-    return 'tutor_' + Date.now().toString().slice(-8);
-  }
+      <div class="step on">
+        <b>1</b>
+        Create your account
+      </div>
 
-  /* Ensure Google OAuth users have a profile row with a unique username. */
-  async function ensureOAuthProfile(session) {
-    if (!session || !session.user) return;
+      <div class="step">
+        <b>2</b>
+        Submit your tutor application
+      </div>
 
-    var user = session.user;
+      <div class="step">
+        <b>3</b>
+        Choose your certificate pathway
+      </div>
 
-    var existing = await sb
-      .from('profiles')
-      .select('id, username')
-      .eq('id', user.id)
-      .maybeSingle();
+    </div>
 
-    if (existing.data && existing.data.username) return;
+  </section>
 
-    var meta = user.user_metadata || {};
-    var fullName = (meta.full_name || meta.name || '').trim();
-    var username = await generateUniqueUsername(user);
 
-    var profileResult = await sb.from('profiles').upsert(
-      {
-        id: user.id,
-        full_name: fullName || username,
-        username: username,
-        email: (user.email || '').toLowerCase()
-      },
-      { onConflict: 'id' }
-    );
+  <!-- RIGHT: REGISTRATION FORM -->
+  <section class="panel-right">
 
-    if (profileResult.error) throw profileResult.error;
-  }
+    <div class="form-wrap">
 
-  /* Already signed in (or returning from Google OAuth)? Ensure profile & redirect. */
-  sb.auth.getSession().then(async function (r) {
-    if (r.data && r.data.session) {
-      try {
-        await ensureOAuthProfile(r.data.session);
-      } catch (e) {
-        console.warn('Profile sync notice:', e.message);
-      }
+      <div class="form-head">
 
-      var isSignupPage = Boolean($('#signupForm'));
-      var dest = isSignupPage && !new URLSearchParams(window.location.search).get('next')
-        ? 'certification?welcome=1'
-        : nextUrl();
+        <h2>Create your account</h2>
 
-      window.location.replace(dest);
-    }
-  });
+        <p>Set up your MeloTutor account to get started.</p>
 
-  /* ---------- SHOW / HIDE PASSWORD ---------- */
-  var toggle = $('#togglePw');
+      </div>
 
-  if (toggle) {
-    toggle.addEventListener('click', function () {
-      var input = $('#authPassword');
-      var show = input.type === 'password';
 
-      input.type = show ? 'text' : 'password';
-      toggle.textContent = show ? 'Hide' : 'Show';
-      toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
-    });
-  }
+      <form id="signupForm" novalidate>
 
-  /* ---------- SIGN UP (email + password + unique username) ---------- */
-  var signupForm = $('#signupForm');
+        <!-- FULL LEGAL NAME -->
+        <div class="field">
 
-  if (signupForm) {
-    signupForm.addEventListener('submit', async function (e) {
-      e.preventDefault();
+          <label for="authName">Full legal name</label>
 
-      var name = $('#authName').value.trim();
-      var username = ($('#authUsername') ? $('#authUsername').value.trim().toLowerCase() : '');
-      var email = $('#authEmail').value.trim().toLowerCase();
-      var password = $('#authPassword').value;
+          <input
+            id="authName"
+            name="full_name"
+            type="text"
+            autocomplete="name"
+            placeholder="e.g. Baraka Juma Mwinyi"
+            required
+          >
 
-      if (!name || name.split(/\s+/).length < 2) {
-        setMsg('Please enter at least two names for your full legal name.', 'error');
-        return;
-      }
+          <div class="hint">
+            Enter at least two names.
+          </div>
 
-      if (!USERNAME_RE.test(username)) {
-        setMsg('Username must be 3–24 characters using letters, numbers, or underscores only.', 'error');
-        return;
-      }
+        </div>
 
-      if (!EMAIL_RE.test(email)) {
-        setMsg('Please enter a valid email address.', 'error');
-        return;
-      }
 
-      if (password.length < MIN_PASSWORD) {
-        setMsg('Your password must be at least ' + MIN_PASSWORD + ' characters.', 'error');
-        return;
-      }
+        <!-- USERNAME -->
+        <div class="field">
 
-      setBusy(true);
+          <label for="authUsername">Username</label>
 
-      try {
-        var taken = await isUsernameTaken(username);
+          <input
+            id="authUsername"
+            name="username"
+            type="text"
+            autocomplete="username"
+            placeholder="e.g. barakajuma"
+            minlength="3"
+            maxlength="24"
+            pattern="[A-Za-z0-9_]{3,24}"
+            autocapitalize="none"
+            spellcheck="false"
+            required
+          >
 
-        if (taken) {
-          setMsg('That username is already taken. Please choose another one.', 'error');
-          setBusy(false);
-          return;
-        }
+          <div class="hint">
+            3–24 characters. Letters, numbers and underscores only.
+          </div>
 
-        var result = await sb.auth.signUp({
-          email: email,
-          password: password,
-          options: {
-            data: {
-              full_name: name,
-              username: username
-            },
-            emailRedirectTo: baseUrl() + 'login'
-          }
-        });
+        </div>
 
-        if (result.error) throw result.error;
 
-        /* Email confirmation is enabled: no session until they confirm. */
-        if (!result.data.session) {
-          setMsg('Account created. Check your email to confirm your address, then log in.', 'ok');
-          signupForm.reset();
-          return;
-        }
+        <!-- COUNTRY -->
+        <div class="field">
 
-        /* Profile creation is handled by the database auth trigger. */
-        window.location.href = 'certification?welcome=1';
+          <label for="authCountry">Country</label>
 
-      } catch (err) {
-        setMsg(err.message || 'Unable to create your account. Please try again.', 'error');
-      } finally {
-        setBusy(false);
-      }
-    });
-  }
+          <select id="authCountry" name="country_code" required>
+            <option value="">Select your country</option>
+          </select>
 
-  /* ---------- LOG IN (email + password) ---------- */
-  var loginForm = $('#loginForm');
+          <div class="hint">
+            Sets your flag and currency (KSh for Kenya, TSh for Tanzania, USD elsewhere). You cannot change it later without contacting support.
+          </div>
 
-  if (loginForm) {
-    loginForm.addEventListener('submit', async function (e) {
-      e.preventDefault();
+        </div>
 
-      var email = $('#authEmail').value.trim().toLowerCase();
-      var password = $('#authPassword').value;
 
-      if (!EMAIL_RE.test(email)) {
-        setMsg('Please enter a valid email address.', 'error');
-        return;
-      }
+        <!-- EMAIL -->
+        <div class="field">
 
-      if (!password) {
-        setMsg('Please enter your password.', 'error');
-        return;
-      }
+          <label for="authEmail">Email address</label>
 
-      setBusy(true);
+          <input
+            id="authEmail"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="name@example.com"
+            required
+          >
 
-      try {
-        var result = await sb.auth.signInWithPassword({
-          email: email,
-          password: password
-        });
+        </div>
 
-        if (result.error) throw result.error;
 
-        window.location.href = nextUrl();
+        <!-- PASSWORD -->
+        <div class="field">
 
-      } catch (err) {
-        var text = err.message || 'Unable to log in. Please try again.';
+          <label for="authPassword">Password</label>
 
-        if (/invalid login credentials/i.test(text)) {
-          text = 'Incorrect email or password.';
-        }
+          <div class="input-wrap">
 
-        if (/email not confirmed/i.test(text)) {
-          text = 'Please confirm your email address first. Check your inbox for the confirmation link.';
-        }
+            <input
+              id="authPassword"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              minlength="6"
+              placeholder="At least 6 characters"
+              required
+            >
 
-        setMsg(text, 'error');
-        setBusy(false);
-      }
-    });
-  }
+            <button
+              type="button"
+              class="toggle-pw"
+              id="togglePw"
+              aria-label="Show password"
+            >
+              Show
+            </button>
 
-  /* ---------- GOOGLE (sign up and log in) ---------- */
-  var googleBtn = $('#googleBtn');
+          </div>
 
-  if (googleBtn) {
-    googleBtn.addEventListener('click', async function () {
-      setBusy(true);
+          <div class="hint">
+            Use at least 6 characters.
+          </div>
 
-      try {
-        var target = loginForm ? nextUrl() : 'certification?welcome=1';
+        </div>
 
-        var result = await sb.auth.signInWithOAuth({
-          provider: 'google',
-          options: {
-            redirectTo: baseUrl() + target,
-            queryParams: {
-              access_type: 'offline',
-              prompt: 'select_account'
-            }
-          }
-        });
 
-        if (result.error) throw result.error;
+        <!-- SUBMIT -->
+        <button
+          class="btn btn-primary"
+          id="signupBtn"
+          type="submit"
+        >
+          Create account
+        </button>
 
-        /* The browser now redirects to Google. */
+      </form>
 
-      } catch (err) {
-        setMsg(err.message || 'Google sign-in is not available yet.', 'error');
-        setBusy(false);
-      }
-    });
-  }
-})();
+
+      <!-- GOOGLE SIGNUP -->
+      <div class="divider">or</div>
+
+      <button
+        class="btn btn-google"
+        id="googleBtn"
+        type="button"
+      >
+        <span class="g-mark" aria-hidden="true">G</span>
+        Continue with Google
+      </button>
+
+
+      <!-- AUTHENTICATION MESSAGE -->
+      <p
+        class="msg"
+        id="authMessage"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+
+      <!-- ACCOUNT LINKS -->
+      <p class="alt">
+        Already have an account?
+        <a href="login">Log in</a>
+      </p>
+
+      <p class="legal">
+        By creating an account you agree to the MeloTutor Terms &amp; Conditions.
+      </p>
+
+    </div>
+
+  </section>
+
+</div>
+
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="countries.js"></script>
+<script src="referral.js"></script>
+<script src="Auth.js"></script>
+
+</body>
+</html>
