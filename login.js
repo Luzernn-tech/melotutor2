@@ -228,6 +228,9 @@
 
       await ensureProfile(result.data.user);
 
+      /* bring their country, flag and currency with them */
+      if (window.MT_COUNTRY) { try { await window.MT_COUNTRY.sync(sb); } catch (e) { /* the dashboard checks again */ } }
+
       goToDashboard();
 
     } catch (error) {
