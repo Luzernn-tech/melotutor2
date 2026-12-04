@@ -21,7 +21,8 @@
 
   const $ = (id) => document.getElementById(id);
 
-  const CERTIFICATE_FEE_USD = 1;
+  /* The fee is KSh 200. USD and TZS are worked out from it with today's exchange rates. */
+  const CERTIFICATE_FEE_KES = 200;
 
   const exchangeRates = {
     KES: 130,
@@ -72,27 +73,36 @@
   /* ---------- CERTIFICATE FEE AND EXCHANGE RATES ---------- */
 
   function getCertificateAmount(currency) {
+    if (currency === 'KES') return CERTIFICATE_FEE_KES;
+
+    const kesRate = exchangeRates.KES;
     const rate = exchangeRates[currency];
 
-    if (!rate || !Number.isFinite(rate)) {
+    if (currency === 'USD') {
+      if (!kesRate || !Number.isFinite(kesRate)) throw new Error('Exchange rate unavailable.');
+      return Math.round(CERTIFICATE_FEE_KES / kesRate * 100) / 100;
+    }
+
+    if (!rate || !Number.isFinite(rate) || !kesRate || !Number.isFinite(kesRate)) {
       throw new Error('Exchange rate unavailable.');
     }
 
-    return Math.round(CERTIFICATE_FEE_USD * rate);
+    /* KSh 200 -> USD -> local currency, at the live rate */
+    return Math.round(CERTIFICATE_FEE_KES / kesRate * rate);
   }
 
   function formatCertificateFee(currency) {
-    const amount = getCertificateAmount(currency);
+    const usd = getCertificateAmount('USD').toFixed(2);
 
     if (currency === 'KES') {
-      return 'KSh ' + amount.toLocaleString('en-KE') + ' (USD $1.00)';
+      return 'KSh ' + CERTIFICATE_FEE_KES.toLocaleString('en-KE') + ' (about USD $' + usd + ')';
     }
 
     if (currency === 'TZS') {
-      return 'TSh ' + amount.toLocaleString('en-TZ') + ' (USD $1.00)';
+      return 'TSh ' + getCertificateAmount('TZS').toLocaleString('en-TZ') + ' (KSh ' + CERTIFICATE_FEE_KES + ' · about USD $' + usd + ')';
     }
 
-    return '$1.00 USD';
+    return '$' + usd + ' USD';
   }
 
   function updateCertificateFee() {
@@ -106,7 +116,7 @@
     try {
       fee.textContent = formatCertificateFee(currency);
     } catch (err) {
-      fee.textContent = '$1.00 USD';
+      fee.textContent = 'KSh ' + CERTIFICATE_FEE_KES;
     }
   }
 
@@ -429,6 +439,18 @@
   /* ---------- CERTIFICATE: EXPEDITED ASSESSMENT ---------- */
 
   $('readyCountry').addEventListener('change', updateCertificateFee);
+
+  /* The country chosen at signup decides the currency here, and cannot be switched to get another price. */
+  if (window.MT_COUNTRY) {
+    window.MT_COUNTRY.sync(sb).then(function (code) {
+      if (code !== 'KE' && code !== 'TZ') return;
+      ['readyCountry', 'appCountry'].forEach(function (id) {
+        const el = $(id);
+        if (el) { el.value = code; el.disabled = true; el.title = 'Set from your account country'; }
+      });
+      updateCertificateFee();
+    });
+  }
 
   $('readyForm').addEventListener('submit', async function (e) {
     e.preventDefault();
