@@ -138,6 +138,18 @@
   /* =========================================================
      3. PAYMENT PAGE UI CONTROLLER (payment)
   ========================================================= */
+  /* The fee is KSh 200. Tanzania pays the same value in TZS at today's exchange rate. */
+  var FEE_KES = 200;
+  var RATES = { KES: 130, TZS: 2645 };
+  var ratesReady = fetch('https://open.er-api.com/v6/latest/USD')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d && d.result === 'success' && d.rates && d.rates.KES > 0 && d.rates.TZS > 0) { RATES.KES = d.rates.KES; RATES.TZS = d.rates.TZS; return true; }
+      return false;
+    })
+    .catch(function () { return false; });
+  function feeTzs() { return Math.round(FEE_KES / RATES.KES * RATES.TZS); }
+
   document.addEventListener('DOMContentLoaded', function () {
     var yearEl = document.getElementById('payYear');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -161,12 +173,15 @@
 
     function updateRegionUI() {
       var val = regionSelect.value;
+      [].forEach.call(regionSelect.options, function (o) {
+        o.textContent = o.textContent.replace(/\((KSh|Tsh)[^)]*\)/, o.value === 'KES' ? '(KSh ' + FEE_KES + ')' : '(Tsh ' + feeTzs().toLocaleString('en-US') + ')');
+      });
       if (val === 'KES') {
-        if (amountDisplay) amountDisplay.textContent = 'KSh 134';
+        if (amountDisplay) amountDisplay.textContent = 'KSh ' + FEE_KES;
         if (phoneInput) phoneInput.placeholder = '0712345678 or 0112345678';
         if (phoneHint) phoneHint.textContent = 'Enter your Safaricom M-Pesa registered number.';
       } else {
-        if (amountDisplay) amountDisplay.textContent = 'Tsh 2,100';
+        if (amountDisplay) amountDisplay.textContent = 'Tsh ' + feeTzs().toLocaleString('en-US');
         if (phoneInput) phoneInput.placeholder = '0712345678 or 0652345678';
         if (phoneHint) phoneHint.textContent = 'Enter your Tanzanian mobile money registered number.';
       }
@@ -174,6 +189,16 @@
 
     regionSelect.addEventListener('change', updateRegionUI);
     updateRegionUI();
+    ratesReady.then(updateRegionUI);
+
+    /* start on the person's own country */
+    if (window.MT_COUNTRY && window.sb) {
+      window.MT_COUNTRY.sync(window.sb).then(function (code) {
+        if (code === 'KE') regionSelect.value = 'KES';
+        else if (code === 'TZ' && regionSelect.value === 'KES') regionSelect.value = 'TZS_VODACOM';
+        updateRegionUI();
+      });
+    }
 
     paymentForm.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -199,16 +224,17 @@
 
       try {
         setStep(1);
+        await ratesReady;    /* so the Tanzania amount uses today's rate */
 
         if (region === 'KES') {
-          await initiateDarajaStkPush(phone, 134, 'MT-FEES-KES');
+          await initiateDarajaStkPush(phone, FEE_KES, 'MT-FEES-KES');
         } else {
           var provider = region.indexOf('VODACOM') !== -1
             ? 'vodacom'
             : region.indexOf('TIGO') !== -1
               ? 'tigo'
               : 'azam';
-          await initiateTanzaniaPayment(provider, phone, 2100, 'MT-FEES-TZS');
+          await initiateTanzaniaPayment(provider, phone, feeTzs(), 'MT-FEES-TZS');
         }
 
         setStep(2);
