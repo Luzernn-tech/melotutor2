@@ -469,7 +469,7 @@
   ];
 
   /* Application State */
-  let currentCurrency = 'USD';
+  let currentCurrency = (window.MT_COUNTRY && window.MT_COUNTRY.savedCurrency()) || 'USD';
   let currentLevel = 'all';
   let currentSort = 'featured';
   let searchQuery = '';
@@ -501,7 +501,9 @@
     }
   };
 
-  const CERTIFICATE_FEE_USD = 1;
+  /* The certificate fee is KSh 200. USD and TZS follow from it at today's rates. */
+  const CERTIFICATE_FEE_KES = 200;
+  function certificateFeeUsd() { return CERTIFICATE_FEE_KES / currencyConfig.KES.rate; }
 
   /* Escape text from the database before it goes into the page. */
   function escHtml(v) {
@@ -629,6 +631,15 @@
     setupSupportDock();
     setupNudge();
     loadExchangeRates();
+
+    /* signed-in people see their own country's flag and currency straight away */
+    if (window.MT_COUNTRY && window.sb) {
+      window.MT_COUNTRY.sync(window.sb).then(function (code) {
+        if (!code) return;
+        currentCurrency = window.MT_COUNTRY.currencyFor(code);
+        refreshCurrencyDisplays();
+      });
+    }
   }
 
   function setupYear() {
@@ -660,7 +671,7 @@
     if (!feeDisplay) return;
 
     feeDisplay.innerHTML =
-      `${formatPrice(CERTIFICATE_FEE_USD)} ` +
+      `${formatPrice(certificateFeeUsd())} ` +
       `<span style="font-size:13px;font-weight:500;color:var(--muted)">certificate fee</span>`;
   }
 
@@ -668,7 +679,10 @@
     const cfg = currencyConfig[currentCurrency];
 
     if ($('#currSymbolBadge')) {
-      $('#currSymbolBadge').textContent = cfg.symbol;
+      /* the flag is the person's own country when they are signed in, otherwise the currency's country */
+      const mine = window.MT_COUNTRY ? window.MT_COUNTRY.saved() : '';
+      const flagCode = mine || (currentCurrency === 'KES' ? 'KE' : currentCurrency === 'TZS' ? 'TZ' : '');
+      $('#currSymbolBadge').innerHTML = (window.MT_COUNTRY ? window.MT_COUNTRY.flagImg(flagCode, 18) + ' ' : '') + escHtml(cfg.symbol);
     }
 
     $$('.currency-option').forEach(opt => {
