@@ -187,7 +187,7 @@
       q(sb.from('learner_requests').select('id,learner_display_name,country,level,goal,schedule_text,duration_minutes,payout_kes,slots_available,avatar_url').eq('status', 'open').order('posted_at', { ascending: false }).limit(12)),
       q(sb.from('certificates').select('status,certificate_title,created_at').eq('user_id', uid).order('created_at', { ascending: false })),
       quiet(sb.from('tasks').select('id,kind,title,instructions,payout_kes,time_limit_min').eq('is_active', true).order('created_at', { ascending: false })),
-      quiet(sb.from('submissions').select('id,task_id,status,review_note,payout_kes,submitted_at,tasks(title,kind)').eq('user_id', uid).order('started_at', { ascending: false })),
+      quiet(sb.from('submissions').select('id,task_id,status,score,review_note,payout_kes,submitted_at,tasks(title,kind,max_score)').eq('user_id', uid).order('started_at', { ascending: false })),
       quiet(sb.rpc('my_invites')),
       quiet(sb.rpc('my_referral_code')),
       quiet(sb.from('slot_reservations').select('id,learner_code,learner_name,preferred_start,status,created_at').eq('user_id', uid).order('created_at', { ascending: false }).limit(30)),
@@ -473,17 +473,32 @@
   function renderTasks() {
     const taken = {};
     D.subs.forEach(function (x) { taken[x.task_id] = x; });
+    const approved = D.subs.filter(function (x) { return x.status === 'approved'; });
+    const earned = approved.reduce(function (t, x) { return t + (Number(x.payout_kes) || 0); }, 0);
+    const scored = approved.filter(function (x) { return x.score != null; });
+    const avg = scored.length ? Math.round(scored.reduce(function (t, x) { const m = Number(x.tasks && x.tasks.max_score) || 100; return t + (x.score / m) * 100; }, 0) / scored.length) : null;
+    $('taskSummary').className = 'stats';
+    $('taskSummary').innerHTML = [['Tasks approved', approved.length], ['Earned from tasks', kes(earned)], ['Average score', avg == null ? '\u2014' : avg + '%'], ['Open tasks', D.tasks.filter(function (t) { return !taken[t.id]; }).length]]
+      .map(function (p) { return '<div class="stat"><div class="label">' + p[0] + '</div><strong>' + p[1] + '</strong></div>'; }).join('');
+
     $('taskList').innerHTML = D.tasks.length ? D.tasks.map(function (t) {
       const sub = taken[t.id];
-      const action = sub ? chip(sub.status) : '<a class="btn btn-gold btn-sm" href="task?id=' + encodeURIComponent(t.id) + '">Start</a>';
-      return '<div class="row"><div class="grow"><b>' + esc(t.title) + '</b><span class="m">' + esc(KIND[t.kind] || t.kind) + ' · ' + esc(t.time_limit_min) + ' min · ' + (t.payout_kes ? kes(t.payout_kes) : 'No payout') + '</span></div>' + action + '</div>';
+      const action = sub ? '<div class="task-state">' + chip(sub.status) + '</div>' : '<a class="btn btn-gold" href="task?id=' + encodeURIComponent(t.id) + '">Start task</a>';
+      return '<div class="task-card' + (sub ? ' done' : '') + '">' +
+        '<div class="task-top"><span class="tk tk-' + esc(t.kind) + '">' + esc(KIND[t.kind] || t.kind) + '</span><b class="task-pay">' + (t.payout_kes ? kes(t.payout_kes) : 'Practice') + '</b></div>' +
+        '<h3>' + esc(t.title) + '</h3>' +
+        '<p>' + esc(t.instructions || '') + '</p>' +
+        '<div class="task-meta"><span>' + esc(t.time_limit_min) + ' min</span>' + (t.max_score ? '<span>Max ' + esc(t.max_score) + ' pts</span>' : '') + '</div>' + action + '</div>';
     }).join('') : '<div class="empty">No tasks open right now. Check back soon.</div>';
 
     $('subList').innerHTML = D.subs.length ? D.subs.map(function (x) {
       const t = x.tasks || {};
-      const extra = x.status === 'approved' ? ' · ' + kes(x.payout_kes) + ' earned' : '';
+      const max = Number(t.max_score) || 100;
+      const pct = x.score != null ? Math.max(0, Math.min(100, Math.round(x.score / max * 100))) : null;
+      const score = pct == null ? '' : '<div class="score-ring" style="--v:' + pct + '"><i>' + pct + '</i></div>';
+      const extra = x.status === 'approved' ? ' \u00b7 ' + kes(x.payout_kes) + ' earned' : '';
       const note = x.review_note ? '<span class="m">Reviewer: ' + esc(x.review_note) + '</span>' : '';
-      return '<div class="row"><div class="grow"><b>' + esc(t.title || 'Task') + '</b><span class="m">' + esc(KIND[t.kind] || '') + extra + '</span>' + note + '</div>' + chip(x.status) + '</div>';
+      return '<div class="row">' + score + '<div class="grow"><b>' + esc(t.title || 'Task') + '</b><span class="m">' + esc(KIND[t.kind] || '') + extra + (x.score != null ? ' \u00b7 ' + esc(x.score) + '/' + max : '') + '</span>' + note + '</div>' + chip(x.status) + '</div>';
     }).join('') : '<div class="empty">You have not submitted anything yet.</div>';
   }
 
@@ -546,88 +561,8 @@
 
   function drawCertificate() {
     const cv = $('certCanvas');
-    if (!cv || !cv.getContext) return;
-    const c = cv.getContext('2d');
-    const W = cv.width, H = cv.height;
-    const navy = '#14213d', gold = '#b08a2e', gold2 = '#d9bb6a', mut = '#667085';
-    const sans = "Inter, system-ui, sans-serif";
-    const serif = "'Cormorant Garamond', Georgia, serif";
-    const script = "'Pinyon Script', 'Brush Script MT', cursive";
-
-    c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
-    c.textAlign = 'center'; c.textBaseline = 'alphabetic';
-    function text(t, x, y, font, color, spacing) {
-      c.font = font; c.fillStyle = color;
-      if ('letterSpacing' in c) c.letterSpacing = (spacing || 0) + 'px';
-      c.fillText(t, x, y);
-      if ('letterSpacing' in c) c.letterSpacing = '0px';
-    }
-    /* watermark */
-    text('M', W / 2, H * 0.78, '700 ' + Math.round(W * 0.34) + 'px ' + serif, 'rgba(20,33,61,.035)', 0);
-    /* borders */
-    c.strokeStyle = navy; c.lineWidth = 6; c.strokeRect(35, 35, W - 70, H - 70);
-    c.strokeStyle = gold; c.lineWidth = 2; c.strokeRect(50, 50, W - 100, H - 100);
-    /* diamond corners */
-    [[35, 35], [W - 35, 35], [35, H - 35], [W - 35, H - 35]].forEach(function (p) {
-      c.save(); c.translate(p[0], p[1]); c.rotate(Math.PI / 4);
-      c.fillStyle = '#fff'; c.fillRect(-48, -48, 96, 96);
-      c.strokeStyle = gold; c.lineWidth = 3; c.strokeRect(-48, -48, 96, 96); c.restore();
-    });
-    /* white mask so only the inner halves of the corner diamonds show */
-    c.fillStyle = '#fff'; c.fillRect(0, 0, 34, H); c.fillRect(W - 34, 0, 34, H); c.fillRect(0, 0, W, 34); c.fillRect(0, H - 34, W, 34);
-    c.strokeStyle = navy; c.lineWidth = 6; c.strokeRect(35, 35, W - 70, H - 70);
-    c.strokeStyle = gold; c.lineWidth = 2; c.strokeRect(50, 50, W - 100, H - 100);
-
-    /* brand */
-    c.fillStyle = navy; c.beginPath(); c.arc(W / 2 - 128, 150, 28, 0, Math.PI * 2); c.fill();
-    text('★', W / 2 - 128, 160, '700 28px ' + sans, gold2, 0);
-    c.textAlign = 'left'; text('MELOTUTOR', W / 2 - 88, 160, '700 30px ' + sans, navy, 8); c.textAlign = 'center';
-
-    text('CERTIFICATE', W / 2, 290, '600 100px ' + serif, navy, 5);
-    text('OF PROFESSIONAL COMPETENCE', W / 2, 345, '600 20px ' + sans, gold, 9);
-    const rl = c.createLinearGradient(W / 2 - 160, 0, W / 2 + 160, 0);
-    rl.addColorStop(0, 'rgba(176,138,46,0)'); rl.addColorStop(.5, gold); rl.addColorStop(1, 'rgba(176,138,46,0)');
-    c.fillStyle = rl; c.fillRect(W / 2 - 160, 385, 320, 3);
-
-    text('This is to certify that', W / 2, 455, 'italic 500 34px ' + serif, mut, 0);
-
-    const nm = titleCase(name) || 'Tutor';
-    let size = 130;
-    c.font = '400 ' + size + 'px ' + script;
-    while (c.measureText(nm).width > W - 420 && size > 50) { size -= 4; c.font = '400 ' + size + 'px ' + script; }
-    text(nm, W / 2, 600, '400 ' + size + 'px ' + script, navy, 0);
-    const nw = Math.min(c.measureText(nm).width + 90, W - 300);
-    c.fillStyle = gold2; c.fillRect(W / 2 - nw / 2, 625, nw, 2);
-
-    text('has successfully completed the MeloTutor assessment and certification process', W / 2, 700, '400 27px ' + sans, '#344054', 0);
-    c.font = '400 27px ' + sans;
-    const a = 'and is recognised as a ', b = 'Certified Swahili Tutor', z = ', qualified to deliver one-to-one instruction';
-    const wa = c.measureText(a).width; c.font = '700 27px ' + sans; const wb = c.measureText(b).width; c.font = '400 27px ' + sans; const wz = c.measureText(z).width;
-    let x = W / 2 - (wa + wb + wz) / 2; c.textAlign = 'left';
-    text(a, x, 745, '400 27px ' + sans, '#344054', 0); x += wa;
-    text(b, x, 745, '700 27px ' + sans, navy, 0); x += wb;
-    text(z, x, 745, '400 27px ' + sans, '#344054', 0); c.textAlign = 'center';
-    text('across the MeloTutor network.', W / 2, 790, '400 27px ' + sans, '#344054', 0);
-
-    /* seal */
-    const sx = W / 2, sy = 905;
-    const sg = c.createRadialGradient(sx - 20, sy - 25, 4, sx, sy, 78);
-    sg.addColorStop(0, '#f3dc92'); sg.addColorStop(1, gold);
-    c.fillStyle = sg; c.beginPath(); c.arc(sx, sy, 76, 0, Math.PI * 2); c.fill();
-    c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 2; c.setLineDash([6, 5]); c.beginPath(); c.arc(sx, sy, 64, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
-    text('★', sx, sy - 6, '700 36px ' + sans, '#fff', 0);
-    text('CERTIFIED', sx, sy + 20, '700 13px ' + sans, '#fff', 3);
-    text('TUTOR', sx, sy + 38, '700 13px ' + sans, '#fff', 3);
-
-    /* signatures */
-    [[230, 'A. Mwangi', 'Authorised Academic Officer', 'Academic Director'], [W - 230, 'R. Otieno', 'Certification Registrar', 'MeloTutor Certification']].forEach(function (s) {
-      text(s[1], s[0], 905, '400 52px ' + script, navy, 0);
-      c.fillStyle = navy; c.fillRect(s[0] - 150, 920, 300, 2);
-      text(s[2], s[0], 950, '600 20px ' + sans, navy, 0);
-      text(s[3], s[0], 977, '400 18px ' + sans, mut, 0);
-    });
-
-    text('Issued ' + certDate() + '   ·   Certificate No. ' + certNumber() + '   ·   Verify at melotutor.site/verify', W / 2, 1040, '500 19px ' + sans, mut, 1);
+    if (!cv || !window.MT_CERT) return;
+    window.MT_CERT.draw(cv, { name: titleCase(name) || 'Tutor', number: certNumber(), issued: certDate() });
   }
 
   function renderCert() {
@@ -636,10 +571,7 @@
     }).join('') : '<div class="empty">Certificates you submit for review will be listed here.</div>';
     drawCertificate();
     /* draw again once the page fonts are ready, so the name uses the right typeface */
-    if (document.fonts && document.fonts.load) {
-      Promise.all([document.fonts.load("400 40px 'Pinyon Script'"), document.fonts.load("600 40px 'Cormorant Garamond'"), document.fonts.load('400 20px Inter'), document.fonts.load('700 20px Inter')]).then(drawCertificate, drawCertificate);
-    }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCertificate);
+    if (window.MT_CERT) window.MT_CERT.ready(drawCertificate);
   }
 
   function maskEmail(e) {

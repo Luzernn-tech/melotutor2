@@ -1259,15 +1259,17 @@
 
   function setupCertificatePreview() {
     const input = $('#certInputName');
-    const renderSlot = $('#certRenderName');
-
-    if (input && renderSlot) {
-      input.addEventListener('input', (e) => {
-        const val = e.target.value.trim();
-
-        renderSlot.textContent = val || 'Your Name Here';
-      });
-    }
+    const cv = $('#homeCertCanvas');
+    if (!cv || !window.MT_CERT) return;
+    const draw = () => window.MT_CERT.draw(cv, {
+      name: (input && input.value.trim()) || 'Your Name Here',
+      number: 'MT-2026A1B2',
+      issued: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
+      sample: true
+    });
+    window.MT_CERT.ready(draw);
+    if (input) input.addEventListener('input', draw);
+    document.addEventListener('mt-theme-change', draw);
   }
 
   /* =========================================================

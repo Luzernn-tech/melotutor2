@@ -5,16 +5,16 @@
 ===================================================== */
 
 :root {
-  --auth-bg: #090b10;
-  --auth-panel: #11151d;
-  --auth-panel-light: #171d27;
-  --auth-border: rgba(212, 175, 55, 0.17);
-  --auth-gold: #d4af37;
-  --auth-gold-light: #f0d98a;
-  --auth-gold-dark: #98752b;
+  --auth-bg: var(--bg);
+  --auth-panel: var(--surface);
+  --auth-panel-light: var(--surface2);
+  --auth-border: rgba(var(--pri-rgb),0.17);
+  --auth-gold: var(--pri);
+  --auth-gold-light: var(--pri-text);
+  --auth-gold-dark: var(--pri);
   --auth-text: #f5f3ed;
   --auth-muted: #9da3ad;
-  --auth-input: #0c1017;
+  --auth-input: var(--input);
   --auth-radius: 14px;
 }
 
@@ -34,8 +34,8 @@ body {
   align-items: center;
   justify-content: center;
   background:
-    radial-gradient(ellipse at 15% 15%, rgba(212,175,55,.08), transparent 38%),
-    radial-gradient(ellipse at 85% 85%, rgba(170,132,47,.06), transparent 35%),
+    radial-gradient(ellipse at 15% 15%, rgba(var(--pri-rgb),.08), transparent 38%),
+    radial-gradient(ellipse at 85% 85%, rgba(var(--ac-rgb),.06), transparent 35%),
     var(--auth-bg);
   color: var(--auth-text);
   font-family: 'Inter', sans-serif;
@@ -66,7 +66,7 @@ body {
   padding: 48px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 15% 85%, rgba(212,175,55,.13), transparent 40%),
+    radial-gradient(circle at 15% 85%, rgba(var(--pri-rgb),.13), transparent 40%),
     linear-gradient(145deg, #171b22, #0d1118);
   border-right: 1px solid var(--auth-border);
 }
@@ -78,11 +78,11 @@ body {
   height: 300px;
   right: -160px;
   bottom: -150px;
-  border: 1px solid rgba(212,175,55,.16);
+  border: 1px solid rgba(var(--pri-rgb),.16);
   border-radius: 50%;
   box-shadow:
-    0 0 0 35px rgba(212,175,55,.025),
-    0 0 0 70px rgba(212,175,55,.02);
+    0 0 0 35px rgba(var(--pri-rgb),.025),
+    0 0 0 70px rgba(var(--pri-rgb),.02);
   pointer-events: none;
 }
 
@@ -104,14 +104,14 @@ body {
   place-items: center;
   border-radius: 12px;
   background: linear-gradient(135deg, var(--auth-gold-light), var(--auth-gold-dark));
-  color: #17130a;
-  font-family: 'Space Grotesk', sans-serif;
+  color: #fff;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 23px;
   font-weight: 700;
 }
 
 .brand-name {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 21px;
   font-weight: 700;
   letter-spacing: -.6px;
@@ -129,9 +129,9 @@ body {
   align-items: center;
   gap: 9px;
   padding: 9px 13px;
-  border: 1px solid rgba(212,175,55,.25);
+  border: 1px solid rgba(var(--pri-rgb),.25);
   border-radius: 30px;
-  background: rgba(212,175,55,.07);
+  background: rgba(var(--pri-rgb),.07);
   color: var(--auth-gold-light);
   font-size: 11px;
   font-weight: 600;
@@ -144,12 +144,12 @@ body {
   height: 7px;
   border-radius: 50%;
   background: var(--auth-gold);
-  box-shadow: 0 0 10px rgba(212,175,55,.6);
+  box-shadow: 0 0 10px rgba(var(--pri-rgb),.6);
 }
 
 .hero h1 {
   margin: 25px 0 15px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: clamp(34px, 4vw, 48px);
   line-height: 1.12;
   letter-spacing: -1.8px;
@@ -175,7 +175,7 @@ body {
   display: flex;
   align-items: center;
   gap: 13px;
-  color: #858c98;
+  color: var(--muted);
   font-size: 13px;
 }
 
@@ -195,7 +195,7 @@ body {
 
 .step.on b {
   border-color: var(--auth-gold);
-  background: rgba(212,175,55,.12);
+  background: rgba(var(--pri-rgb),.12);
   color: var(--auth-gold-light);
 }
 
@@ -206,7 +206,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 55px 48px;
-  background: #11151d;
+  background: var(--surface);
 }
 
 .form-wrap {
@@ -220,7 +220,7 @@ body {
 
 .form-head h2 {
   margin: 0 0 9px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 29px;
   letter-spacing: -.8px;
 }
@@ -244,7 +244,7 @@ body {
 }
 
 .field label {
-  color: #e3e1db;
+  color: var(--text);
   font-size: 12px;
   font-weight: 600;
 }
@@ -264,12 +264,12 @@ body {
 }
 
 .field input::placeholder {
-  color: #626b79;
+  color: var(--muted);
 }
 
 .field input:focus {
   border-color: var(--auth-gold);
-  box-shadow: 0 0 0 3px rgba(212,175,55,.09);
+  box-shadow: 0 0 0 3px rgba(var(--pri-rgb),.09);
 }
 
 .input-wrap {
@@ -296,7 +296,7 @@ body {
 }
 
 .hint {
-  color: #858c98;
+  color: var(--muted);
   font-size: 11px;
 }
 
@@ -328,20 +328,20 @@ body {
 
 .btn-primary {
   margin-top: 5px;
-  border: 1px solid #e0c15e;
-  background: linear-gradient(110deg, #a9822e, #e2c568 50%, #b38b35);
-  color: #17130a;
+  border: 1px solid var(--pri);
+  background: linear-gradient(110deg, #a9822e, #e2c568 50%, var(--pri));
+  color: #fff;
   box-shadow: 0 8px 22px rgba(174,135,44,.13);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(110deg, #bd9840, #f0d98a 50%, #c49a42);
+  background: linear-gradient(110deg, var(--pri), var(--pri-text) 50%, var(--pri));
 }
 
 .btn-google {
   border: 1px solid #353d49;
-  background: #171d27;
-  color: #f0eee8;
+  background: var(--surface2);
+  color: var(--text);
 }
 
 .btn-google:hover:not(:disabled) {
@@ -360,7 +360,7 @@ body {
   align-items: center;
   gap: 14px;
   margin: 22px 0;
-  color: #737c89;
+  color: var(--muted);
   font-size: 11px;
 }
 
@@ -400,7 +400,7 @@ body {
 
 .legal {
   margin: 22px 0 0;
-  color: #737c89;
+  color: var(--muted);
   font-size: 10px;
   line-height: 1.7;
   text-align: center;
@@ -531,7 +531,7 @@ body {
 .panel-footer {
   position: relative;
   z-index: 1;
-  color: #737c89;
+  color: var(--muted);
   font-size: 10px;
   line-height: 1.7;
 }

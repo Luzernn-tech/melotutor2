@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f6fb">
+<title>Verify a certificate | MeloTutor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="urls.js"></script>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="theme.css">
+<style>
+  .vwrap { max-width: 560px; margin: 0 auto; padding: 28px 18px 60px; }
+  .vbrand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; margin-bottom: 36px; }
+  .vbrand .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; }
+  .vcard { padding: 28px; }
+  .vcard h1 { font-size: 26px; margin: 0 0 8px; }
+  .vcard p { color: var(--muted); margin: 0 0 20px; }
+  .vrow { display: grid; gap: 10px; }
+  @media (min-width: 520px) { .vrow { grid-template-columns: 1fr auto; } }
+  .vrow input { height: 48px; padding: 0 14px; font: inherit; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; }
+  .res { margin-top: 20px; padding: 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface2); }
+  .res[hidden] { display: none; }
+  .res.ok { border-color: rgba(var(--ac-rgb), .45); background: rgba(var(--ac-rgb), .08); }
+  .res.bad { border-color: rgba(248,113,113,.45); background: rgba(248,113,113,.08); }
+  .res h2 { font-size: 17px; margin: 0 0 6px; }
+  .res dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 12px 0 0; }
+  .res dt { color: var(--muted); } .res dd { margin: 0; font-weight: 600; }
+  .vfoot { text-align: center; margin-top: 22px; color: var(--muted); font-size: 13px; }
+  .vfoot a { color: var(--pri-text); font-weight: 600; }
+</style>
+</head>
+<body data-page="verify">
+<div class="vwrap">
+  <div class="vbrand"><span class="brand-mark">M</span><span>MeloTutor</span></div>
+  <div class="card vcard">
+    <h1>Verify a certificate</h1>
+    <p>Enter the certificate number printed on the certificate, or scan its QR code.</p>
+    <form class="vrow" id="vForm" autocomplete="off">
+      <input id="vNo" class="field" type="text" placeholder="MT-0A1B2C3D" maxlength="16" required aria-label="Certificate number">
+      <button class="btn btn-primary" id="vBtn" type="submit">Verify</button>
+    </form>
+    <div class="res" id="vRes" role="status" hidden></div>
+  </div>
+  <div class="vfoot">A valid certificate shows the holder's name and the date it was issued. <a href="/">Back to MeloTutor</a></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  async function check(no) {
+    var box = $('vRes'); box.hidden = false; box.className = 'res'; box.textContent = 'Checking…';
+    $('vBtn').disabled = true;
+    try {
+      var r = await window.sb.rpc('verify_certificate', { p_no: no });
+      if (r.error) throw r.error;
+      var d = r.data || {};
+      if (d.valid) {
+        box.className = 'res ok';
+        box.innerHTML = '<h2>✓ Valid MeloTutor certificate</h2><dl><dt>Holder</dt><dd>' + esc(d.name || '—') + '</dd><dt>Number</dt><dd>' + esc(no.toUpperCase()) + '</dd><dt>Issued</dt><dd>' +
+          esc(d.issued ? new Date(d.issued).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '—') + '</dd></dl>';
+      } else {
+        box.className = 'res bad';
+        box.innerHTML = '<h2>Certificate not found</h2><p style="margin:0;color:var(--muted)">Check the number and try again. If you think this is a mistake, contact MeloTutor support.</p>';
+      }
+    } catch (e) {
+      box.className = 'res bad';
+      box.textContent = 'We could not check right now. Please try again in a moment.';
+    }
+    $('vBtn').disabled = false;
+  }
+  $('vForm').addEventListener('submit', function (e) { e.preventDefault(); check($('vNo').value.trim()); });
+  var q = new URLSearchParams(location.search).get('no');
+  if (q) { $('vNo').value = q; if (window.sb) check(q); }
+})();
+</script>
+</body>
+</html>

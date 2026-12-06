@@ -4,17 +4,17 @@
 ========================================================= */
 
 :root {
-  --bg: #090b10;
-  --panel: #0f131b;
-  --card: #141923;
-  --input: #10151f;
-  --line: rgba(255, 255, 255, 0.08);
-  --line2: rgba(255, 255, 255, 0.14);
+  --bg: var(--bg);
+  --panel: var(--surface);
+  --card: var(--surface);
+  --input: var(--input);
+  --line: rgba(var(--ov-rgb),0.08);
+  --line2: rgba(var(--ov-rgb),0.14);
   --text: #f3f5f8;
   --muted: #9aa3b2;
   --muted2: #c5ccd8;
-  --gold: #d4af37;
-  --gold2: #f0cf65;
+  --gold: var(--pri);
+  --gold2: var(--pri-text);
   --ok: #4ade80;
   --err: #f87171;
 }
@@ -42,7 +42,7 @@ body {
 
 /* LEFT PANEL */
 .panel-left {
-  background: radial-gradient(circle at top left, rgba(212, 175, 55, 0.12), transparent 55%), var(--panel);
+  background: radial-gradient(circle at top left, rgba(var(--pri-rgb),0.12), transparent 55%), var(--panel);
   border-right: 1px solid var(--line);
   padding: 40px 48px;
   display: flex;
@@ -56,7 +56,7 @@ body {
   gap: 10px;
   text-decoration: none;
   color: var(--text);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 700;
   font-size: 20px;
 }
@@ -66,7 +66,7 @@ body {
   height: 34px;
   border-radius: 10px;
   background: linear-gradient(135deg, var(--gold2), var(--gold));
-  color: #090b10;
+  color: var(--bg);
   display: grid;
   place-items: center;
   font-weight: 800;
@@ -83,8 +83,8 @@ body {
   gap: 8px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(212, 175, 55, 0.12);
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  background: rgba(var(--pri-rgb),0.12);
+  border: 1px solid rgba(var(--pri-rgb),0.25);
   color: var(--gold2);
   font-size: 12px;
   font-weight: 600;
@@ -99,7 +99,7 @@ body {
 }
 
 .hero h1 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 34px;
   line-height: 1.18;
   margin-bottom: 14px;
@@ -122,7 +122,7 @@ body {
   gap: 12px;
   padding: 12px 14px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--ov-rgb),0.02);
   border: 1px solid var(--line);
   color: var(--muted);
   font-size: 13.5px;
@@ -142,8 +142,8 @@ body {
 }
 
 .step.on {
-  background: rgba(212, 175, 55, 0.08);
-  border-color: rgba(212, 175, 55, 0.35);
+  background: rgba(var(--pri-rgb),0.08);
+  border-color: rgba(var(--pri-rgb),0.35);
   color: var(--text);
   font-weight: 500;
 }
@@ -151,7 +151,7 @@ body {
 .step.on b {
   background: var(--gold);
   border-color: var(--gold);
-  color: #090b10;
+  color: var(--bg);
 }
 
 .panel-footer {
@@ -177,7 +177,7 @@ body {
 }
 
 .form-head h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 26px;
   margin-bottom: 6px;
 }
@@ -216,7 +216,7 @@ body {
 .field input:focus,
 .field select:focus {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+  box-shadow: 0 0 0 3px rgba(var(--pri-rgb),0.14);
 }
 
 .hint {
@@ -244,7 +244,7 @@ body {
 .amount-summary strong {
   color: var(--gold2);
   font-size: 17px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
 }
 
 .btn {
@@ -261,7 +261,7 @@ body {
 
 .btn-primary {
   background: linear-gradient(135deg, var(--gold2), var(--gold));
-  color: #090b10;
+  color: var(--bg);
 }
 
 .btn-primary:hover:not(:disabled) {
