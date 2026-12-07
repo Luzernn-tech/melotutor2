@@ -693,8 +693,9 @@
     });
 
     if ($('#heroRateUsd')) {
-      $('#heroRateUsd').textContent =
-        `${formatPrice(500 / 130)}–${formatPrice(800 / 130).replace(cfg.code, '')}`;
+      $('#heroRateUsd').textContent = currentCurrency === 'USD'
+        ? `$${Math.round(500 / 130)}–$${Math.round(800 / 130)}`
+        : `${formatPrice(500 / 130)}–${formatPrice(800 / 130).replace(cfg.code, '')}`;
     }
 
     updateCertificateFee();
