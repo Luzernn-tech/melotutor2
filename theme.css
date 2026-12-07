@@ -288,3 +288,52 @@ body[data-page="home"] .eyebrow { box-shadow: none !important; }
 @media (max-width: 700px) {
   .nudge { display: none !important; }
 }
+
+/* ---- refinement pass ---- */
+/* floating help + support popover follow the theme */
+.bubble-btn { background: var(--surface) !important; color: var(--text) !important; border: 1px solid var(--line-strong) !important; box-shadow: var(--shadow) !important; }
+.bubble-btn:hover { border-color: var(--pri) !important; }
+.faq-icon-av { background: rgba(var(--pri-rgb), .14) !important; border-color: rgba(var(--pri-rgb), .35) !important; color: var(--pri-text) !important; }
+.cartoon-av { background: var(--surface2) !important; border-color: var(--surface) !important; }
+.support-popover { background: var(--surface) !important; border: 1px solid var(--line-strong) !important; box-shadow: var(--shadow-lg) !important; }
+.support-popover h4 { color: var(--text) !important; }
+.sup-choice { background: var(--surface2) !important; border-color: var(--line) !important; color: var(--text) !important; }
+.sup-choice:hover { border-color: var(--pri) !important; background: rgba(var(--pri-rgb), .1) !important; color: var(--pri-text) !important; }
+
+/* dividers, footers on the indigo panels */
+.divider::before, .divider::after { background: var(--line-strong) !important; }
+.panel-left .panel-footer, .panel-left .panel-footer *, .panel-left .copy, .panel-left .copy * { color: rgba(255,255,255,.62) !important; }
+.panel-left .panel-footer { margin-top: 28px; }
+.panel-left { gap: 20px; }
+
+/* charts: clearer bars in light mode */
+.bars div { background: rgba(var(--pri-rgb), .42) !important; }
+.bars div:last-child { background: var(--pri) !important; }
+[data-theme="dark"] .bars div { background: rgba(var(--pri-rgb), .5) !important; }
+
+/* form headings: breathing room under the small pill */
+.auth-card .pill, .form-panel .pill, .panel-right .pill { margin-bottom: 14px; }
+.panel-right h1, .panel-right h2 { margin-top: 0; }
+
+/* cards: consistent radius, hover polish */
+.card, .panel, .req-card, .learner-card { border-radius: 16px; }
+.req-card, .learner-card { transition: border-color .15s, transform .15s, box-shadow .15s; }
+.req-card:hover, .learner-card:hover { transform: translateY(-2px); border-color: rgba(var(--pri-rgb), .45) !important; box-shadow: var(--shadow) !important; }
+
+/* focus rings everywhere (keyboard users) */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; border-radius: 8px; }
+::selection { background: rgba(var(--pri-rgb), .25); }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* scrollbars */
+* { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+
+/* phones: floating buttons smaller, never on top of text */
+@media (max-width: 700px) {
+  .float-dock { left: 10px; bottom: 10px; }
+  .bubble-btn { padding: 4px; gap: 0; font-size: 0; }
+  .bubble-btn > span:not(.cartoon-av):not(.faq-icon-av) { display: none; }
+  .cartoon-av, .faq-icon-av { width: 38px; height: 38px; }
+}
+.theme-toggle.floating { width: 38px; height: 38px; opacity: .92; }
