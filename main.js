@@ -26,7 +26,7 @@
       levelName: 'Business & NGO',
       goal: 'Preparing for diplomatic missions and NGO community deployments in East Africa. Needs professional Swahili vocabulary and formal greetings.',
       checklist: ['Formal correspondence vocabulary', 'NGO sector terminology', 'Diplomatic protocols & greetings'],
-      payoutUsd: 6.2,
+      payoutUsd: 800 / 130,
       slotsLeft: 2,
       postedDate: '2 hours ago',
       startDate: futureDate(7)
@@ -41,7 +41,7 @@
       levelName: 'Intermediate',
       goal: 'Conversational fluency for upcoming tech hub relocation to Nairobi. Focus on natural phrasing and slang.',
       checklist: ['Colloquial Nairobi slang & tone', 'Market negotiation practice', 'Advanced sentence structures'],
-      payoutUsd: 4.6,
+      payoutUsd: 600 / 130,
       slotsLeft: 4,
       postedDate: '3 hours ago',
       startDate: futureDate(10)
@@ -56,7 +56,7 @@
       levelName: 'Beginner',
       goal: 'Absolute beginner looking for structured grammar foundations, noun classes, and pronunciation guides.',
       checklist: ['Swahili noun class system', 'Core vowel & consonant sounds', 'Essential daily greetings'],
-      payoutUsd: 3.85,
+      payoutUsd: 500 / 130,
       slotsLeft: 1,
       postedDate: '4 hours ago',
       startDate: futureDate(14)
@@ -71,7 +71,7 @@
       levelName: 'Advanced',
       goal: 'Swahili literature analysis and coastal dialect nuances (Kiunguja vs Kimvita).',
       checklist: ['Coastal dialect comparison', 'Classical Swahili poetry reading', 'Advanced composition review'],
-      payoutUsd: 5.4,
+      payoutUsd: 700 / 130,
       slotsLeft: 3,
       postedDate: '5 hours ago',
       startDate: futureDate(18)
@@ -86,7 +86,7 @@
       levelName: 'Beginner',
       goal: 'Preparing for a coastal vacation in Zanzibar. Wants practical travel phrases, market negotiation, and polite requests.',
       checklist: ['Zanzibar travel vocabulary', 'Market bargaining phrases', 'Polite daily expressions'],
-      payoutUsd: 3.85,
+      payoutUsd: 500 / 130,
       slotsLeft: 3,
       postedDate: '6 hours ago',
       startDate: futureDate(5)
@@ -101,7 +101,7 @@
       levelName: 'Intermediate',
       goal: 'Wildlife conservation research coordination. Needs professional ecological and community liaison terminology.',
       checklist: ['Wildlife & conservation vocabulary', 'Community meeting facilitation', 'Reporting terminology'],
-      payoutUsd: 4.6,
+      payoutUsd: 600 / 130,
       slotsLeft: 2,
       postedDate: '7 hours ago',
       startDate: futureDate(8)
@@ -116,7 +116,7 @@
       levelName: 'Business & NGO',
       goal: 'Corporate banking and micro-finance advisory sessions. Focus on financial terminology and professional etiquette.',
       checklist: ['Banking & financial Swahili', 'Formal contract vocabulary', 'Client advisory phrasing'],
-      payoutUsd: 6.2,
+      payoutUsd: 800 / 130,
       slotsLeft: 1,
       postedDate: '8 hours ago',
       startDate: futureDate(12)
@@ -131,7 +131,7 @@
       levelName: 'Advanced',
       goal: 'Heritage reconnection and fluency refinement. Focus on complex sentence structuring and cultural idioms.',
       checklist: ['Cultural proverbs & idioms', 'Advanced syntax structuring', 'Fluent debate practice'],
-      payoutUsd: 5.4,
+      payoutUsd: 700 / 130,
       slotsLeft: 4,
       postedDate: '9 hours ago',
       startDate: futureDate(15)
@@ -146,7 +146,7 @@
       levelName: 'Beginner',
       goal: 'Passionate about East African music and culture. Looking to understand lyrics and traditional storytelling.',
       checklist: ['Musical terminology', 'Traditional expressions', 'Song lyric translation'],
-      payoutUsd: 3.85,
+      payoutUsd: 500 / 130,
       slotsLeft: 2,
       postedDate: '10 hours ago',
       startDate: futureDate(6)
@@ -161,7 +161,7 @@
       levelName: 'Intermediate',
       goal: 'Renewable energy infrastructure project manager. Needs technical terminology for solar and wind farm developments.',
       checklist: ['Engineering vocabulary', 'Site supervision dialogue', 'Safety instructions'],
-      payoutUsd: 4.6,
+      payoutUsd: 600 / 130,
       slotsLeft: 3,
       postedDate: '11 hours ago',
       startDate: futureDate(9)
@@ -176,7 +176,7 @@
       levelName: 'Business & NGO',
       goal: 'Real estate investment and hospitality consultancy across coastal East Africa.',
       checklist: ['Property negotiation terms', 'Hospitality management phrases', 'Formal contract drafting'],
-      payoutUsd: 6.2,
+      payoutUsd: 800 / 130,
       slotsLeft: 1,
       postedDate: '12 hours ago',
       startDate: futureDate(11)
@@ -191,7 +191,7 @@
       levelName: 'Beginner',
       goal: 'Mount Kilimanjaro expedition preparation. Needs mountain camp communication and emergency terms.',
       checklist: ['Mountain expedition terms', 'Basic health & safety phrases', 'Guide coordination'],
-      payoutUsd: 3.85,
+      payoutUsd: 500 / 130,
       slotsLeft: 5,
       postedDate: '13 hours ago',
       startDate: futureDate(14)
@@ -206,7 +206,7 @@
       levelName: 'Intermediate',
       goal: 'Agricultural development researcher focusing on sustainable farming practices in rural communities.',
       checklist: ['Farming & crop terminology', 'Rural community outreach', 'Cooperative meetings'],
-      payoutUsd: 4.6,
+      payoutUsd: 600 / 130,
       slotsLeft: 2,
       postedDate: '14 hours ago',
       startDate: futureDate(16)
@@ -221,7 +221,7 @@
       levelName: 'Advanced',
       goal: 'Journalistic reporting and documentary script reviews in Swahili media circles.',
       checklist: ['Media & broadcasting terms', 'Political discourse analysis', 'Interview execution'],
-      payoutUsd: 5.4,
+      payoutUsd: 700 / 130,
       slotsLeft: 3,
       postedDate: '15 hours ago',
       startDate: futureDate(20)
@@ -236,7 +236,7 @@
       levelName: 'Beginner',
       goal: 'Marine biology research assistant focusing on coral reef preservation along the Indian Ocean coast.',
       checklist: ['Marine life vocabulary', 'Dredging & diving terminology', 'Local fisherman interviews'],
-      payoutUsd: 3.85,
+      payoutUsd: 500 / 130,
       slotsLeft: 4,
       postedDate: '16 hours ago',
       startDate: futureDate(13)
@@ -251,7 +251,7 @@
       levelName: 'Business & NGO',
       goal: 'Pan-African trade policy advocate requiring high-level economic negotiation vocabulary.',
       checklist: ['Trade agreements', 'Economic policy phrasing', 'Multilateral diplomacy'],
-      payoutUsd: 6.2,
+      payoutUsd: 800 / 130,
       slotsLeft: 1,
       postedDate: '17 hours ago',
       startDate: futureDate(22)
@@ -266,7 +266,7 @@
       levelName: 'Intermediate',
       goal: 'Shipping and maritime logistics coordinator at East African ports.',
       checklist: ['Port operations terminology', 'Cargo handling instructions', 'Customs clearance dialogue'],
-      payoutUsd: 4.6,
+      payoutUsd: 600 / 130,
       slotsLeft: 2,
       postedDate: '18 hours ago',
       startDate: futureDate(19)
@@ -281,7 +281,7 @@
       levelName: 'Beginner',
       goal: 'Infrastructure project supply chain analyst needing day-to-day conversational competence.',
       checklist: ['Supply chain terminology', 'Daily office communication', 'Inventory tracking terms'],
-      payoutUsd: 3.85,
+      payoutUsd: 500 / 130,
       slotsLeft: 3,
       postedDate: '19 hours ago',
       startDate: futureDate(7)
@@ -296,7 +296,7 @@
       levelName: 'Advanced',
       goal: 'Translating European classical literature and educational textbooks into Swahili.',
       checklist: ['Literary translation', 'Academic syntax', 'Pedagogical terminology'],
-      payoutUsd: 5.4,
+      payoutUsd: 700 / 130,
       slotsLeft: 2,
       postedDate: '20 hours ago',
       startDate: futureDate(25)
@@ -311,7 +311,7 @@
       levelName: 'Business & NGO',
       goal: 'Pharmaceutical supply and healthcare distribution operations across East Africa.',
       checklist: ['Medical distribution terms', 'Regulatory compliance', 'Wholesale negotiations'],
-      payoutUsd: 6.2,
+      payoutUsd: 800 / 130,
       slotsLeft: 1,
       postedDate: '21 hours ago',
       startDate: futureDate(10)
@@ -326,7 +326,7 @@
       levelName: 'Intermediate',
       goal: 'Coffee and tea export trade coordination with local cooperative farms.',
       checklist: ['Agricultural grading terms', 'Cooperative pricing dialogue', 'Export logistics'],
-      payoutUsd: 4.6,
+      payoutUsd: 600 / 130,
       slotsLeft: 4,
       postedDate: '22 hours ago',
       startDate: futureDate(12)
@@ -341,7 +341,7 @@
       levelName: 'Beginner',
       goal: 'Archaeological excavation field team member working in the Rift Valley.',
       checklist: ['Excavation tools vocabulary', 'Camp coordination', 'Local community interactions'],
-      payoutUsd: 3.85,
+      payoutUsd: 500 / 130,
       slotsLeft: 3,
       postedDate: '23 hours ago',
       startDate: futureDate(15)
@@ -356,7 +356,7 @@
       levelName: 'Advanced',
       goal: 'Telecommunications network rollout strategy and governmental licensing discussions.',
       checklist: ['Telecom regulatory terminology', 'Technical negotiations', 'Government briefing format'],
-      payoutUsd: 5.4,
+      payoutUsd: 700 / 130,
       slotsLeft: 2,
       postedDate: '1 day ago',
       startDate: futureDate(21)
@@ -371,7 +371,7 @@
       levelName: 'Intermediate',
       goal: 'Wildlife veterinary medicine coordination and field rescue operations.',
       checklist: ['Veterinary terminology', 'Emergency field communication', 'Animal welfare advocacy'],
-      payoutUsd: 4.6,
+      payoutUsd: 600 / 130,
       slotsLeft: 2,
       postedDate: '1 day ago',
       startDate: futureDate(16)
@@ -386,7 +386,7 @@
       levelName: 'Beginner',
       goal: 'Mining exploration safety inspection and operational compliance reporting.',
       checklist: ['Mining safety vocabulary', 'Inspection protocols', 'Equipment terminology'],
-      payoutUsd: 3.85,
+      payoutUsd: 500 / 130,
       slotsLeft: 3,
       postedDate: '1 day ago',
       startDate: futureDate(11)
@@ -401,7 +401,7 @@
       levelName: 'Business & NGO',
       goal: 'Fintech partnership development and mobile money platform integration.',
       checklist: ['Digital payments vocabulary', 'API integration discussion', 'Merchant onboarding'],
-      payoutUsd: 6.2,
+      payoutUsd: 800 / 130,
       slotsLeft: 1,
       postedDate: '1 day ago',
       startDate: futureDate(9)
@@ -416,7 +416,7 @@
       levelName: 'Intermediate',
       goal: 'Vocational education training curriculum design for technical schools.',
       checklist: ['Vocational training terms', 'Classroom instruction phrasing', 'Assessment terminology'],
-      payoutUsd: 4.6,
+      payoutUsd: 600 / 130,
       slotsLeft: 4,
       postedDate: '1 day ago',
       startDate: futureDate(17)
@@ -431,7 +431,7 @@
       levelName: 'Beginner',
       goal: 'Humanitarian aid distribution logistics and community welfare assessment.',
       checklist: ['Humanitarian aid terms', 'Needs assessment dialogue', 'Distribution center coordination'],
-      payoutUsd: 3.85,
+      payoutUsd: 500 / 130,
       slotsLeft: 2,
       postedDate: '1 day ago',
       startDate: futureDate(8)
@@ -446,7 +446,7 @@
       levelName: 'Advanced',
       goal: 'Smart city infrastructure planning and digital governance development.',
       checklist: ['Urban planning vocabulary', 'Smart city tech terms', 'Government committee reporting'],
-      payoutUsd: 5.4,
+      payoutUsd: 700 / 130,
       slotsLeft: 1,
       postedDate: '1 day ago',
       startDate: futureDate(24)
@@ -461,7 +461,7 @@
       levelName: 'Intermediate',
       goal: 'Children book illustration publishing and cultural folklore preservation.',
       checklist: ['Folklore narration structure', 'Publishing industry terms', 'Creative storytelling phrasing'],
-      payoutUsd: 4.6,
+      payoutUsd: 600 / 130,
       slotsLeft: 3,
       postedDate: '1 day ago',
       startDate: futureDate(13)
@@ -694,7 +694,7 @@
 
     if ($('#heroRateUsd')) {
       $('#heroRateUsd').textContent =
-        `${formatPrice(16)}–${formatPrice(28)}`;
+        `${formatPrice(500 / 130)}–${formatPrice(800 / 130).replace(cfg.code, '')}`;
     }
 
     updateCertificateFee();
@@ -1623,7 +1623,8 @@
       if (!sessionStorage.getItem('mt_nudge_dismissed')) {
         nudgeCard.classList.add('show');
       }
-    }, 3500);
+      setTimeout(() => nudgeCard.classList.remove('show'), 14000);
+    }, 6000);
 
     closeNudge?.addEventListener('click', () => {
       nudgeCard.classList.remove('show');
