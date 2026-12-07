@@ -164,13 +164,13 @@
   }
 
   /* ---------- APPROVALS ---------- */
-  var AP = { tab: 'applications', f: 'pending' };
+  var AP = { tab: 'certificates', f: 'pending_verification' };
   function vApprovals(alive) {
     var T = {
-      applications: { t: 'tutor_applications', ord: 'submitted_at', pst: ['pending', 'approved', 'rejected'], ok: ['approved', 'Approve'], no: ['rejected', 'Reject'], rpc: 'admin_set_application_status', key: 'user_id', arg: 'p_user' },
-      certificates: { t: 'certificates', ord: 'created_at', pst: ['pending', 'issued', 'rejected'], ok: ['issued', 'Issue'], no: ['rejected', 'Reject'], rpc: 'admin_set_certificate_status', key: 'id', arg: 'p_id' },
+      applications: { t: 'tutor_applications', ord: 'created_at', pst: ['pending', 'submitted', 'under_review', 'approved', 'rejected'], ok: ['approved', 'Approve'], no: ['rejected', 'Reject'], rpc: 'admin_set_application_status', key: 'user_id', arg: 'p_user' },
+      certificates: { t: 'certificates', ord: 'created_at', pst: ['pending_verification', 'issued', 'rejected'], ok: ['issued', 'Issue'], no: ['rejected', 'Reject'], rpc: 'admin_set_certificate_status', key: 'id', arg: 'p_id' },
       orders: { t: 'certificate_orders', ord: 'created_at', pst: ['awaiting_payment', 'paid', 'scheduled', 'completed', 'cancelled'], ok: ['paid', 'Mark paid'], no: ['cancelled', 'Cancel'], rpc: 'admin_set_order_status', key: 'id', arg: 'p_id' },
-      reservations: { t: 'learner_reservations', ord: 'created_at', pst: ['pending', 'approved', 'declined'], ok: ['approved', 'Approve'], no: ['declined', 'Decline'], rpc: 'admin_set_reservation_status', key: 'id', arg: 'p_id' }
+      reservations: { t: 'slot_reservations', ord: 'created_at', pst: ['pending', 'approved', 'declined'], ok: ['approved', 'Approve'], no: ['declined', 'Decline'], rpc: 'admin_set_slot_reservation_status', key: 'id', arg: 'p_id' }
     }[AP.tab];
     return Promise.all([q(sb.from(T.t).select('*').order(T.ord, { ascending: false }).limit(600)), fetchStats().catch(function () { })]).then(function (r) {
       var all = r[0]; if (!alive()) return;
@@ -183,15 +183,15 @@
           if (AP.tab === 'applications') detail = esc(x.specialty || x.languages || '') + '<br><span class="muted">' + esc((x.experience || x.experience_note || '').slice(0, 90)) + '</span>';
           if (AP.tab === 'certificates') detail = esc(x.certificate_title || x.certificate_type || '');
           if (AP.tab === 'orders') detail = esc(x.currency) + ' ' + U.n(x.amount) + ' · ' + esc(x.country_code || '') + (x.paid_at ? '<br><span class="muted">paid ' + U.dt(x.paid_at) + '</span>' : '');
-          if (AP.tab === 'reservations') detail = esc(x.learner_name || '') + ' · ' + esc(x.learner_country || '') + '<br><span class="muted">' + U.date(x.preferred_start_date || x.scheduled_date) + '</span>';
+          if (AP.tab === 'reservations') detail = esc(x.learner_name || '') + (x.specialty ? ' · ' + esc(x.specialty) : '') + '<br><span class="muted">starts ' + U.date(x.preferred_start) + '</span>';
           var id = x[T.key];
           return '<tr><td>' + userCell(p, x.full_name || x.tutor_name || uid, x.email || x.tutor_email || (p && p.email)) + '</td><td>' + detail + '</td><td class="nowrap">' + U.dt(x[T.ord]) + '</td><td>' + U.tag(x.status) + '</td><td><div class="row-actions">' +
-            (x.status !== T.ok[0] ? '<button class="btn ok sm" data-act="ok" data-id="' + id + '">' + T.ok[1] + '</button>' : '') + (x.status !== T.no[0] ? '<button class="btn no sm" data-act="no" data-id="' + id + '">' + T.no[1] + '</button>' : '') + '</div></td></tr>';
+            ((x.status !== T.ok[0] && x.status !== 'completed') ? '<button class="btn ok sm" data-act="ok" data-id="' + id + '">' + T.ok[1] + '</button>' : '') + (x.status !== T.no[0] ? '<button class="btn no sm" data-act="no" data-id="' + id + '">' + T.no[1] + '</button>' : '') + '</div></td></tr>';
         });
-        render('<div class="card p"><div class="tabs">' + [['applications', 'Applications'], ['certificates', 'Certificates'], ['orders', 'Orders'], ['reservations', 'Reservations']].map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (AP.tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>' +
+        render('<div class="card p"><div class="tabs">' + [['certificates', 'Certificates'], ['orders', 'Orders'], ['reservations', 'Reservations'], ['applications', 'Applications']].map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (AP.tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>' +
           '<div class="chips" style="margin:14px 0">' + ['all'].concat(T.pst).map(function (s) { return '<button class="fchip' + (AP.f === s ? ' on' : '') + '" data-f="' + s + '">' + s.replace(/_/g, ' ') + (s !== 'all' ? ' (' + (counts[s] || 0) + ')' : '') + '</button>'; }).join('') + '</div>' +
           table(['Person', 'Details', 'Date', 'Status', ''], body, 'Nothing in this list') + (rows.length > 200 ? '<p class="muted">Showing the newest 200 of ' + rows.length + '.</p>' : '') + '</div>');
-        U.$$('[data-tab]').forEach(function (b) { b.onclick = function () { AP.tab = b.dataset.tab; AP.f = AP.tab === 'orders' ? 'awaiting_payment' : 'pending'; load(); }; });
+        U.$$('[data-tab]').forEach(function (b) { b.onclick = function () { AP.tab = b.dataset.tab; AP.f = AP.tab === 'orders' ? 'paid' : AP.tab === 'certificates' ? 'pending_verification' : 'pending'; load(); }; });
         U.$$('[data-f]').forEach(function (b) { b.onclick = function () { AP.f = b.dataset.f; load(); }; });
         wireActions(main, function (a, d, btn) {
           var st = a === 'ok' ? T.ok[0] : T.no[0], args = {}; args[T.arg] = d.id; args.p_status = st;
