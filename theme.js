@@ -8,7 +8,7 @@
   function apply(m) {
     root.setAttribute('data-theme', m);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', m === 'dark' ? '#080c1f' : '#f4f6fb');
+    if (meta) meta.setAttribute('content', m === 'dark' ? '#111111' : '#f3eee3');
   }
   apply(stored() || system());
   if (window.matchMedia) {

@@ -6,7 +6,7 @@
 ===================================================== */
 (function () {
   'use strict';
-  var NAVY = '#14213d', GOLD = '#a8832a', GOLD2 = '#d8bb6a', INK = '#344054', MUTE = '#667085';
+  var NAVY = '#1a1816', GOLD = '#a8832a', GOLD2 = '#d8bb6a', INK = '#344054', MUTE = '#667085';
   var SERIF = "'Cormorant Garamond', Georgia, 'Times New Roman', serif";
   var SCRIPT = "'Pinyon Script', 'Brush Script MT', cursive";
   var SANS = "Inter, system-ui, sans-serif";
@@ -74,7 +74,7 @@
     c.save();
     [[-1, -0.18], [1, 0.18]].forEach(function (s) {
       c.save(); c.translate(cx, cy + 40); c.rotate(s[1]);
-      var g = c.createLinearGradient(0, 0, 0, 104); g.addColorStop(0, '#1f2f5a'); g.addColorStop(1, '#0f1b38');
+      var g = c.createLinearGradient(0, 0, 0, 104); g.addColorStop(0, '#2b2723'); g.addColorStop(1, '#141210');
       c.fillStyle = g; c.beginPath(); c.moveTo(s[0] * 6, 0); c.lineTo(s[0] * 62, 0); c.lineTo(s[0] * 62, 104); c.lineTo(s[0] * 34, 86); c.lineTo(s[0] * 6, 104); c.closePath(); c.fill();
       c.strokeStyle = GOLD2; c.lineWidth = 2; c.stroke(); c.restore();
     });

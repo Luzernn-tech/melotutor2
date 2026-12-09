@@ -79,7 +79,7 @@
 
   /* charts */
   var NS = 'http://www.w3.org/2000/svg';
-  U.PALETTE = ['#6366f1', '#14b8a6', '#f59e0b', '#ec4899', '#38bdf8', '#a3e635', '#f97316', '#94a3b8'];
+  U.PALETTE = ['#d9541e', '#8a7a5c', '#f0a67d', '#5f5a50', '#c9b99a', '#a4401a', '#e8cdb0', '#b5ab98'];
   function tipFor(host) {
     var t = document.createElement('div'); t.className = 'tip'; t.hidden = true; host.appendChild(t); return t;
   }
