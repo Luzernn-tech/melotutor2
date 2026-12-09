@@ -21,8 +21,8 @@
 
   const $ = (id) => document.getElementById(id);
 
-  /* The fee is KSh 200. USD and TZS are worked out from it with today's exchange rates. */
-  const CERTIFICATE_FEE_KES = 200;
+  /* The fee is USD $1. KSh and TSh are worked out from it with today's exchange rates. */
+  const CERTIFICATE_FEE_USD = 1;
 
   const exchangeRates = {
     KES: 130,
@@ -73,33 +73,32 @@
   /* ---------- CERTIFICATE FEE AND EXCHANGE RATES ---------- */
 
   function getCertificateAmount(currency) {
-    if (currency === 'KES') return CERTIFICATE_FEE_KES;
-
     const kesRate = exchangeRates.KES;
+    if (currency === 'KES') return Math.round(CERTIFICATE_FEE_USD * kesRate);
     const rate = exchangeRates[currency];
 
     if (currency === 'USD') {
       if (!kesRate || !Number.isFinite(kesRate)) throw new Error('Exchange rate unavailable.');
-      return Math.round(CERTIFICATE_FEE_KES / kesRate * 100) / 100;
+      return CERTIFICATE_FEE_USD;
     }
 
     if (!rate || !Number.isFinite(rate) || !kesRate || !Number.isFinite(kesRate)) {
       throw new Error('Exchange rate unavailable.');
     }
 
-    /* KSh 200 -> USD -> local currency, at the live rate */
-    return Math.round(CERTIFICATE_FEE_KES / kesRate * rate);
+    /* USD $1 -> local currency, at the live rate */
+    return Math.round(CERTIFICATE_FEE_USD * rate);
   }
 
   function formatCertificateFee(currency) {
     const usd = getCertificateAmount('USD').toFixed(2);
 
     if (currency === 'KES') {
-      return 'KSh ' + CERTIFICATE_FEE_KES.toLocaleString('en-KE') + ' (about USD $' + usd + ')';
+      return 'KSh ' + getCertificateAmount('KES').toLocaleString('en-KE') + ' (USD $' + usd + ')';
     }
 
     if (currency === 'TZS') {
-      return 'TSh ' + getCertificateAmount('TZS').toLocaleString('en-TZ') + ' (KSh ' + CERTIFICATE_FEE_KES + ' · about USD $' + usd + ')';
+      return 'TSh ' + getCertificateAmount('TZS').toLocaleString('en-TZ') + ' (USD $' + usd + ')';
     }
 
     return '$' + usd + ' USD';
@@ -116,7 +115,7 @@
     try {
       fee.textContent = formatCertificateFee(currency);
     } catch (err) {
-      fee.textContent = 'KSh ' + CERTIFICATE_FEE_KES;
+      fee.textContent = 'USD $1';
     }
   }
 

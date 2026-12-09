@@ -501,9 +501,8 @@
     }
   };
 
-  /* The certificate fee is KSh 200. USD and TZS follow from it at today's rates. */
-  const CERTIFICATE_FEE_KES = 200;
-  function certificateFeeUsd() { return CERTIFICATE_FEE_KES / currencyConfig.KES.rate; }
+  /* The certificate fee is USD $1. KSh and TSh follow from it at today's rates. */
+  function certificateFeeUsd() { return 1; }
 
   /* Escape text from the database before it goes into the page. */
   function escHtml(v) {

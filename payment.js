@@ -138,8 +138,8 @@
   /* =========================================================
      3. PAYMENT PAGE UI CONTROLLER (payment)
   ========================================================= */
-  /* The fee is KSh 200. Tanzania pays the same value in TZS at today's exchange rate. */
-  var FEE_KES = 200;
+  /* The fee is USD $1, charged in KSh or TSh at today's exchange rate. */
+  var FEE_USD = 1;
   var RATES = { KES: 130, TZS: 2645 };
   var ratesReady = fetch('https://open.er-api.com/v6/latest/USD')
     .then(function (r) { return r.json(); })
@@ -148,7 +148,8 @@
       return false;
     })
     .catch(function () { return false; });
-  function feeTzs() { return Math.round(FEE_KES / RATES.KES * RATES.TZS); }
+  function feeKes() { return Math.round(FEE_USD * RATES.KES); }
+  function feeTzs() { return Math.round(FEE_USD * RATES.TZS); }
 
   document.addEventListener('DOMContentLoaded', function () {
     var yearEl = document.getElementById('payYear');
@@ -174,10 +175,10 @@
     function updateRegionUI() {
       var val = regionSelect.value;
       [].forEach.call(regionSelect.options, function (o) {
-        o.textContent = o.textContent.replace(/\((KSh|Tsh)[^)]*\)/, o.value === 'KES' ? '(KSh ' + FEE_KES + ')' : '(Tsh ' + feeTzs().toLocaleString('en-US') + ')');
+        o.textContent = o.textContent.replace(/\((KSh|Tsh)[^)]*\)/, o.value === 'KES' ? '(KSh ' + feeKes() + ')' : '(Tsh ' + feeTzs().toLocaleString('en-US') + ')');
       });
       if (val === 'KES') {
-        if (amountDisplay) amountDisplay.textContent = 'KSh ' + FEE_KES;
+        if (amountDisplay) amountDisplay.textContent = 'KSh ' + feeKes();
         if (phoneInput) phoneInput.placeholder = '0712345678 or 0112345678';
         if (phoneHint) phoneHint.textContent = 'Enter your Safaricom M-Pesa registered number.';
       } else {
@@ -227,7 +228,7 @@
         await ratesReady;    /* so the Tanzania amount uses today's rate */
 
         if (region === 'KES') {
-          await initiateDarajaStkPush(phone, FEE_KES, 'MT-FEES-KES');
+          await initiateDarajaStkPush(phone, feeKes(), 'MT-FEES-KES');
         } else {
           var provider = region.indexOf('VODACOM') !== -1
             ? 'vodacom'
