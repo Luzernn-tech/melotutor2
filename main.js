@@ -675,7 +675,7 @@
     if ($('#currSymbolBadge')) {
       /* the flag always matches the currency shown: globe for USD, Kenya for KSh, Tanzania for TSh */
       const flagCode = currentCurrency === 'KES' ? 'KE' : currentCurrency === 'TZS' ? 'TZ' : '';
-      $('#currSymbolBadge').innerHTML = (window.MT_COUNTRY ? window.MT_COUNTRY.flagImg(flagCode, 18) + ' ' : '') + escHtml(cfg.symbol);
+      $('#currSymbolBadge').textContent = cfg.symbol;
     }
 
     $$('.currency-option').forEach(opt => {
