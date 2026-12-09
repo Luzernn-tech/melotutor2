@@ -469,7 +469,8 @@
   ];
 
   /* Application State */
-  let currentCurrency = (window.MT_COUNTRY && window.MT_COUNTRY.savedCurrency()) || 'USD';
+  /* Prices always open in US dollars. A visitor can switch, but the next visit starts in USD again. */
+  let currentCurrency = 'USD';
   let currentLevel = 'all';
   let currentSort = 'featured';
   let searchQuery = '';
@@ -631,14 +632,8 @@
     setupNudge();
     loadExchangeRates();
 
-    /* signed-in people see their own country's flag and currency straight away */
-    if (window.MT_COUNTRY && window.sb) {
-      window.MT_COUNTRY.sync(window.sb).then(function (code) {
-        if (!code) return;
-        currentCurrency = window.MT_COUNTRY.currencyFor(code);
-        refreshCurrencyDisplays();
-      });
-    }
+    /* keep the signed-in person's country up to date; prices still open in USD */
+    if (window.MT_COUNTRY && window.sb) window.MT_COUNTRY.sync(window.sb);
   }
 
   function setupYear() {
@@ -678,9 +673,8 @@
     const cfg = currencyConfig[currentCurrency];
 
     if ($('#currSymbolBadge')) {
-      /* the flag is the person's own country when they are signed in, otherwise the currency's country */
-      const mine = window.MT_COUNTRY ? window.MT_COUNTRY.saved() : '';
-      const flagCode = mine || (currentCurrency === 'KES' ? 'KE' : currentCurrency === 'TZS' ? 'TZ' : '');
+      /* the flag always matches the currency shown: globe for USD, Kenya for KSh, Tanzania for TSh */
+      const flagCode = currentCurrency === 'KES' ? 'KE' : currentCurrency === 'TZS' ? 'TZ' : '';
       $('#currSymbolBadge').innerHTML = (window.MT_COUNTRY ? window.MT_COUNTRY.flagImg(flagCode, 18) + ' ' : '') + escHtml(cfg.symbol);
     }
 
