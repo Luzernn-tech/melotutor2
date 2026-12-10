@@ -11,11 +11,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css?v=20261210c">
-<script src="urls.js?v=20261210c"></script>
+<link rel="stylesheet" href="style.css?v=20261210b">
+<script src="urls.js?v=20261210b"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<script src="theme.js?v=20261210c"></script>
-<link rel="stylesheet" href="theme.css?v=20261210c">
+<script src="theme.js?v=20261210b"></script>
+<link rel="stylesheet" href="theme.css?v=20261210b">
 </head>
 <body data-page="home">
 
@@ -47,7 +47,7 @@
 
       <button type="button" class="theme-toggle" data-theme-toggle></button>
 
-      <a class="top-cta" href="signup" data-cta="primary">Start earning</a>
+      <a class="top-cta" href="signup">Become a tutor</a>
 
       <button type="button" class="menu-toggle" id="menuToggleBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteSidebar">
         <span></span><span></span><span></span>
@@ -82,7 +82,7 @@
 
     <div class="sidebar-bottom">
       <p>Ready to teach? Create a tutor account.</p>
-      <a class="btn sidebar-apply" href="signup" data-cta="primary">Start earning →</a>
+      <a class="btn sidebar-apply" href="signup">Become a tutor →</a>
     </div>
   </aside>
 </div>
@@ -95,17 +95,16 @@
       <div>
         <div class="pill"><i></i> Swahili tutoring network</div>
         <h1>Teach Swahili to <em>learners worldwide.</em></h1>
-        <p class="sub">Teach 1-on-1 Swahili sessions online. Pick a learner brief, reserve your slot, and get paid to M-Pesa or mobile money. Joining is free.</p>
+        <p class="sub">Browse open learner requests, reserve a teaching slot, and start earning through 1-on-1 online Swahili sessions.</p>
         <div class="hero-actions">
-          <a class="btn" href="signup" data-cta="primary">Start earning →</a>
-          <a class="btn ghost" href="#learners">Browse learner briefs</a>
+          <a class="btn" href="#learners">Explore requests</a>
+          <a class="btn ghost" href="signup">Apply as a tutor →</a>
         </div>
         <div class="proof-row">
           <div><strong>Live</strong><span>Learner briefs</span></div>
           <div><strong id="heroRateUsd">$4–$6</strong><span>Per 60-min session</span></div>
-          <div><strong>M-Pesa</strong><span>Withdraw to mobile money</span></div>
+          <div><strong>Mobile Money</strong><span>Direct payouts</span></div>
         </div>
-        <div class="trust-strip" id="trustStrip" hidden></div>
       </div>
 
       <div class="hero-card">
@@ -163,10 +162,10 @@
     <div class="card expand-banner">
       <div>
         <div class="eyebrow">Tutor accounts</div>
-        <h3>Found a brief you like?</h3>
-        <p>Save it and reserve your slot in under a minute. You only create a free account when you send your request, and we keep everything you typed.</p>
+        <h3>Save requests and submit reservations</h3>
+        <p>Browsing is free. Create an account or sign in to save requests and reserve a slot.</p>
       </div>
-      <a class="btn" href="signup" data-cta="primary">Start earning →</a>
+      <a class="btn" href="signup">Create an account →</a>
     </div>
   </section>
 
@@ -188,9 +187,7 @@
         <p style="font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:12px">
           Issued upon completing your assessment and certification process. Recognized across the MeloTutor global network.
         </p>
-        <div style="font-size:12px;color:var(--ok);font-weight:700;margin-bottom:14px">✓ Official digital &amp; printable credential</div>
-        <a class="btn" id="certCta" href="signup?next=certification" data-cta="cert">Verify &amp; unlock your certificate <span id="certCtaPrice">$1.00</span></a>
-        <p style="font-size:12px;color:var(--muted);margin-top:8px">One-time. Pay with M-Pesa, mobile money or card.</p>
+        <div style="font-size:12px;color:#4ade80;font-weight:700">✓ Official digital &amp; printable credential</div>
       </div>
       <div class="cert-preview-frame"><canvas id="homeCertCanvas" width="1600" height="1130" role="img" aria-label="Sample MeloTutor certificate"></canvas></div>
       </div>
@@ -235,15 +232,15 @@
         <div class="eyebrow">Tutor certification</div>
         <div class="fee-price" id="feePriceDisplay">KSh 130 <span style="font-size:13px;font-weight:500;color:var(--muted)">certificate fee</span></div>
         <span class="fee-hint" id="currencyHintArea">Prefer local currency? <button type="button" id="hintSwitchBtn">Switch to KES / TZS</button></span>
-        <p style="font-size:13px;color:var(--muted);margin-top:10px">One-time, no subscription. The fee pays for identity checks, so learners only meet real, verified tutors, and it unlocks everything below straight away.</p>
+        <p style="font-size:13px;color:var(--muted);margin-top:10px">The small one-time certificate fee covers secure identity verification, platform credential generation, and instant anti-spam routing so only verified, dedicated instructors connect with global students.</p>
         <div class="fee-list">
-          <div><span>✓</span> Your verified tutor badge and printable certificate</div>
-          <div><span>✓</span> Your reserved slots confirmed, with priority on new briefs</div>
-          <div><span>✓</span> Withdraw earnings to M-Pesa or mobile money</div>
-          <div><span>✓</span> Level-ups with up to +20% bonus on every session</div>
+          <div><span>✓</span> Official MeloTutor Teaching Certificate</div>
+          <div><span>✓</span> Priority access to global learner requests</div>
+          <div><span>✓</span> Manage reservations and saved briefs</div>
+          <div><span>✓</span> Direct withdrawals via M-Pesa &amp; Mobile Money</div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn" href="signup" data-cta="primary">Start earning →</a>
+          <a class="btn" href="signup">Become a tutor →</a>
           <a class="btn ghost" href="login">Tutor login</a>
         </div>
       </div>
@@ -252,7 +249,7 @@
         <div>
           <div class="eyebrow">Schedule estimator</div>
           <h3 style="font-size:19px;margin:6px 0">Plan your weekly hours</h3>
-          <p style="font-size:12.5px;color:var(--muted)">Based on the average pay of open briefs: <span id="estimatorRate">$4.62/hr</span>. Levels add up to +20%.</p>
+          <p style="font-size:12.5px;color:var(--muted)">Based on an average <span id="estimatorRate">$20/hr</span> session rate.</p>
           <div class="range-wrap">
             <div class="range-head"><span>Sessions per week</span><strong id="sessLabel" style="color:var(--gold2)">6 sessions</strong></div>
             <input type="range" id="sessRange" min="1" max="20" value="6" aria-label="Sessions per week">
@@ -291,11 +288,6 @@
   </section>
 
 </main>
-
-<section id="voices" hidden>
-    <div class="sec-head"><div><div class="eyebrow">Tutors say</div><h2>Real tutors, <em>real sessions</em></h2></div></div>
-    <div class="voices-grid" id="voicesGrid"></div>
-  </section>
 
 <footer>
   <div class="wrap foot-in">
@@ -392,7 +384,7 @@
 
     <div id="viewReserve" hidden>
       <p style="font-size:12.5px;color:var(--muted2);background:var(--input);border:1px solid var(--line2);padding:11px 13px;border-radius:11px;margin-bottom:14px">
-        <strong style="color:var(--gold2)">Almost there:</strong> fill this in and send. If you are new, you will create a free account on the next screen. We keep your answers.
+        <strong style="color:var(--gold2)">Slot reservation:</strong> Sign in to submit your reservation request for this learner brief.
       </p>
       <form id="reserveForm">
         <div class="row2">
@@ -459,7 +451,7 @@
       <div class="acc-body">Earnings are credited upon completing each 60-minute session and can be withdrawn directly via M-Pesa and mobile money.</div>
     </details>
     <div style="margin-top:14px;display:flex;gap:10px">
-      <a class="btn sm" href="signup" style="flex:1" data-cta="primary">Start earning →</a>
+      <a class="btn sm" href="signup" style="flex:1">Apply to become a tutor →</a>
     </div>
   </div>
 </div>
@@ -507,12 +499,10 @@
 
 <!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=20261210c"></script>
-<script src="countries.js?v=20261210c"></script>
-<script src="qr.js?v=20261210c"></script>
-<script src="certificate.js?v=20261210c"></script>
-<div class="sticky-cta" id="stickyCta"><div><strong>Earn teaching Swahili</strong><span>Free to join · $1 certificate</span></div><a class="btn" href="signup" data-cta="primary" id="stickyCtaBtn">Start earning</a></div>
-<script src="main.js?v=20261210c"></script>
-<script src="growth.js?v=20261210c"></script>
+<script src="config.js?v=20261210b"></script>
+<script src="countries.js?v=20261210b"></script>
+<script src="qr.js?v=20261210b"></script>
+<script src="certificate.js?v=20261210b"></script>
+<script src="main.js?v=20261210b"></script>
 </body>
 </html>

@@ -291,81 +291,9 @@
       (p ? '<div class="ring" style="--v:' + pct + '"><b>' + pct + '%</b><span>' + (nx ? 'to ' + esc(nx.name) : 'top level') + '</span></div>' : '');
   }
 
-
-  /* ---------- "Get paid" checklist ---------- */
-  function renderChecklist() {
-    const el = $('checklist'); if (!el) return;
-    const C = window.MT_COUNTRY, p = D.profile || {};
-    const hasCountry = !!(C && C.norm(p.country_code));
-    const hasPayout = (D.accts || []).length > 0;
-    const certified = (D.certs || []).some(function (c) { return /issued|approved|verified/i.test(c.status); });
-    const applied = (D.myRes || []).length > 0;
-    const taught = D.sessions.some(function (s) { return s.status === 'completed'; });
-    const paid = (D.withdrawals || []).some(function (w) { return w.status === 'paid'; });
-    const steps = [
-      { done: hasCountry && hasPayout, t: 'Complete your profile', s: !hasCountry ? 'Choose your country' : 'Add the M-Pesa or mobile money number you want to be paid on', href: !hasCountry ? '#profile' : '#earnings', go: !hasCountry ? 'Set country' : 'Add payout number' },
-      { done: certified, t: 'Verify your certificate', s: 'Unlocks your verified badge and confirms your reserved slots', href: 'certification', go: 'Verify now' },
-      { done: applied, t: 'Apply to your first brief', s: 'Pick a learner and reserve a teaching slot', href: '#requests', go: 'Browse briefs' },
-      { done: taught, t: 'Teach your first session', s: 'Show up on time and you move toward your next level', href: '#sessions', go: 'See sessions' },
-      { done: paid, t: 'Get your first payout', s: 'Withdraw to M-Pesa or mobile money', href: '#earnings', go: 'Withdraw' }
-    ];
-    const left = steps.filter(function (s) { return !s.done; });
-    if (!left.length) { el.hidden = true; return; }
-    const pct = Math.round((steps.length - left.length) / steps.length * 100);
-    const next = left[0];
-    el.hidden = false;
-    el.innerHTML = '<div class="cl-head"><div><h2>Get paid in ' + left.length + (left.length === 1 ? ' step' : ' steps') + '</h2><p>' + pct + '% done. Next: ' + esc(next.t.toLowerCase()) + '.</p></div><a class="btn btn-gold" href="' + next.href + '">' + esc(next.go) + '</a></div>' +
-      '<div class="pbar"><i style="width:' + Math.max(pct, 6) + '%"></i></div>' +
-      '<ol class="cl-steps">' + steps.map(function (s) {
-        return '<li class="' + (s.done ? 'done' : s === next ? 'now' : '') + '"><span class="ck">' + (s.done ? '✓' : '') + '</span><div><b>' + esc(s.t) + '</b><small>' + esc(s.s) + '</small></div></li>';
-      }).join('') + '</ol>';
-  }
-
-  /* briefs they saved on the home page that are still open */
-  function renderSavedNudge() {
-    const el = $('savedNudge'); if (!el) return;
-    let ids = [];
-    try { ids = JSON.parse(localStorage.getItem('mt_shortlist') || '[]'); } catch (e) { ids = []; }
-    const open = (D.requests || []).filter(function (r) { return ids.indexOf(r.id) !== -1 || ids.indexOf('live_' + r.id) !== -1; });
-    if (!open.length) { el.hidden = true; return; }
-    const slots = open.reduce(function (t, r) { return t + (Number(r.slots_available) || 0); }, 0);
-    const worth = open.reduce(function (t, r) { return t + (Number(r.payout_kes) || 0); }, 0);
-    el.hidden = false;
-    el.innerHTML = '<div><b>You saved ' + open.length + (open.length === 1 ? ' brief' : ' briefs') + '</b><span>Together worth about ' + kes(worth) + ' per session round. ' + slots + (slots === 1 ? ' slot is' : ' slots are') + ' still open. Reserve before they fill.</span></div><em>Review →</em>';
-  }
-
-  /* ---------- alert settings ---------- */
-  function renderAlerts() {
-    const f = $('alertsForm'); if (!f || f.dataset.ready) return; f.dataset.ready = '1';
-    const msg = function (t, bad) { const m = $('alMsg'); m.textContent = t; m.className = 'dmsg' + (bad ? ' bad' : t ? ' ok' : ''); };
-    const phoneWrap = function () { $('alPhoneWrap').hidden = !($('alWa').checked || $('alSms').checked); };
-    ['alWa', 'alSms'].forEach(function (id) { $(id).addEventListener('change', phoneWrap); });
-    sb.from('notification_prefs').select('*').eq('user_id', user.id).maybeSingle().then(function (r) {
-      const p = r && r.data; if (!p) return;
-      $('alNew').checked = p.new_briefs; $('alSaved').checked = p.saved_reminders;
-      $('alEmail').checked = p.via_email; $('alWa').checked = p.via_whatsapp; $('alSms').checked = p.via_sms;
-      $('alPhone').value = p.phone || ''; phoneWrap();
-    }, function () { });
-    $('alSave').addEventListener('click', async function () {
-      const needPhone = $('alWa').checked || $('alSms').checked, phone = $('alPhone').value.trim();
-      if (needPhone && phone.replace(/\D/g, '').length < 9) { msg('Enter a phone number we can reach you on.', true); return; }
-      this.disabled = true; msg('Saving…');
-      const res = await sb.from('notification_prefs').upsert({
-        user_id: user.id, new_briefs: $('alNew').checked, saved_reminders: $('alSaved').checked,
-        via_email: $('alEmail').checked, via_whatsapp: $('alWa').checked, via_sms: $('alSms').checked,
-        phone: needPhone ? phone : null, updated_at: new Date().toISOString()
-      }, { onConflict: 'user_id' });
-      this.disabled = false;
-      msg(res.error ? 'Could not save right now. Please try again.' : 'Saved. We will use these for new briefs. Email alerts go out first; WhatsApp and SMS follow.', !!res.error);
-    });
-  }
-
   function render() {
     renderCountry();
     renderHero();
-    renderChecklist();
-    renderSavedNudge();
-    renderAlerts();
     const first = String(name).trim().split(/\s+/)[0];
     $('avatar').textContent = (first[0] || 'T').toUpperCase();
 
@@ -428,7 +356,7 @@
       const d = new Date(s.starts_at);
       return '<div class="row"><div class="date-box"><small>' + esc(d.toLocaleDateString(undefined, { month: 'short' })) + '</small><strong>' + d.getDate() + '</strong></div>' +
         '<div class="grow"><b>' + esc(s.learner_name) + '</b><span class="m">' + esc(s.topic || '') + ' · ' + d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }) + ' · ' + esc(s.duration_min) + ' min</span></div>' + chip(effStatus(s)) + '</div>';
-    }).join('') : '<div class="empty">No sessions booked yet.<br><a class="link" href="#requests">Browse learner briefs →</a></div>';
+    }).join('') : '<div class="empty">No upcoming sessions yet.</div>';
   }
 
   function activityItems() {
@@ -442,7 +370,7 @@
     const items = activityItems();
     $('ovActivity').innerHTML = items.length ? items.slice(0, 4).map(function (a) {
       return '<div class="row"><div class="grow"><b>' + esc(a.title) + '</b><span class="m">' + esc(a.text) + ' · ' + esc(dateStr(a.t)) + '</span></div></div>';
-    }).join('') : '<div class="empty">Nothing yet. Your first reserved slot or session will show here.</div>';
+    }).join('') : '<div class="empty">Nothing yet.</div>';
     $('actFeed').innerHTML = items.length ? items.slice(0, 40).map(function (a) {
       return '<div class="feed"><div class="item"><div class="dot">●</div><div><b>' + esc(a.title) + '</b><span>' + esc(a.text) + '</span><br><span>' + esc(dateStr(a.t, true)) + '</span></div></div></div>';
     }).join('') : '<div class="empty">Your activity will show up here.</div>';
@@ -464,7 +392,7 @@
         '<p>' + esc(x.goal || '') + '</p>' +
         '<span class="m" style="color:var(--muted);font-size:12.5px">' + esc(x.schedule_text || '') + (x.duration_minutes ? ' · ' + esc(x.duration_minutes) + ' min' : '') + '</span>' +
         '<b style="color:var(--gold-light)">' + (x.payout_kes ? kes(x.payout_kes) : '') + '</b></div>';
-    }).join('') : '<div class="empty">No open briefs right now. Turn on alerts in <a class="link" href="#profile">Profile</a> and we will tell you when one opens.</div>';
+    }).join('') : '<div class="empty">No open requests right now.</div>';
   }
 
   function transcriptHtml(s) {
@@ -520,7 +448,7 @@
         '<div class="seg"><button type="button"' + on(trOn) + ' data-act="tr" data-v="on"' + dis + '>On</button>' +
         '<button type="button"' + on(!trOn) + ' data-act="tr" data-v="off"' + dis + '>Off</button></div>' +
         '<div class="sess-actions">' + action + '</div></div>';
-    }).join('') : '<div class="empty">No sessions booked yet.<br><a class="link" href="#requests">Browse learner briefs →</a></div>';
+    }).join('') : '<div class="empty">No upcoming sessions yet.</div>';
   }
 
   function renderSessions() {
@@ -617,7 +545,7 @@
       (list.length ? list.map(function (w) {
         return '<div class="t-row wd"><div>' + esc(dateStr(w.created_at)) + '</div><div class="mono">' + esc(w.reference || String(w.id).slice(0, 8)) + '</div>' +
           '<div>' + methodLabel(w.method) + '</div><div class="r"><b>' + kes(w.amount_kes) + '</b></div><div class="r">' + chip(w.status) + '</div></div>';
-      }).join('') : '<div class="empty">No withdrawals yet. Once you have cleared earnings, withdraw to M-Pesa from this page.</div>');
+      }).join('') : '<div class="empty">No withdrawals yet.</div>');
   }
 
   /* ---------- certificate (made from the registered name; always available) ---------- */
@@ -671,7 +599,7 @@
   function renderMyRes() {
     $('myRes').innerHTML = D.myRes.length ? D.myRes.map(function (r) {
       return '<div class="row"><div class="grow"><b>' + esc(r.learner_name || 'Learner') + '</b><span class="m">' + esc(r.learner_code || '') + (r.preferred_start ? ' · Preferred start ' + esc(dateStr(r.preferred_start)) : '') + ' · Sent ' + esc(dateStr(r.created_at)) + '</span></div>' + chip(r.status) + '</div>';
-    }).join('') : '<div class="empty">You have not applied to a brief yet.<br><a class="link" href="#requests">Pick a learner and reserve a slot →</a></div>';
+    }).join('') : '<div class="empty">You have not applied for a learner yet. Reserve one from the learner requests page.</div>';
   }
 
   /* ---------- routing ---------- */
