@@ -386,3 +386,57 @@ h2 { font-weight: 700; letter-spacing: -.03em; }
   .top-actions { flex-wrap: wrap; gap: 8px; width: 100%; }
   #signOutBtn { padding: 8px 14px; font-size: 13px; margin-left: auto; }
 }
+
+/* ===== dashboard redesign (approved): greeting, balance hero, level card, checklist ===== */
+body[data-page="dashboard"] #hero, #hero { display: none !important; }
+.top > div:first-child { display: flex; flex-direction: column; }
+#pageSub { order: -1; margin: 0 0 6px; font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+#pageTitle { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 5.2vw, 52px); line-height: 1.04; letter-spacing: -.01em; margin: 0; }
+#pageTitle em { font-style: italic; color: var(--pri-text); }
+.top > div:first-child .chip { order: 3; align-self: flex-start; margin-top: 12px; }
+
+.ov-top { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.ov-top .cta { background: #141210 !important; color: #f3eee3; border: 1px solid #141210; border-radius: 22px; padding: 28px 30px; display: flex; flex-direction: column; gap: 16px; }
+.ov-top .cta .label { color: #b9b2a3; font-size: 13px; text-transform: none; letter-spacing: 0; }
+.ov-top .cta .big { font-family: var(--serif); font-size: clamp(52px, 8vw, 76px); line-height: 1; letter-spacing: -.02em; color: #f3eee3 !important; }
+.ov-top .cta .note { color: #b9b2a3; margin: 0; }
+.cta-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.cta-acts .btn { min-height: 46px; }
+.cta-acts .btn-gold { background: #e0592a !important; color: #141210 !important; }
+.cta-acts .btn-ghost { background: transparent !important; color: #f3eee3 !important; border: 1px solid #4a443b !important; }
+.ov-top .prog-strip { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; text-decoration: none; color: inherit; }
+.ov-top .prog-strip .ps-name { font-family: var(--serif); font-size: 34px; font-weight: 400; line-height: 1.1; }
+
+#v-overview .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#v-overview .stat.gold { display: none; }
+#v-overview .stat strong { font-family: var(--serif); font-weight: 400; font-size: 38px; line-height: 1.05; }
+#v-overview .stat { padding: 20px 22px; border-radius: 18px; }
+
+.checklist .note { margin: 4px 0 8px; }
+.cl-steps { list-style: none; margin: 0; padding: 0; }
+.cl-steps li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.cl-steps li:first-child { border-top: 0; }
+.cl-steps .ck { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1.5px solid var(--line-strong); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; }
+.cl-steps li.done .ck { background: var(--ok); border-color: var(--ok); }
+.cl-steps li.done .cl-t { color: var(--muted); }
+.cl-steps .link { margin-left: auto; font-weight: 600; font-size: 13px; }
+
+@media (min-width: 900px) { #v-overview .grid2 { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+@media (max-width: 899px) { .ov-top { grid-template-columns: 1fr; } #v-overview .stats { grid-template-columns: 1fr 1fr; } #v-overview .stat strong { font-size: 28px; } }
+
+/* sidebar: ink pill for the active page; phone tab bar in ink with orange active */
+.nav a.active, .nav a:active { background: var(--text) !important; color: var(--bg) !important; box-shadow: none !important; }
+@media (max-width: 960px) {
+  .nav { background: #141210 !important; border-color: #141210 !important; }
+  .nav a { color: #b9b2a3 !important; }
+  .nav a.active, .nav a:active { background: #e0592a !important; color: #141210 !important; font-weight: 700; }
+  .nav .nav-more, .nav.open .nav-more { color: #b9b2a3 !important; }
+}
+/* tasks cards, even */
+.task-card p { flex: 1 1 auto; } .task-card .task-meta { margin-top: auto; }
+.task-card .pay, .task-pay { font-family: var(--serif); font-size: 24px; font-weight: 400; }
+#pageTitle { font-size: clamp(32px, 4vw, 44px); }
+@media (max-width: 899px) {
+  #v-overview .stat:last-child { grid-column: 1 / -1; }
+  .cta-acts .btn { flex: 1 1 100%; justify-content: center; }
+}

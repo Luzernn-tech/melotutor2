@@ -291,9 +291,33 @@
       (p ? '<div class="ring" style="--v:' + pct + '"><b>' + pct + '%</b><span>' + (nx ? 'to ' + esc(nx.name) : 'top level') + '</span></div>' : '');
   }
 
+
+  /* ---------- "Get paid" checklist ---------- */
+  function renderChecklist() {
+    const el = $('checklist'); if (!el) return;
+    const C = window.MT_COUNTRY, p = D.profile || {};
+    const hasCountry = !!(C && C.norm && C.norm(p.country_code));
+    const hasPayout = (D.accts || []).length > 0;
+    const certified = (D.certs || []).some(function (c) { return /issued|approved|verified/i.test(c.status); });
+    const applied = (D.myRes || []).length > 0;
+    const steps = [
+      { done: hasCountry && hasPayout, t: 'Complete your profile', href: !hasCountry ? '#profile' : '#earnings', go: !hasCountry ? 'Set country' : 'Add payout number' },
+      { done: certified, t: 'Verify your certificate', href: 'certification', go: 'Verify now' },
+      { done: applied, t: 'Apply to your first brief', href: '#requests', go: 'Browse briefs' }
+    ];
+    const left = steps.filter(function (s) { return !s.done; });
+    if (!left.length) { el.hidden = true; return; }
+    const next = left[0];
+    el.hidden = false;
+    el.innerHTML = '<h2>Get paid in ' + left.length + (left.length === 1 ? ' step' : ' steps') + '</h2><p class="note">' + (steps.length - left.length) + ' of ' + steps.length + ' done.</p>' +
+      '<ol class="cl-steps">' + steps.map(function (s) {
+        return '<li class="' + (s.done ? 'done' : '') + '"><span class="ck">' + (s.done ? '\u2713' : '') + '</span><span class="cl-t">' + esc(s.t) + '</span>' + (s === next ? '<a class="link" href="' + s.href + '">' + esc(s.go) + '</a>' : '') + '</li>';
+      }).join('') + '</ol>';
+  }
+
   function render() {
     renderCountry();
-    renderHero();
+    renderHero(); renderChecklist();
     const first = String(name).trim().split(/\s+/)[0];
     $('avatar').textContent = (first[0] || 'T').toUpperCase();
 
@@ -613,9 +637,12 @@
       const act = document.querySelector('#nav a.active');
       if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest', inline: 'center' });
     } catch (e) { /* ignore */ }
-    $('pageTitle').textContent = v === 'overview' ? 'Welcome back, ' + titleCase(String(name).trim().split(/\s+/)[0]) : TITLES[v];
+    if (v === 'overview') {
+      const hr = new Date().getHours();
+      $('pageTitle').innerHTML = (hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + ', <em>' + esc(titleCase(String(name).trim().split(/\s+/)[0]) || 'there') + '</em>';
+    } else $('pageTitle').textContent = TITLES[v];
     const un = D.profile && D.profile.username;
-    $('pageSub').textContent = v === 'overview' && un ? '@' + un : '';
+    $('pageSub').textContent = v === 'overview' ? new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', function () { if (!$('app').hidden) route(); });
