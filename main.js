@@ -605,6 +605,29 @@
     }
   }
 
+  /* They signed up after picking a brief: send the request they already filled in. */
+  async function resumePendingReservation() {
+    let raw = null;
+    try { raw = localStorage.getItem('mt_pending_resv'); } catch (e) { return; }
+    if (!raw || !sb) return;
+    let p;
+    try { p = JSON.parse(raw); } catch (e) { try { localStorage.removeItem('mt_pending_resv'); } catch (x) { /* ignore */ } return; }
+    const s = await sb.auth.getSession();
+    const user = s && s.data && s.data.session && s.data.session.user;
+    if (!user) return;
+    const item = learnersData.find(i => i.id === p.id);
+    if (!item) { try { localStorage.removeItem('mt_pending_resv'); } catch (x) { /* ignore */ } showToast('That brief is no longer open. Pick another one below.'); return; }
+    const ins = await sb.from('slot_reservations').insert({
+      user_id: user.id, learner_code: item.code, learner_name: item.name,
+      tutor_name: p.name, tutor_email: p.email, preferred_start: p.date,
+      specialty: p.spec, note: p.note, status: 'pending'
+    });
+    if (ins.error) { showToast('We could not send your saved request. Please try again.'); return; }
+    try { localStorage.removeItem('mt_pending_resv'); } catch (x) { /* ignore */ }
+    showToast('Done. Your request for ' + item.name + ' is sent. Verify your certificate to confirm your slot.');
+    setTimeout(function () { window.location.href = 'certification?welcome=1'; }, 2600);
+  }
+
   async function refreshLearners(first) {
     const ok = await loadLiveLearners();
     if (!ok && first) learnersData.splice(0, learnersData.length, ...builtInLearners);
@@ -613,6 +636,7 @@
       renderCatalogue();
       updateShortlistBadge();
       updateShortlistDrawer();
+      if (first) resumePendingReservation();
     }
   }
 
@@ -1270,6 +1294,9 @@
      WEEKLY EARNINGS PLANNER
   ========================================================= */
 
+  /* average pay of an open learner brief: KSh 600 for a 60-minute session */
+  const AVG_RATE_USD = 600 / 130;
+
   function setupEarningsPlanner() {
     const range = $('#sessRange');
     const sessLabel = $('#sessLabel');
@@ -1281,7 +1308,7 @@
     function updatePlanner() {
       const sessions = parseInt(range.value, 10);
       const hours = sessions * 1.0;
-      const weeklyUsd = sessions * 20;
+      const weeklyUsd = sessions * AVG_RATE_USD;
 
       if (sessLabel) {
         sessLabel.textContent =
@@ -1305,7 +1332,7 @@
     const estRate = $('#estimatorRate');
 
     if (estRate) {
-      estRate.textContent = `${formatPrice(20)}/hr`;
+      estRate.textContent = `${formatPrice(AVG_RATE_USD)}/hr`;
     }
   }
 
@@ -1446,8 +1473,16 @@
           const session = await sb.auth.getSession();
 
           if (!session.data || !session.data.session) {
-            showToast('Please sign in to request a slot.');
-            setTimeout(() => { window.location.href = 'login'; }, 1200);
+            /* browse first, sign up later: keep everything they typed and bring them back to send it */
+            try {
+              localStorage.setItem('mt_pending_resv', JSON.stringify({
+                id: activeLearner.id, name: fName, email: fEmail, date: fDate,
+                spec: $('#fStrength') ? $('#fStrength').value : null,
+                note: $('#fNote') ? $('#fNote').value.trim().slice(0, 1000) : null
+              }));
+            } catch (e) { /* storage blocked: they will just fill it in again */ }
+            showToast('Nearly there. Create your free account to send this request. Your answers are saved.');
+            setTimeout(() => { window.location.href = 'signup?next=index'; }, 1400);
             return;
           }
 

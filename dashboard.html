@@ -10,11 +10,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="dashboard.css?v=20261210b">
-<link rel="stylesheet" href="glass.css?v=20261210b">
-<script src="urls.js?v=20261210b"></script>
-<script src="theme.js?v=20261210b"></script>
-<link rel="stylesheet" href="theme.css?v=20261210b">
+<link rel="stylesheet" href="dashboard.css?v=20261210c">
+<link rel="stylesheet" href="glass.css?v=20261210c">
+<script src="urls.js?v=20261210c"></script>
+<script src="theme.js?v=20261210c"></script>
+<link rel="stylesheet" href="theme.css?v=20261210c">
 </head>
 <body data-page="app">
 
@@ -87,6 +87,8 @@
     <!-- OVERVIEW -->
     <section class="view" id="v-overview">
       <div class="hero" id="hero" hidden></div>
+      <div class="card checklist" id="checklist" hidden></div>
+      <a class="card saved-nudge" id="savedNudge" href="#requests" hidden></a>
       <div class="stats">
         <div class="stat gold"><div class="label">Available balance</div><strong id="sAvail">KSh 0</strong><small>Ready to withdraw</small></div>
         <div class="stat"><div class="label">Earned this month</div><strong id="sMonth">KSh 0</strong><small>Cleared earnings</small></div>
@@ -95,6 +97,8 @@
       </div>
 
       <a class="card prog-strip" id="progStrip" href="#progress" hidden></a>
+
+      <a class="card invite-strip" href="#invite"><div><b>Invite a Swahili tutor, earn KSh 50</b><span>When someone you invite gets certified, KSh 50 is added to your earnings.</span></div><em>Get my link →</em></a>
 
       <div class="grid2">
         <div class="card">
@@ -337,6 +341,23 @@
         <div id="profBox" class="kv"></div>
         <p class="note">To change your name or contact details, contact support.</p>
       </div>
+      <div class="card" id="alertsCard">
+        <h2>Alerts</h2>
+        <p class="note" style="margin:0 0 14px">Hear about new learner briefs as soon as they open, so you reserve the best slots first.</p>
+        <div class="form" id="alertsForm">
+          <label class="toggle"><input type="checkbox" id="alNew" checked><span>Tell me when a new learner brief opens</span></label>
+          <label class="toggle"><input type="checkbox" id="alSaved" checked><span>Remind me about briefs I saved</span></label>
+          <div class="chan-label">Send alerts by</div>
+          <div class="chans">
+            <label class="toggle"><input type="checkbox" id="alEmail" checked><span>Email</span></label>
+            <label class="toggle"><input type="checkbox" id="alWa"><span>WhatsApp</span></label>
+            <label class="toggle"><input type="checkbox" id="alSms"><span>SMS</span></label>
+          </div>
+          <label id="alPhoneWrap" hidden>Your WhatsApp / phone number<input class="field" id="alPhone" type="tel" placeholder="e.g. 0712345678 or +255..."></label>
+          <button class="btn btn-gold" id="alSave" type="button">Save alert settings</button>
+          <div class="dmsg" id="alMsg" role="status"></div>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -353,11 +374,11 @@
     <button class="btn" id="cmSave" type="button">Save country</button>
   </div>
 </div>
-<script src="config.js?v=20261210b"></script>
-<script src="countries.js?v=20261210b"></script>
-<script src="referral.js?v=20261210b"></script>
-<script src="qr.js?v=20261210b"></script>
-<script src="certificate.js?v=20261210b"></script>
-<script src="dashboard.js?v=20261210b"></script>
+<script src="config.js?v=20261210c"></script>
+<script src="countries.js?v=20261210c"></script>
+<script src="referral.js?v=20261210c"></script>
+<script src="qr.js?v=20261210c"></script>
+<script src="certificate.js?v=20261210c"></script>
+<script src="dashboard.js?v=20261210c"></script>
 </body>
 </html>

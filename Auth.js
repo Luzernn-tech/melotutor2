@@ -35,7 +35,10 @@
 
   function nextUrl() {
     var next = (new URLSearchParams(window.location.search).get('next') || '').replace(/\.html$/, '');
-    if (next === 'index') return '/';
+    var pending = false;
+    try { pending = !!localStorage.getItem('mt_pending_resv'); } catch (e) { /* ignore */ }
+    if (!next && pending) next = 'index';
+    if (next === 'index') return pending ? '/?resume=1' : '/';
     return ALLOWED_NEXT.indexOf(next) !== -1 ? next : 'dashboard';
   }
 
@@ -114,7 +117,9 @@
       }
 
       var isSignupPage = Boolean($('#signupForm'));
-      var dest = isSignupPage && !new URLSearchParams(window.location.search).get('next')
+      var hasPending = false;
+      try { hasPending = !!localStorage.getItem('mt_pending_resv'); } catch (e) { /* ignore */ }
+      var dest = isSignupPage && !hasPending && !new URLSearchParams(window.location.search).get('next')
         ? 'certification?welcome=1'
         : nextUrl();
 
@@ -139,6 +144,9 @@
   /* ---------- SIGN UP (email + password + unique username + country) ---------- */
   var signupForm = $('#signupForm');
 
+  /* they typed their name on the certificate preview: don't make them type it again */
+  try { var cn = localStorage.getItem('mt_cert_name'); if (cn && $('#authName') && !$('#authName').value && cn.split(/\s+/).length > 1) $('#authName').value = cn; } catch (e) { /* ignore */ }
+
   /* Fill the country list: every country with its flag, Kenya and Tanzania first. */
   var countrySelect = $('#authCountry');
   if (countrySelect && window.MT_COUNTRY) {
@@ -160,11 +168,11 @@
         return;
       }
 
+
       if (!USERNAME_RE.test(username)) {
         setMsg('Username must be 3–24 characters using letters, numbers, or underscores only.', 'error');
         return;
       }
-
       if (!country) {
         setMsg('Please choose your country.', 'error');
         return;
@@ -217,7 +225,7 @@
 
         /* Profile creation is handled by the database auth trigger. */
         window.MT_COUNTRY && window.MT_COUNTRY.save(country);
-        window.location.href = 'certification?welcome=1';
+        window.location.href = (function () { try { if (localStorage.getItem('mt_pending_resv')) return '/?resume=1'; } catch (e) { /* ignore */ } return 'certification?welcome=1'; })();
 
       } catch (err) {
         setMsg(err.message || 'Unable to create your account. Please try again.', 'error');
