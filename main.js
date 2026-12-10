@@ -851,7 +851,7 @@
     if (!trigger || !menu) return;
 
     function applyCurrency(curr) {
-      if (!currencyConfig[curr]) return;
+      if (!currencyConfig[curr] || curr !== 'USD') return;
 
       currentCurrency = curr;
       refreshCurrencyDisplays();

@@ -89,7 +89,7 @@
 
     $('tKind').textContent = KIND[task.kind] || task.kind;
     $('tTitle').textContent = task.title;
-    $('tMeta').textContent = task.time_limit_min + ' minutes · ' + (task.payout_kes ? 'KSh ' + Number(task.payout_kes).toLocaleString('en-US') + ' when approved' : 'Unpaid');
+    $('tMeta').textContent = task.time_limit_min + ' minutes · ' + (task.payout_kes ? '$' + (Number(task.payout_kes) / 130).toFixed(2) + ' when approved' : 'Unpaid');
     $('tInstr').textContent = task.instructions || '';
     show('tRules');
   }

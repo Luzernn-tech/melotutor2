@@ -10,11 +10,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="dashboard.css?v=20261210f">
-<link rel="stylesheet" href="glass.css?v=20261210f">
-<script src="urls.js?v=20261210f"></script>
-<script src="theme.js?v=20261210f"></script>
-<link rel="stylesheet" href="theme.css?v=20261210f">
+<link rel="stylesheet" href="dashboard.css?v=20261210g">
+<link rel="stylesheet" href="glass.css?v=20261210g">
+<script src="urls.js?v=20261210g"></script>
+<script src="theme.js?v=20261210g"></script>
+<link rel="stylesheet" href="theme.css?v=20261210g">
 </head>
 <body data-page="app">
 
@@ -90,17 +90,17 @@
       <div class="ov-top">
         <div class="card cta">
           <div class="label">Available to withdraw</div>
-          <div class="big" id="ctaAmount">KSh 0</div>
+          <div class="big" id="ctaAmount">$0.00</div>
           <div class="cta-acts"><a class="btn btn-gold" href="#earnings">Withdraw funds</a><a class="btn btn-ghost" href="#earnings">View earnings</a></div>
           <p class="note" id="ctaNote"></p>
         </div>
         <a class="card prog-strip" id="progStrip" href="#progress" hidden></a>
       </div>
       <div class="stats">
-        <div class="stat gold"><div class="label">Available balance</div><strong id="sAvail">KSh 0</strong><small>Ready to withdraw</small></div>
-        <div class="stat"><div class="label">Earned this month</div><strong id="sMonth">KSh 0</strong><small>Cleared earnings</small></div>
+        <div class="stat gold"><div class="label">Available balance</div><strong id="sAvail">$0.00</strong><small>Ready to withdraw</small></div>
+        <div class="stat"><div class="label">Earned this month</div><strong id="sMonth">$0.00</strong><small>Cleared earnings</small></div>
         <div class="stat"><div class="label">Sessions taught</div><strong id="sDone">0</strong><small id="sDoneNote">All time</small></div>
-        <div class="stat"><div class="label">Pending clearance</div><strong id="sPending">KSh 0</strong><small>Awaiting verification</small></div>
+        <div class="stat"><div class="label">Pending clearance</div><strong id="sPending">$0.00</strong><small>Awaiting verification</small></div>
       </div>
 
       <div class="grid2">
@@ -154,8 +154,8 @@
     <!-- INVITE (optional) -->
     <section class="view" id="v-invite" hidden>
       <div class="card cta">
-        <h2>Invite a friend, earn KSh 50</h2>
-        <p class="note" style="margin:0 0 14px">Totally optional. Share your link. When someone you invited gets their tutor certificate, KSh 50 is added to your earnings. You earn it once per person.</p>
+        <h2>Invite a friend, earn $0.38</h2>
+        <p class="note" style="margin:0 0 14px">Totally optional. Share your link. When someone you invited gets their tutor certificate, $0.38 is added to your earnings. You earn it once per person.</p>
         <div class="invite-link">
           <input id="invLink" class="field" type="text" readonly aria-label="Your invite link">
           <button class="btn btn-gold" id="invCopy" type="button">Copy link</button>
@@ -246,7 +246,7 @@
               <label for="afBankName">Bank name</label>
               <input id="afBankName" type="text" autocomplete="off" placeholder="Bank name">
               <label for="afBankAcct">Account number</label>
-              <input id="afBankAcct" type="text" inputmode="numeric" autocomplete="off" placeholder="Account number">
+              <input id="afBankAcct" type="text" inputmode="decimal" autocomplete="off" placeholder="Account number">
             </div>
             <label for="afPass">Create a password for this account</label>
             <input id="afPass" type="password" autocomplete="new-password" placeholder="At least 6 characters">
@@ -260,11 +260,11 @@
           </form>
 
           <form id="wdForm" novalidate hidden>
-            <label for="wdAmount">Amount (KSh)</label>
-            <input id="wdAmount" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 10,000">
+            <label for="wdAmount">Amount (USD)</label>
+            <input id="wdAmount" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 50.00">
             <div class="quick">
-              <button type="button" data-q="5000">KSh 5,000</button>
-              <button type="button" data-q="10000">KSh 10,000</button>
+              <button type="button" data-q="6500">$50</button>
+              <button type="button" data-q="13000">$100</button>
               <button type="button" data-q="all" class="gold">Everything</button>
             </div>
             <label for="wdPass">Password for this account</label>
@@ -355,11 +355,11 @@
     <button class="btn" id="cmSave" type="button">Save country</button>
   </div>
 </div>
-<script src="config.js?v=20261210f"></script>
-<script src="countries.js?v=20261210f"></script>
-<script src="referral.js?v=20261210f"></script>
-<script src="qr.js?v=20261210f"></script>
-<script src="certificate.js?v=20261210f"></script>
-<script src="dashboard.js?v=20261210f"></script>
+<script src="config.js?v=20261210g"></script>
+<script src="countries.js?v=20261210g"></script>
+<script src="referral.js?v=20261210g"></script>
+<script src="qr.js?v=20261210g"></script>
+<script src="certificate.js?v=20261210g"></script>
+<script src="dashboard.js?v=20261210g"></script>
 </body>
 </html>

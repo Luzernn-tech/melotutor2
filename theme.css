@@ -440,3 +440,6 @@ body[data-page="dashboard"] #hero, #hero { display: none !important; }
   #v-overview .stat:last-child { grid-column: 1 / -1; }
   .cta-acts .btn { flex: 1 1 100%; justify-content: center; }
 }
+
+/* whole site shows USD only */
+#currencyDropdownWrap, #currencyHintArea, .currency-dropdown-wrap { display: none !important; }

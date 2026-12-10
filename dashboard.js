@@ -44,7 +44,7 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function kes(n) { return 'KSh ' + Math.round(Number(n) || 0).toLocaleString('en-US'); }
+  function kes(n) { return '$' + ((Number(n) || 0) / 130).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function dateStr(v, withTime) {
     const d = new Date(v);
     if (isNaN(d)) return '';
@@ -58,7 +58,7 @@
   }
   function chip(status) {
     const cls = { paid: 'ok', completed: 'ok', approved: 'ok', rewarded: 'ok', live: 'ok', processing: 'warn', upcoming: 'warn', pending: 'warn', awaiting: 'warn', joined: 'warn', in_progress: 'warn', declined: 'bad', failed: 'bad', cancelled: 'bad', rejected: 'bad', forfeited: 'bad' }[status] || 'warn';
-    const label = { live: 'In progress', awaiting: 'Awaiting confirmation', pending: 'Under review', joined: 'Joined', rewarded: 'KSh 50 earned' }[status] || pretty(status);
+    const label = { live: 'In progress', awaiting: 'Awaiting confirmation', pending: 'Under review', joined: 'Joined', rewarded: kes(50) + ' earned' }[status] || pretty(status);
     return '<span class="chip ' + cls + '">' + esc(label) + '</span>';
   }
 
@@ -702,7 +702,7 @@
     const b = e.target.closest('button[data-q]');
     if (!b) return;
     const v = b.dataset.q === 'all' ? balance : Math.min(Number(b.dataset.q), balance);
-    $('wdAmount').value = v ? v.toLocaleString('en-US') : '';
+    $('wdAmount').value = v ? (v / 130).toFixed(2) : '';
   });
 
   /* ---------- payout accounts (each one has its own password) ---------- */
@@ -875,7 +875,9 @@
   $('wdForm').addEventListener('submit', async function (e) {
     e.preventDefault();
     msg('');
-    const amount = parseInt($('wdAmount').value.replace(/[^\d]/g, ''), 10);
+    const usdIn = parseFloat($('wdAmount').value.replace(/[^\d.]/g, ''));
+    let amount = Math.round(usdIn * 130);
+    if (Math.abs(amount - balance) <= 1) amount = balance;
     const pass = $('wdPass').value;
 
     if (!selAcct) return msg('Pick or add a payout account first.', 'err');
@@ -986,7 +988,7 @@
     /* progress page */
     const ex = Math.round(1000 * (1 + bonus / 100));
     const payNote = bonus > 0
-      ? '<div class="pay-note"><b>What this means for your pay</b><span>Every session you complete now earns <b>+' + bonus + '%</b> on top of the session fee. A KSh 1,000 session pays <b>KSh ' + ex.toLocaleString('en-US') + '</b>. This applies to new sessions. Money already in your account does not change.' + (nx ? ' Reach ' + esc(nx.name) + ' and it rises to +' + Number(nx.bonus_pct) + '%.' : '') + '</span></div>'
+      ? '<div class="pay-note"><b>What this means for your pay</b><span>Every session you complete now earns <b>+' + bonus + '%</b> on top of the session fee. A ' + kes(1000) + ' session pays <b>' + kes(ex) + '</b>. This applies to new sessions. Money already in your account does not change.' + (nx ? ' Reach ' + esc(nx.name) + ' and it rises to +' + Number(nx.bonus_pct) + '%.' : '') + '</span></div>'
       : '<div class="pay-note"><b>What this means for your pay</b><span>You earn the standard session fee for now. As you complete sessions and stay with MeloTutor, each new level adds a bonus to every session you complete' + (nx ? ' (+' + Number(nx.bonus_pct) + '% at ' + esc(nx.name) + ')' : '') + '.</span></div>';
     $('progHero').innerHTML = '<div class="label">Your level' + (p.granted ? ' · upgraded by MeloTutor' : '') + '</div><div class="big">' + esc(lv.name) + '</div><p class="note" style="margin:0">' + esc(headline) + '.</p>' + payNote;
     $('progStats').innerHTML = [['Sessions completed', p.sessions], ['Weeks with MeloTutor', p.weeks], ['Bonus earned so far', kes(p.bonus_earned)]]

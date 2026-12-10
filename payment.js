@@ -175,16 +175,16 @@
     function updateRegionUI() {
       var val = regionSelect.value;
       [].forEach.call(regionSelect.options, function (o) {
-        o.textContent = o.textContent.replace(/\((KSh|Tsh)[^)]*\)/, o.value === 'KES' ? '(KSh ' + feeKes() + ')' : '(Tsh ' + feeTzs().toLocaleString('en-US') + ')');
+        o.textContent = o.textContent.replace(/\((KSh|Tsh|USD)[^)]*\)/, '(USD $1.00)');
       });
       if (val === 'KES') {
-        if (amountDisplay) amountDisplay.textContent = 'KSh ' + feeKes();
+        if (amountDisplay) amountDisplay.textContent = '$1.00';
         if (phoneInput) phoneInput.placeholder = '0712345678 or 0112345678';
-        if (phoneHint) phoneHint.textContent = 'Enter your Safaricom M-Pesa registered number.';
+        if (phoneHint) phoneHint.textContent = 'Enter your Safaricom M-Pesa registered number. M-Pesa will ask for the local equivalent of $1.00 (KSh ' + feeKes() + ').';
       } else {
-        if (amountDisplay) amountDisplay.textContent = 'Tsh ' + feeTzs().toLocaleString('en-US');
+        if (amountDisplay) amountDisplay.textContent = '$1.00';
         if (phoneInput) phoneInput.placeholder = '0712345678 or 0652345678';
-        if (phoneHint) phoneHint.textContent = 'Enter your Tanzanian mobile money registered number.';
+        if (phoneHint) phoneHint.textContent = 'Enter your Tanzanian mobile money registered number. Your phone will ask for the local equivalent of $1.00 (Tsh ' + feeTzs().toLocaleString('en-US') + ').';
       }
     }
 

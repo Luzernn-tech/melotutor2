@@ -90,18 +90,8 @@
     return Math.round(CERTIFICATE_FEE_USD * rate);
   }
 
-  function formatCertificateFee(currency) {
-    const usd = getCertificateAmount('USD').toFixed(2);
-
-    if (currency === 'KES') {
-      return 'KSh ' + getCertificateAmount('KES').toLocaleString('en-KE') + ' (USD $' + usd + ')';
-    }
-
-    if (currency === 'TZS') {
-      return 'TSh ' + getCertificateAmount('TZS').toLocaleString('en-TZ') + ' (USD $' + usd + ')';
-    }
-
-    return '$' + usd + ' USD';
+  function formatCertificateFee() {
+    return '$' + getCertificateAmount('USD').toFixed(2);
   }
 
   function updateCertificateFee() {
