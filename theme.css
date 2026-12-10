@@ -355,7 +355,6 @@ html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
 
 /* top bar fits narrow phones */
 @media (max-width: 400px) {
-  .top .brand > span:not(.brand-mark) { display: none; }
   .top-in { gap: 6px; }
   .currency-trigger { padding: 0 8px; }
   .nav-right { gap: 6px; }
@@ -389,11 +388,11 @@ h2 { font-weight: 700; letter-spacing: -.03em; }
 
 /* ===== dashboard redesign (approved): greeting, balance hero, level card, checklist ===== */
 body[data-page="dashboard"] #hero, #hero { display: none !important; }
-.top > div:first-child { display: flex; flex-direction: column; }
+.main .top > div:first-child { display: flex; flex-direction: column; }
 #pageSub { order: -1; margin: 0 0 6px; font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 #pageTitle { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 5.2vw, 52px); line-height: 1.04; letter-spacing: -.01em; margin: 0; }
 #pageTitle em { font-style: italic; color: var(--pri-text); }
-.top > div:first-child .chip { order: 3; align-self: flex-start; margin-top: 12px; }
+.main .top > div:first-child .chip { order: 3; align-self: flex-start; margin-top: 12px; }
 
 .ov-top { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
 .ov-top .cta { background: #141210 !important; color: #f3eee3; border: 1px solid #141210; border-radius: 22px; padding: 28px 30px; display: flex; flex-direction: column; gap: 16px; }
@@ -443,3 +442,24 @@ body[data-page="dashboard"] #hero, #hero { display: none !important; }
 
 /* whole site shows USD only */
 #currencyDropdownWrap, #currencyHintArea, .currency-dropdown-wrap { display: none !important; }
+
+/* homepage menu panel: readable cream surface */
+.site-sidebar { background: var(--bg) !important; border-left: 1px solid var(--line) !important; box-shadow: -18px 0 50px rgba(0,0,0,.25) !important; color: var(--text); }
+.site-sidebar::after { display: none !important; }
+.site-sidebar-bg { background: rgba(17,17,17,.5) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.sidebar-brand, .sidebar-intro h3 { color: var(--text) !important; }
+.sidebar-brand span { color: var(--pri-text) !important; }
+.sidebar-links a, .sidebar-links button { background: var(--surface) !important; border: 1px solid var(--line) !important; color: var(--text) !important; }
+.sidebar-links a:hover, .sidebar-links button:hover { background: var(--surface2) !important; border-color: var(--line-strong) !important; color: var(--text) !important; transform: none; }
+.side-icon { background: var(--surface2) !important; border-color: var(--line) !important; color: var(--pri-text) !important; }
+.sidebar-close { color: var(--text) !important; border-color: var(--line-strong) !important; }
+.sidebar-bottom p { color: var(--muted) !important; }
+
+/* dashboard: calmer, professional number sizes */
+.ov-top .cta .big { font-size: clamp(34px, 5vw, 44px) !important; letter-spacing: -.01em; }
+.ov-top .cta { padding: 22px 24px; gap: 12px; }
+.ov-top .prog-strip .ps-name { font-size: 26px; }
+#v-overview .stat strong { font-size: 24px !important; }
+@media (max-width: 899px) { #v-overview .stat strong { font-size: 22px !important; } }
+.stat strong { font-size: 24px; }
+.ov-top .cta .label { color: #cfc8b8 !important; }
