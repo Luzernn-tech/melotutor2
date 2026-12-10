@@ -374,3 +374,15 @@ h2 { font-weight: 700; letter-spacing: -.03em; }
 .card, .panel, .req-card, .learner-card { box-shadow: none; }
 .card:hover, .req-card:hover { box-shadow: var(--shadow); }
 .panel-left h1 em { color: #f48a58 !important; }
+
+/* dashboard polish: even task cards, tidy header on phones, consistent spacing */
+.task-grid { align-items: stretch; }
+.task-card p { flex: 1 1 auto; }
+.task-card .task-state { margin-top: 4px; }
+.task-card .task-meta { margin-top: auto; }
+.stats + .card, .stats + .prog-strip { margin-top: 16px; }
+#signOutBtn { white-space: nowrap; }
+@media (max-width: 640px) {
+  .top-actions { flex-wrap: wrap; gap: 8px; width: 100%; }
+  #signOutBtn { padding: 8px 14px; font-size: 13px; margin-left: auto; }
+}

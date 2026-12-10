@@ -492,7 +492,7 @@
     }).join('') : '<div class="empty">No tasks open right now. Check back soon.</div>';
 
     $('subList').innerHTML = D.subs.length ? D.subs.map(function (x) {
-      const t = x.tasks || {};
+      const t = x.tasks || D.tasks.find(function (q) { return q.id === x.task_id; }) || {};
       const max = Number(t.max_score) || 100;
       const pct = x.score != null ? Math.max(0, Math.min(100, Math.round(x.score / max * 100))) : null;
       const score = pct == null ? '' : '<div class="score-ring" style="--v:' + pct + '"><i>' + pct + '</i></div>';
