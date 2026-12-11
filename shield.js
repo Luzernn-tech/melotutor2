@@ -37,7 +37,7 @@
       for (var y = 0; y < 14; y++) for (var x = 0; x < 4; x++) out += '<span style="top:' + (y * 110 - 40) + 'px;left:' + (x * 340 - 60 + (y % 2) * 120) + 'px">' + t.replace(/</g, '') + '</span>';
       box.innerHTML = out;
     }
-    wm(); wmTimer = setInterval(wm, 30000);
+    
 
     ['copy', 'cut', 'paste', 'drop', 'dragstart', 'contextmenu', 'selectstart'].forEach(function (ev) {
       document.addEventListener(ev, function (e) {
