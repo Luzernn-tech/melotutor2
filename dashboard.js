@@ -186,7 +186,7 @@
       q(sb.from('withdrawals').select('id,amount_kes,method,status,reference,created_at').eq('tutor_id', uid).order('created_at', { ascending: false })),
       q(sb.from('learner_requests').select('id,learner_display_name,country,level,goal,schedule_text,duration_minutes,payout_kes,slots_available,avatar_url').eq('status', 'open').order('posted_at', { ascending: false }).limit(12)),
       q(sb.from('certificates').select('status,certificate_title,created_at').eq('user_id', uid).order('created_at', { ascending: false })),
-      quiet(sb.from('tasks').select('id,kind,title,instructions,payout_kes,time_limit_min').eq('is_active', true).order('created_at', { ascending: false })),
+      quiet(sb.from('tasks').select('id,kind,title,instructions,payout_kes,time_limit_min,source_text,audio_seconds').eq('is_active', true).order('created_at', { ascending: false })),
       quiet(sb.from('submissions').select('id,task_id,status,score,review_note,payout_kes,submitted_at,tasks(title,kind,max_score)').eq('user_id', uid).order('started_at', { ascending: false })),
       quiet(sb.rpc('my_invites')),
       quiet(sb.rpc('my_referral_code')),
@@ -497,7 +497,9 @@
   }
 
   /* ---------- tasks ---------- */
-  const KIND = { translation: 'Translation', questions: 'Questions', marking: 'Marking' };
+  const KIND = { translation: 'Translation', transcription: 'Transcription', questions: 'Questions', marking: 'Marking' };
+  const wc = function (s) { const m = String(s || '').trim().match(/\S+/g); return m ? m.length : 0; };
+  const mmss = function (n) { n = Math.round(n || 0); return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); };
   function renderTasks() {
     const taken = {};
     D.subs.forEach(function (x) { taken[x.task_id] = x; });
@@ -516,7 +518,7 @@
         '<div class="task-top"><span class="tk tk-' + esc(t.kind) + '">' + esc(KIND[t.kind] || t.kind) + '</span><b class="task-pay">' + (t.payout_kes ? kes(t.payout_kes) : 'Practice') + '</b></div>' +
         '<h3>' + esc(t.title) + '</h3>' +
         '<p>' + esc(t.instructions || '') + '</p>' +
-        '<div class="task-meta"><span>' + esc(t.time_limit_min) + ' min</span>' + (t.max_score ? '<span>Max ' + esc(t.max_score) + ' pts</span>' : '') + '</div>' + action + '</div>';
+        '<div class="task-meta"><span>' + esc(t.time_limit_min) + ' min</span>' + (t.kind === 'translation' && t.source_text ? '<span>' + wc(t.source_text) + ' words \u00b7 EN \u2192 SW</span>' : '') + (t.kind === 'transcription' ? '<span>Audio' + (t.audio_seconds ? ' \u00b7 ' + mmss(t.audio_seconds) : '') + '</span>' : '') + (t.max_score ? '<span>Max ' + esc(t.max_score) + ' pts</span>' : '') + '</div>' + action + '</div>';
     }).join('') : '<div class="empty">No tasks open right now. Check back soon.</div>';
 
     $('subList').innerHTML = D.subs.length ? D.subs.map(function (x) {

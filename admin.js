@@ -276,7 +276,8 @@
         if (!rv) $('#tNew').onclick = function () { taskModal(null); };
         wireActions(main, function (a, d) {
           var s = subs.filter(function (x) { return x.id === d.id; })[0], t = s ? tm[s.task_id] : tm[d.id];
-          if (a === 'view') U.modal('<h3>' + esc((t || {}).title) + '</h3><p class="sub">' + esc(nm(pm[s.user_id])) + '</p><pre style="white-space:pre-wrap;font:inherit;background:var(--surface2);padding:12px;border-radius:10px;max-height:50vh;overflow:auto">' + esc(JSON.stringify(s.answers || s.answer || s.content || s, null, 2)) + '</pre><div class="modal-actions"><button class="btn btn-ghost" data-close>Close</button></div>');
+          if (a === 'view') U.modal('<h3>' + esc((t || {}).title) + '</h3><p class="sub">' + esc(nm(pm[s.user_id])) + '</p>' + (t && t.audio_path ? '<audio id="rvAud" controls style="width:100%;margin-bottom:10px"></audio>' : '') + '<pre style="white-space:pre-wrap;font:inherit;background:var(--surface2);padding:12px;border-radius:10px;max-height:50vh;overflow:auto">' + esc(JSON.stringify(s.answers || s.answer || s.content || s, null, 2)) + '</pre><div class="modal-actions"><button class="btn btn-ghost" data-close>Close</button></div>');
+          if (a === 'view' && t && t.audio_path) sb.storage.from('task-audio').createSignedUrl(t.audio_path, 3600).then(function (g) { var el = document.getElementById('rvAud'); if (el && g.data) el.src = g.data.signedUrl; });
           if (a === 'ap') U.prompt('Approve submission', 'Payout (KSh)', { type: 'number', value: d.pay, sub: 'Credited to the tutor.' }).then(function (v) { if (v === null) return; rpc('review_submission', { p_id: d.id, p_approve: true, p_note: null, p_payout: parseInt(v || 0, 10) }, 'Approved').then(load); });
           if (a === 'rj') U.prompt('Reject submission', 'Note to the tutor', { ok: 'Reject' }).then(function (v) { if (v === null) return; rpc('review_submission', { p_id: d.id, p_approve: false, p_note: v, p_payout: 0 }, 'Rejected').then(load); });
           if (a === 'tog') q(sb.from('tasks').update({ is_active: d.on === '1' }).eq('id', d.id)).then(function () { U.toast('Updated', 'ok'); load(); });
@@ -287,12 +288,22 @@
   }
   function taskModal(t) {
     t = t || {};
-    U.modal('<h3>' + (t.id ? 'Edit task' : 'New task') + '</h3><div class="form"><label>Title<input class="input" id="kT" value="' + esc(t.title || '') + '"></label><div class="two"><label>Kind<select class="select" id="kK">' + ['translate', 'quiz', 'listen', 'write', 'speak', 'practice'].map(function (k) { return '<option' + (t.kind === k ? ' selected' : '') + '>' + k + '</option>'; }).join('') + '</select></label><label>Max score<input class="input" id="kM" type="number" value="' + (t.max_score || 100) + '"></label></div><div class="two"><label>Payout (KSh)<input class="input" id="kP" type="number" value="' + (t.payout_kes || 0) + '"></label><label>Time limit (min)<input class="input" id="kL" type="number" value="' + (t.time_limit_min || 10) + '"></label></div><label>Instructions<textarea class="textarea" id="kI">' + esc(t.instructions || '') + '</textarea></label><label>Source text<textarea class="textarea" id="kS">' + esc(t.source_text || '') + '</textarea></label></div><div class="modal-actions"><button class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary" id="kOk">Save</button></div>', function (c, close) {
+    U.modal('<h3>' + (t.id ? 'Edit task' : 'New task') + '</h3><div class="form"><label>Title<input class="input" id="kT" value="' + esc(t.title || '') + '"></label><div class="two"><label>Kind<select class="select" id="kK">' + ['translation', 'transcription', 'questions', 'marking'].map(function (k) { return '<option' + (t.kind === k ? ' selected' : '') + '>' + k + '</option>'; }).join('') + '</select></label><label>Max score<input class="input" id="kM" type="number" value="' + (t.max_score || 100) + '"></label></div><div class="two"><label>Payout (KSh)<input class="input" id="kP" type="number" value="' + (t.payout_kes || 0) + '"></label><label>Time limit (min)<input class="input" id="kL" type="number" value="' + (t.time_limit_min || 10) + '"></label></div><label>Instructions<textarea class="textarea" id="kI">' + esc(t.instructions || '') + '</textarea></label><label>Source text <span class="hint">(translation and marking)</span><textarea class="textarea" id="kS">' + esc(t.source_text || '') + '</textarea></label><label>Context <span class="hint">(optional, e.g. topic and tone)</span><input class="input" id="kC" maxlength="120" value="' + esc(t.context || '') + '"></label><label>Audio file <span class="hint">(transcription, MP3 or M4A, up to 15 MB)</span><input class="input" id="kA" type="file" accept="audio/*">' + (t.audio_path ? '<span class="hint">Current audio is kept unless you choose a new file.</span>' : '') + '</label></div><div class="modal-actions"><button class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary" id="kOk">Save</button></div>', function (c, close) {
       $('#kOk', c).onclick = function () {
         var v = function (i) { return $('#' + i, c).value; }; if (!v('kT').trim()) return U.toast('Add a title', 'err');
-        var row = { title: v('kT').trim(), kind: v('kK'), max_score: +v('kM'), payout_kes: +v('kP'), time_limit_min: +v('kL'), instructions: v('kI'), source_text: v('kS') };
-        var p = t.id ? sb.from('tasks').update(row).eq('id', t.id) : sb.from('tasks').insert(Object.assign({ is_active: true }, row));
-        p.then(function (r) { if (r.error) return U.toast(r.error.message, 'err'); U.toast('Saved', 'ok'); close(); load(); });
+        var row = { title: v('kT').trim(), kind: v('kK'), max_score: +v('kM'), payout_kes: +v('kP'), time_limit_min: +v('kL'), instructions: v('kI'), source_text: v('kS'), context: v('kC').trim() || null };
+        var f = $('#kA', c).files[0];
+        if (row.kind === 'transcription' && !f && !t.audio_path) return U.toast('Add the audio file', 'err');
+        function save() { var p = t.id ? sb.from('tasks').update(row).eq('id', t.id) : sb.from('tasks').insert(Object.assign({ is_active: true }, row)); return p.then(function (r) { if (r.error) return U.toast(r.error.message, 'err'); U.toast('Saved', 'ok'); close(); load(); }); }
+        if (!f) return save();
+        if (f.size > 15 * 1024 * 1024) return U.toast('Audio must be under 15 MB', 'err');
+        U.toast('Uploading audio\u2026');
+        var ext = (f.name.split('.').pop() || 'mp3').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'mp3', path = 'clips/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+        var au = document.createElement('audio'), objUrl = URL.createObjectURL(f);
+        new Promise(function (res) { au.onloadedmetadata = function () { res(Math.round(au.duration) || null); }; au.onerror = function () { res(null); }; au.src = objUrl; }).then(function (secs) {
+          URL.revokeObjectURL(objUrl);
+          return sb.storage.from('task-audio').upload(path, f, { contentType: f.type || 'audio/mpeg', upsert: false }).then(function (up) { if (up.error) return U.toast(up.error.message, 'err'); row.audio_path = path; row.audio_seconds = secs; return save(); });
+        });
       };
     });
   }

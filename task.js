@@ -14,7 +14,7 @@
 
   const sb = window.sb;
   const $ = (id) => document.getElementById(id);
-  const KIND = { translation: 'English to Swahili translation', questions: 'Questions', marking: 'Assignment marking' };
+  const KIND = { translation: 'English to Swahili translation', transcription: 'Swahili audio transcription', questions: 'Questions', marking: 'Assignment marking' };
 
   let task = null;
   let questions = [];
@@ -30,6 +30,10 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+
+  function wordCount(s) { const m = String(s || '').trim().match(/\S+/g); return m ? m.length : 0; }
+  function fmt(sec) { sec = Math.max(0, Math.round(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
+  function sentences(s) { return String(s || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+/).filter(Boolean); }
 
   function show(which) {
     ['tMsg', 'tRules', 'tWork'].forEach(function (id) { $(id).hidden = id !== which; });
@@ -91,6 +95,12 @@
     $('tTitle').textContent = task.title;
     $('tMeta').textContent = task.time_limit_min + ' minutes · ' + (task.payout_kes ? '$' + (Number(task.payout_kes) / 130).toFixed(2) + ' when approved' : 'Unpaid');
     $('tInstr').textContent = task.instructions || '';
+    const chips = [];
+    if (task.kind === 'translation') chips.push('EN \u2192 SW', wordCount(task.source_text) + ' words');
+    if (task.kind === 'transcription') { chips.push('Swahili audio'); if (task.audio_seconds) chips.push(fmt(task.audio_seconds) + ' long'); }
+    if (task.context) chips.push(task.context);
+    let bx = $('tBrief'); if (!bx) { bx = document.createElement('div'); bx.id = 'tBrief'; bx.className = 'task-brief'; $('tInstr').after(bx); }
+    bx.innerHTML = chips.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('');
     show('tRules');
   }
 
@@ -108,23 +118,40 @@
     }
     sub = res.data;
     try { if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); } catch (e) { /* optional */ }
-    buildWork();
+    await buildWork();
     show('tWork');
     deadline = new Date(sub.started_at).getTime() + task.time_limit_min * 60000;
     startTimer();
     guardOn = true;
   });
 
-  function buildWork() {
+  async function buildWork() {
     $('tWorkTitle').textContent = task.title;
     $('tWorkKind').textContent = ' ' + (KIND[task.kind] || '');
     const src = $('tSource');
     let html = '';
 
     if (task.kind === 'translation') {
+      const ss = sentences(task.source_text);
       src.hidden = false;
-      src.innerHTML = '<div class="label">Translate into Swahili</div><div class="source-text">' + esc(task.source_text) + '</div>';
-      html = '<label for="f0">Your Swahili translation</label><textarea id="f0" data-k="translation" rows="12" placeholder="Andika tafsiri yako hapa…"></textarea>';
+      src.innerHTML = '<div class="tr-head"><span class="lang">English</span><span class="arrow">\u2192</span><span class="lang">Swahili</span><span class="tr-meta">' + wordCount(task.source_text) + ' words \u00b7 ' + ss.length + ' sentence' + (ss.length === 1 ? '' : 's') + '</span></div>' +
+        (task.context ? '<p class="tr-ctx">' + esc(task.context) + '</p>' : '') +
+        '<ol class="tr-src">' + ss.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
+      html = '<label for="f0">Your Swahili translation</label><textarea id="f0" data-k="translation" rows="12" placeholder="Andika tafsiri yako hapa\u2026"></textarea>' +
+        '<div class="tr-foot"><span id="wcOut">0 words</span><span id="scOut">0 of ' + ss.length + ' sentences</span></div>' +
+        '<ul class="tips"><li>Translate the meaning, not word for word.</li><li>Keep names, numbers and amounts exactly as given.</li><li>Use natural, correct Swahili for the situation.</li></ul>';
+    } else if (task.kind === 'transcription') {
+      let url = '';
+      if (task.audio_path) { const sg = await sb.storage.from('task-audio').createSignedUrl(task.audio_path, 7200); url = (sg.data && sg.data.signedUrl) || ''; }
+      src.hidden = false;
+      src.innerHTML = url ? '<div class="aud"><audio id="aud" preload="auto" controlsList="nodownload" src="' + esc(url) + '"></audio>' +
+        '<button type="button" class="aud-play" id="aPlay" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="aIcon" d="M8 5v14l11-7z"/></svg></button>' +
+        '<div class="aud-mid"><input type="range" id="aSeek" min="0" max="1000" value="0" aria-label="Seek"><div class="aud-time"><span id="aCur">0:00</span><span id="aDur">' + (task.audio_seconds ? fmt(task.audio_seconds) : '--:--') + '</span></div></div>' +
+        '<div class="aud-ctl"><button type="button" id="aBack">\u22125s</button><button type="button" id="aSpd">1\u00d7</button></div></div><div class="aud-plays" id="aPlays">Played 0 times</div>'
+        : '<div class="empty">The audio for this task is not available. Please contact support.</div>';
+      html = '<label for="f0">Type exactly what you hear</label><textarea id="f0" data-k="transcription" rows="12" placeholder="Andika unachosikia hapa\u2026"></textarea>' +
+        '<div class="tr-foot"><span id="wcOut">0 words</span><span>You can replay as many times as you need</span></div>' +
+        '<ul class="tips"><li>Write the words exactly as they are spoken. Do not translate.</li><li>Use normal capital letters and punctuation.</li><li>Write [unclear] where you cannot make out a word.</li><li>Start a new line when the speaker changes.</li></ul>';
     } else if (task.kind === 'questions') {
       html = questions.map(function (qu, i) {
         return '<label for="f' + i + '">' + (i + 1) + '. ' + esc(qu.prompt) + '</label><textarea id="f' + i + '" data-k="' + esc(qu.id) + '" rows="4"></textarea>';
@@ -137,6 +164,32 @@
         '<label for="f0">Feedback for the learner</label><textarea id="f0" data-k="feedback" rows="8" placeholder="What was good, what to fix…"></textarea>';
     }
     $('tFields').innerHTML = html;
+    wireCounters(); wirePlayer();
+  }
+
+  function wireCounters() {
+    const ta = $('f0'), wc = $('wcOut'), sc = $('scOut'); if (!ta || !wc) return;
+    function up() {
+      wc.textContent = wordCount(ta.value) + ' words';
+      if (sc) { const n = (ta.value.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || []).filter(function (x) { return x.trim().length > 2; }).length; sc.textContent = n + ' of ' + sentences(task.source_text).length + ' sentences'; }
+    }
+    ta.addEventListener('input', up); up();
+  }
+
+  function wirePlayer() {
+    const a = $('aud'); if (!a) return;
+    const play = $('aPlay'), seek = $('aSeek'), cur = $('aCur'), dur = $('aDur'), icon = $('aIcon'), plays = $('aPlays'); let n = 0, spd = 1, drag = false;
+    const PLAY = 'M8 5v14l11-7z', PAUSE = 'M7 5h4v14H7zM13 5h4v14h-4z';
+    a.addEventListener('loadedmetadata', function () { if (isFinite(a.duration)) dur.textContent = fmt(a.duration); });
+    a.addEventListener('timeupdate', function () { cur.textContent = fmt(a.currentTime); if (!drag && a.duration) seek.value = Math.round(a.currentTime / a.duration * 1000); });
+    a.addEventListener('play', function () { icon.setAttribute('d', PAUSE); play.setAttribute('aria-label', 'Pause'); if (a.currentTime < 0.5) { n++; plays.textContent = 'Played ' + n + (n === 1 ? ' time' : ' times'); } });
+    a.addEventListener('pause', function () { icon.setAttribute('d', PLAY); play.setAttribute('aria-label', 'Play'); });
+    a.addEventListener('ended', function () { icon.setAttribute('d', PLAY); seek.value = 0; });
+    play.onclick = function () { a.paused ? a.play() : a.pause(); };
+    $('aBack').onclick = function () { a.currentTime = Math.max(0, a.currentTime - 5); };
+    $('aSpd').onclick = function () { spd = spd === 1 ? 0.75 : spd === 0.75 ? 1.25 : 1; a.playbackRate = spd; this.textContent = spd + '\u00d7'; };
+    seek.addEventListener('input', function () { drag = true; if (a.duration) a.currentTime = seek.value / 1000 * a.duration; });
+    seek.addEventListener('change', function () { drag = false; });
   }
 
   /* ---------- timer ---------- */
