@@ -11,11 +11,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css?v=20261210l">
-<script src="urls.js?v=20261210l"></script>
+<link rel="stylesheet" href="style.css?v=20261210n">
+<script src="urls.js?v=20261210n"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<script src="theme.js?v=20261210l"></script>
-<link rel="stylesheet" href="theme.css?v=20261210l">
+<script src="theme.js?v=20261210n"></script>
+<link rel="stylesheet" href="theme.css?v=20261210n">
 </head>
 <body data-page="home">
 
@@ -71,6 +71,7 @@
 
     <nav class="sidebar-links" aria-label="Sidebar navigation">
       <a href="#learners"><span class="side-icon">▤</span> Learner requests</a>
+      <a href="#earn"><span class="side-icon">$</span> Ways to earn</a>
       <a href="#certSection"><span class="side-icon">★</span> Certificate preview</a>
       <a href="#process"><span class="side-icon">↗</span> How it works</a>
       <a href="#standards"><span class="side-icon">✓</span> Tutor standards</a>
@@ -170,6 +171,126 @@
   </section>
 
   <!-- CERTIFICATE PREVIEW -->
+  <!-- WAYS TO EARN -->
+  <section id="earn" class="reveal">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Ways to earn</div>
+        <h2>One account, <em>three ways</em> to earn</h2>
+        <p class="sub" style="margin-top:8px;max-width:620px">Teach live sessions, complete paid language tasks between sessions, or join the Creator Programme. Pick what fits your week. Everything is optional.</p>
+      </div>
+    </div>
+
+    <div class="earn-tabs" role="tablist" aria-label="Ways to earn">
+      <button type="button" role="tab" id="tab-teach" aria-selected="true" aria-controls="panel-teach">Teach</button>
+      <button type="button" role="tab" id="tab-tasks" aria-selected="false" aria-controls="panel-tasks" tabindex="-1">Tasks</button>
+      <button type="button" role="tab" id="tab-create" aria-selected="false" aria-controls="panel-create" tabindex="-1">Creator</button>
+    </div>
+
+    <!-- TEACH -->
+    <div class="earn-panel" id="panel-teach" role="tabpanel" aria-labelledby="tab-teach">
+      <div class="earn-grid">
+        <div class="earn-card">
+          <span class="earn-tag live"><i></i> Live now</span>
+          <h3>1-on-1 Swahili sessions</h3>
+          <p>Browse real learner briefs, reserve a slot that suits you, and teach 60-minute sessions online. Learners are matched to tutors by level and goal.</p>
+          <ul class="earn-list"><li>$4 to $6 per 60-minute session</li><li>Levels add up to +20% on every session</li><li>You choose your own days and times</li></ul>
+          <a class="btn" href="#learners">See open briefs</a>
+        </div>
+        <div class="earn-card earn-visual" aria-hidden="true">
+          <div class="mini-brief"><b>Business &amp; NGO</b><span>2 slots · 60 min</span></div>
+          <div class="mini-brief"><b>Intermediate</b><span>1 slot · 60 min</span></div>
+          <div class="mini-brief"><b>Beginner</b><span>3 slots · 60 min</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASKS -->
+    <div class="earn-panel" id="panel-tasks" role="tabpanel" aria-labelledby="tab-tasks" hidden>
+      <p class="earn-lead">Short, timed tasks you can do from your phone. Every submission is reviewed by our team, and approved work is added to your earnings. One attempt per task, so take your time.</p>
+      <div class="task-types">
+        <article class="ttype">
+          <span class="earn-tag live"><i></i> Live</span>
+          <h3>Translation</h3>
+          <p>Turn an English passage into natural Swahili.</p>
+          <div class="ex"><div class="ex-l">Example task</div>
+            <p class="ex-src">"Good morning! I would like to buy five mangoes and two kilos of tomatoes. How much are they?"</p>
+            <p class="ex-out">Habari za asubuhi! Ningependa kununua maembe matano na nyanya kilo mbili. Ni bei gani?</p></div>
+        </article>
+        <article class="ttype">
+          <span class="earn-tag live"><i></i> Live</span>
+          <h3>Marking</h3>
+          <p>Read a learner's paragraph and score it with a clear rubric.</p>
+          <div class="ex"><div class="ex-l">Example task</div>
+            <p class="ex-src">"Jana mimi nilikwenda sokoni na kununua matunda tatu."</p>
+            <p class="ex-out">Spot the agreement slip: <b>matunda matatu</b>. Score grammar, vocabulary, spelling and clarity out of 20.</p></div>
+        </article>
+        <article class="ttype">
+          <span class="earn-tag live"><i></i> Live</span>
+          <h3>Questions</h3>
+          <p>Answer language questions in full sentences, with examples.</p>
+          <div class="ex"><div class="ex-l">Example task</div>
+            <p class="ex-src">"Show subject agreement for: The child is sleeping. The children are sleeping."</p>
+            <p class="ex-out">Mtoto amelala. <span class="dim">/</span> Watoto wamelala.</p></div>
+        </article>
+        <article class="ttype wide">
+          <span class="earn-tag soon">Coming soon</span>
+          <h3>Transcription</h3>
+          <p>Listen to a short Swahili clip and type exactly what is said.</p>
+          <div class="ex"><div class="ex-l">What it will look like</div>
+            <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="tr"><span class="ts">0:03</span> Habari za asubuhi, wanafunzi.</p>
+            <p class="tr"><span class="ts">0:06</span> Leo tutajifunza kuhusu soko.</p>
+            <p class="tr"><span class="ts">0:10</span> Kila mtu afungue kitabu chake.</p></div>
+        </article>
+      </div>
+      <div class="earn-note">Tasks are for people who write and think for themselves. AI tools are not allowed, copying and pasting is blocked, and every answer is checked before it is paid.</div>
+    </div>
+
+    <!-- CREATOR PROGRAMME -->
+    <div class="earn-panel" id="panel-create" role="tabpanel" aria-labelledby="tab-create" hidden>
+      <div class="mcp-hero">
+        <div>
+          <span class="earn-tag live"><i></i> Open to join</span>
+          <h3>Melotutor Creator Programme</h3>
+          <p>Make real posts about MeloTutor on TikTok, Instagram, YouTube, X or Facebook. Send a screenshot of each post as proof and get paid for every one our team approves.</p>
+          <div class="mcp-cta"><a class="btn" href="signup?next=mcp">Join the Creator Programme</a><a class="btn ghost" href="mcp-guides">Read the guides</a></div>
+        </div>
+        <div class="goal" aria-hidden="true">
+          <div class="goal-ring"><i>3<small>/day</small></i></div>
+          <span>Daily goal: 3 approved posts<br>Up to 5 paid per day</span>
+        </div>
+      </div>
+
+      <div class="earn-grid two">
+        <div class="earn-card">
+          <h3>Path A · Faceless</h3>
+          <p>Screen recordings, slideshows, edits and memes where your face does not appear. AI-assisted editing tools are allowed.</p>
+          <div class="rate-big">$0.25 <span>to $0.45 per post</span></div>
+        </div>
+        <div class="earn-card">
+          <h3>Path B · Face to camera</h3>
+          <p>Real videos with your face <b>and</b> the MeloTutor platform clearly visible. No AI at all. Higher pay.</p>
+          <div class="rate-big">$0.50 <span>to $1.00 per post</span></div>
+        </div>
+      </div>
+
+      <div class="earn-card">
+        <h3>How it works</h3>
+        <ol class="mcp-steps">
+          <li><b>Join and choose a path.</b> Read the terms and pick Path A or Path B. Your path stays the same once you join.</li>
+          <li><b>Post.</b> Make your content and publish it on your own account.</li>
+          <li><b>Send proof.</b> Upload a screenshot and the link to your post.</li>
+          <li><b>Get reviewed.</b> Our team checks each post. If one is rejected, you see the exact reason.</li>
+          <li><b>Get paid and level up.</b> Approved posts are added to your earnings, and your level goes up as they add up.</li>
+        </ol>
+        <div class="lvl-row" aria-label="Levels"><span>L1 Starter</span><span>L2 Rising</span><span>L3 Established</span><span>L4 Pro</span><span>L5 Elite</span></div>
+      </div>
+
+      <div class="earn-note"><b>Good to know:</b> the Creator Programme and the Referral Programme cannot be used together. Joining the Creator Programme turns referrals off for your account. Both are optional.</div>
+    </div>
+  </section>
+
   <section id="certSection">
     <div class="sec-head">
       <div>
@@ -499,10 +620,11 @@
 
 <!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=20261210l"></script>
-<script src="countries.js?v=20261210l"></script>
-<script src="qr.js?v=20261210l"></script>
-<script src="certificate.js?v=20261210l"></script>
-<script src="main.js?v=20261210l"></script>
+<script src="config.js?v=20261210n"></script>
+<script src="countries.js?v=20261210n"></script>
+<script src="qr.js?v=20261210n"></script>
+<script src="certificate.js?v=20261210n"></script>
+<script src="alive.js?v=20261210n"></script>
+<script src="main.js?v=20261210n"></script>
 </body>
 </html>
