@@ -564,7 +564,8 @@
   /* ---------- invites (optional) ---------- */
   function inviteUrl() {
     const base = location.origin + location.pathname.replace(/[^/]*$/, '');
-    return base + 'signup?ref=' + encodeURIComponent(D.refCode);
+    const handle = D.profile && D.profile.username ? String(D.profile.username).toLowerCase() : D.refCode;
+    return base + 'signup?ref=' + encodeURIComponent(handle);
   }
   function renderInvite() {
     const rewarded = D.invites.filter(function (i) { return i.status === 'rewarded'; });
