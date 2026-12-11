@@ -70,3 +70,9 @@
 .merge-hero h1{color:#f3eee3}
 .mcp-top{flex-wrap:wrap}
 .mcp-top .mcp-links{margin-left:auto}
+.mcp-top{flex-wrap:nowrap;gap:8px}
+.mcp-top a.back{min-height:42px;padding:0 13px;font-size:13.5px;white-space:nowrap}
+.mcp-top .mcp-links{flex-wrap:nowrap;gap:8px;margin-left:auto}
+@media (max-width:520px){.mcp-top .lg{display:none}.mcp-top a.back{padding:0 11px}}
+.mcp-h1{letter-spacing:0;word-spacing:.04em}
+.mcp-wrap~.theme-toggle.floating{bottom:16px}
