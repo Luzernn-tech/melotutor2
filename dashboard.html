@@ -10,11 +10,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="dashboard.css?v=20261210h">
-<link rel="stylesheet" href="glass.css?v=20261210h">
-<script src="urls.js?v=20261210h"></script>
-<script src="theme.js?v=20261210h"></script>
-<link rel="stylesheet" href="theme.css?v=20261210h">
+<link rel="stylesheet" href="dashboard.css?v=20261210j">
+<link rel="stylesheet" href="glass.css?v=20261210j">
+<script src="urls.js?v=20261210j"></script>
+<script src="theme.js?v=20261210j"></script>
+<link rel="stylesheet" href="theme.css?v=20261210j">
 </head>
 <body data-page="app">
 
@@ -43,6 +43,7 @@
       <a href="#earnings" data-view="earnings"><svg viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-3v3M17 13.5h.01"/></svg><span>Earnings</span></a>
       <a class="sec" href="#progress" data-view="progress"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></svg><span>Progress</span></a>
       <a class="sec" href="#invite" data-view="invite"><svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0zM4 21c0-3.5 3.6-5.5 8-5.5s8 2 8 5.5M19 4v6M16 7h6"/></svg><span>Invite</span></a>
+      <a class="sec" href="mcp" id="mcpLink"><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4zM4 12l8 4 8-4M4 17l8 4 8-4"/></svg><span>Creator</span></a>
       <a class="sec" href="#activity" data-view="activity"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg><span>Activity</span></a>
       <a class="sec" href="#certificate" data-view="certificate"><svg viewBox="0 0 24 24"><path d="M12 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM9 13.5L8 21l4-2 4 2-1-7.5"/></svg><span>Certificate</span></a>
       <a class="sec" href="#profile" data-view="profile"><svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Profile</span></a>
@@ -86,6 +87,7 @@
 
     <!-- OVERVIEW -->
     <section class="view" id="v-overview">
+      <div id="annBanner"></div>
       <div class="hero" id="hero" hidden></div>
       <div class="ov-top">
         <div class="card cta">
@@ -153,6 +155,7 @@
 
     <!-- INVITE (optional) -->
     <section class="view" id="v-invite" hidden>
+      <div id="invNotice"></div>
       <div class="card cta">
         <h2>Invite a friend, earn $0.38</h2>
         <p class="note" style="margin:0 0 14px">Totally optional. Share your link. When someone you invited gets their tutor certificate, $0.38 is added to your earnings. You earn it once per person.</p>
@@ -355,11 +358,11 @@
     <button class="btn" id="cmSave" type="button">Save country</button>
   </div>
 </div>
-<script src="config.js?v=20261210h"></script>
-<script src="countries.js?v=20261210h"></script>
-<script src="referral.js?v=20261210h"></script>
-<script src="qr.js?v=20261210h"></script>
-<script src="certificate.js?v=20261210h"></script>
-<script src="dashboard.js?v=20261210h"></script>
+<script src="config.js?v=20261210j"></script>
+<script src="countries.js?v=20261210j"></script>
+<script src="referral.js?v=20261210j"></script>
+<script src="qr.js?v=20261210j"></script>
+<script src="certificate.js?v=20261210j"></script>
+<script src="dashboard.js?v=20261210j"></script>
 </body>
 </html>

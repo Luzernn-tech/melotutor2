@@ -7,7 +7,7 @@
     ['approvals', 'Approvals', 'check', 'Applications, certificates, orders, reservations'], ['sessions', 'Sessions', 'cal', 'Upcoming, overdue and recurring'],
     ['money', 'Payouts', 'cash', 'Withdrawals and earnings'], ['tasks', 'Tasks', 'task', 'Teaching tasks and submissions'],
     ['requests', 'Learner requests', 'req', 'Requests tutors can reserve'], ['referrals', 'Referrals', 'gift', 'Invites and rewards'],
-    ['announce', 'Announcements', 'bell', 'Message your tutors'], ['audit', 'Audit log', 'log', 'Every admin action']
+    ['announce', 'Announcements', 'bell', 'Banners and messages'], ['mcp', 'Creator posts', 'task', 'Review proof screenshots'], ['flags', 'Switches', 'log', 'Turn features on or off'], ['audit', 'Audit log', 'log', 'Every admin action']
   ];
   var cur = 'overview', STATS = null, tok = 0;
 
@@ -51,7 +51,7 @@
   }
   function load() {
     var my = ++tok; loading();
-    var fn = { overview: vOverview, users: vUsers, approvals: vApprovals, sessions: vSessions, money: vMoney, tasks: vTasks, requests: vRequests, referrals: vReferrals, announce: vAnnounce, audit: vAudit }[cur];
+    var fn = { overview: vOverview, users: vUsers, approvals: vApprovals, sessions: vSessions, money: vMoney, tasks: vTasks, requests: vRequests, referrals: vReferrals, announce: vAnnounce, mcp: vMcp, flags: vFlags, audit: vAudit }[cur];
     Promise.resolve().then(function () { return fn(function () { return my === tok; }); }).catch(function (e) { render('<div class="card p"><div class="empty">Could not load: ' + esc(e.message || e) + '</div></div>'); });
   }
   function setBadge(id, n) { var b = $('#cnt-' + id); if (!b) return; b.hidden = !n; b.textContent = n > 99 ? '99+' : n; }
@@ -327,9 +327,89 @@
     });
   }
 
+
+  /* ---------- CREATOR PROGRAMME: review queue ---------- */
+  var MC = { tab: 'pending' };
+  var REASONS = ['Face not visible', 'Melotutor platform not shown', 'AI usage detected in Path B', 'Unclear/cropped screenshot', 'Duplicate post', 'Low quality / off-topic'];
+  function vMcp(alive) {
+    var pend = MC.tab === 'pending';
+    return q(sb.from('mcp_posts').select('*').order('submitted_at', { ascending: pend }).limit(300)).then(function (all) {
+      if (!alive()) return; var rows = all.filter(function (p) { return pend ? p.status === 'pending' : p.status !== 'pending'; });
+      var ids = rows.map(function (p) { return p.user_id; });
+      return Promise.all([profMap(ids), q(sb.from('mcp_profiles').select('user_id,mcp_level,mcp_path,streak').in('user_id', Array.from(new Set(ids)))),
+        rows.length ? sb.storage.from('mcp-proofs').createSignedUrls(rows.map(function (p) { return p.screenshot_path; }), 3600) : Promise.resolve({ data: [] })]).then(function (r) {
+        if (!alive()) return; var pm = r[0], lv = {}; r[1].forEach(function (x) { lv[x.user_id] = x; });
+        var urls = {}; ((r[2] && r[2].data) || []).forEach(function (u) { if (u.signedUrl) urls[u.path] = u.signedUrl; });
+        var by = {}; rows.forEach(function (p) { (by[p.user_id] = by[p.user_id] || []).push(p); });
+        var cards = Object.keys(by).map(function (uid) {
+          var ps = by[uid], m = lv[uid] || {}, np = ps.filter(function (p) { return p.status === 'pending'; }).length;
+          return '<div class="card p mc-user"><div class="card-head">' + userCell(pm[uid], uid) + '<div class="chips"><span class="chip">Path ' + esc(m.mcp_path || ps[0].path) + '</span><span class="chip">Level ' + esc(m.mcp_level || 1) + '</span><span class="chip">' + ps.length + ' post' + (ps.length === 1 ? '' : 's') + '</span></div>' +
+            (np > 1 ? '<button class="btn btn-primary" data-act="all" data-u="' + esc(uid) + '">Approve all pending (' + np + ')</button>' : '') + '</div><div class="mc-posts">' +
+            ps.map(function (p) {
+              return '<div class="mc-post"><a href="' + esc(urls[p.screenshot_path] || '#') + '" target="_blank" rel="noopener" class="mc-shot">' + (urls[p.screenshot_path] ? '<img src="' + esc(urls[p.screenshot_path]) + '" alt="Proof screenshot" loading="lazy">' : '<span>No preview</span>') + '</a>' +
+                '<div class="mc-info"><b>' + esc(p.platform) + '</b> <span class="chip">Path ' + esc(p.path) + '</span><div class="sub">' + esc(U.dt(p.submitted_at)) + '</div><a href="' + esc(p.post_url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.post_url.length > 60 ? p.post_url.slice(0, 60) + '…' : p.post_url) + '</a>' + (p.note ? '<div class="sub">' + esc(p.note) + '</div>' : '') +
+                (p.status !== 'pending' ? '<div class="sub">' + esc(p.status) + (p.reject_reason ? ': ' + esc(p.reject_reason) : '') + '</div>' : '') + '</div>' +
+                (p.status === 'pending' ? '<div class="mc-act"><button class="btn btn-primary" data-act="ok" data-id="' + esc(p.id) + '">Approve</button><button class="btn no" data-act="no" data-id="' + esc(p.id) + '">Reject</button></div>' : '') + '</div>';
+            }).join('') + '</div></div>';
+        }).join('');
+        render('<div class="card p"><div class="card-head"><div class="tabs" style="border:0"><button data-tab="pending" class="' + (pend ? 'on' : '') + '">Pending</button><button data-tab="done" class="' + (!pend ? 'on' : '') + '">Reviewed</button></div></div></div>' + (cards || '<div class="card p"><div class="empty">' + (pend ? 'No posts waiting for review' : 'Nothing reviewed yet') + '</div></div>'));
+        U.$$('[data-tab]').forEach(function (b) { b.onclick = function () { MC.tab = b.dataset.tab; load(); }; });
+        wireActions(main, function (a, d, btn) {
+          if (a === 'ok') { busy(btn, true); rpc('admin_mcp_review', { p_id: d.id, p_action: 'approve' }, 'Approved').then(load); }
+          if (a === 'no') rejectModal(d.id);
+          if (a === 'all') { var list = by[d.u].filter(function (p) { return p.status === 'pending'; }); U.confirm('Approve ' + list.length + ' posts?', 'Each is paid at the creator\'s current rate.', 'Approve all').then(function (y) { if (!y) return; busy(btn, true); list.reduce(function (pr, p) { return pr.then(function () { return rpc('admin_mcp_review', { p_id: p.id, p_action: 'approve' }); }); }, Promise.resolve()).then(function () { U.toast('Approved', 'ok'); load(); }); }); }
+        });
+      });
+    });
+  }
+  function rejectModal(id) {
+    U.modal('<h3>Reject post</h3><p class="sub">The creator will see this reason.</p><div class="form"><label>Reason<select class="select" id="rR">' + REASONS.map(function (r) { return '<option>' + esc(r) + '</option>'; }).join('') + '<option value="">Other (write your own)</option></select></label><label id="rCw" hidden>Your reason<input class="input" id="rC" maxlength="200"></label></div><div class="modal-actions"><button class="btn btn-ghost" data-close>Cancel</button><button class="btn no" id="rOk">Reject</button></div>', function (c, close) {
+      $('#rR', c).onchange = function () { $('#rCw', c).hidden = this.value !== ''; };
+      $('#rOk', c).onclick = function () { var why = $('#rR', c).value || $('#rC', c).value.trim(); if (!why) return U.toast('Choose or write a reason', 'err'); rpc('admin_mcp_review', { p_id: id, p_action: 'reject', p_reason: why }, 'Rejected').then(function (r) { if (r) { close(); load(); } }); };
+    });
+  }
+
+  /* ---------- SWITCHES + RATES ---------- */
+  function vFlags(alive) {
+    return Promise.all([q(sb.from('app_flags').select('*').order('key')), q(sb.from('mcp_rates').select('*').order('path').order('level'))]).then(function (r) {
+      if (!alive()) return; var fl = r[0], rates = r[1];
+      var order = ['mcp_active', 'path_a_active', 'path_b_active', 'referral_active', 'announcements_active', 'task_shield_active'];
+      fl.sort(function (a, b) { return order.indexOf(a.key) - order.indexOf(b.key); });
+      render('<div class="card p" style="max-width:640px"><h2>Feature switches</h2><p class="sub">Changes apply straight away.</p><div class="sw-list">' + fl.map(function (f) {
+        return '<div class="sw-row"><div><b>' + esc(f.label || f.key) + '</b></div><button class="sw" role="switch" aria-checked="' + f.enabled + '" aria-label="' + esc(f.label || f.key) + '" data-act="flag" data-k="' + esc(f.key) + '"></button></div>';
+      }).join('') + '</div></div>' +
+      '<div class="card p" style="max-width:640px"><details><summary><b>Creator pay rates (USD per approved post)</b></summary><div class="form" style="margin-top:12px">' +
+      ['A', 'B'].map(function (p) { return '<div><b>Path ' + p + '</b><div class="rate-row">' + rates.filter(function (x) { return x.path === p; }).map(function (x) { return '<label>L' + x.level + '<input class="input rate" type="number" step="0.05" min="0" data-p="' + p + '" data-l="' + x.level + '" value="' + Number(x.rate_usd).toFixed(2) + '"></label>'; }).join('') + '</div></div>'; }).join('') +
+      '<div><button class="btn btn-primary" id="rSave">Save rates</button></div></div></details></div>');
+      wireActions(main, function (a, d, btn) { if (a !== 'flag') return; var on = btn.getAttribute('aria-checked') !== 'true'; btn.setAttribute('aria-checked', String(on)); sb.from('app_flags').update({ enabled: on, updated_at: new Date().toISOString() }).eq('key', d.k).then(function (x) { if (x.error) { btn.setAttribute('aria-checked', String(!on)); U.toast(x.error.message, 'err'); } else U.toast('Saved', 'ok'); }); });
+      $('#rSave').onclick = function () { var rowsOut = U.$$('.rate').map(function (i) { return { path: i.dataset.p, level: Number(i.dataset.l), rate_usd: Number(i.value) }; }); if (rowsOut.some(function (x) { return !(x.rate_usd >= 0) || x.rate_usd > 10; })) return U.toast('Check the rates', 'err'); sb.from('mcp_rates').upsert(rowsOut).then(function (x) { x.error ? U.toast(x.error.message, 'err') : U.toast('Rates saved', 'ok'); }); };
+    });
+  }
+
+  /* ---------- dashboard banners (inside Announcements) ---------- */
+  function bannersCard() {
+    return q(sb.from('announcements').select('*').order('created_at', { ascending: false })).then(function (rows) {
+      var AUD = { all: 'All users', tutors: 'Tutors', mcp: 'MCP creators' };
+      main.insertAdjacentHTML('afterbegin', '<div class="card p" id="bn" style="margin-bottom:16px"><h2>Dashboard banners</h2><p class="sub">Shown at the top of the tutor dashboard. People can dismiss them.</p><div class="form"><label>Show to<select class="select" id="bA"><option value="all">All users</option><option value="tutors">Tutors</option><option value="mcp">MCP creators</option></select></label><label>Title<input class="input" id="bT" maxlength="80"></label><label>Message<textarea class="textarea" id="bB" maxlength="300"></textarea></label><label>Link <span class="hint">(optional)</span><input class="input" id="bL"></label><div><button class="btn btn-primary" id="bGo">Publish banner</button></div></div>' +
+        (rows.length ? table(['Banner', 'Audience', 'Active', ''], rows.map(function (a) { return '<tr><td><b>' + esc(a.title) + '</b><div class="sub">' + esc(a.body) + '</div></td><td>' + esc(AUD[a.audience]) + '</td><td><button class="sw" role="switch" aria-checked="' + a.active + '" aria-label="Active" data-act="bon" data-id="' + esc(a.id) + '"></button></td><td><button class="btn btn-ghost" data-act="bedit" data-id="' + esc(a.id) + '">Edit</button> <button class="btn no" data-act="bdel" data-id="' + esc(a.id) + '">Delete</button></td></tr>'; }), '') : '') + '</div>');
+      var bn = $('#bn');
+      $('#bGo').onclick = function () { var t = $('#bT').value.trim(), b = $('#bB').value.trim(); if (!t || !b) return U.toast('Add a title and message', 'err'); sb.from('announcements').insert({ title: t, body: b, link: $('#bL').value.trim() || null, audience: $('#bA').value }).then(function (x) { x.error ? U.toast(x.error.message, 'err') : (U.toast('Published', 'ok'), load()); }); };
+      wireActions(bn, function (a, d, btn) {
+        var row = rows.filter(function (x) { return x.id === d.id; })[0];
+        if (a === 'bon') { var on = btn.getAttribute('aria-checked') !== 'true'; sb.from('announcements').update({ active: on }).eq('id', d.id).then(function (x) { x.error ? U.toast(x.error.message, 'err') : (btn.setAttribute('aria-checked', String(on)), U.toast('Saved', 'ok')); }); }
+        if (a === 'bdel') U.confirm('Delete this banner?', 'It disappears for everyone.', 'Delete', true).then(function (y) { if (y) sb.from('announcements').delete().eq('id', d.id).then(function () { load(); }); });
+        if (a === 'bedit') U.modal('<h3>Edit banner</h3><div class="form"><label>Show to<select class="select" id="eA"><option value="all">All users</option><option value="tutors">Tutors</option><option value="mcp">MCP creators</option></select></label><label>Title<input class="input" id="eT" maxlength="80"></label><label>Message<textarea class="textarea" id="eB" maxlength="300"></textarea></label><label>Link<input class="input" id="eL"></label></div><div class="modal-actions"><button class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary" id="eOk">Save</button></div>', function (c, close) {
+          $('#eA', c).value = row.audience; $('#eT', c).value = row.title; $('#eB', c).value = row.body; $('#eL', c).value = row.link || '';
+          $('#eOk', c).onclick = function () { sb.from('announcements').update({ title: $('#eT', c).value.trim(), body: $('#eB', c).value.trim(), link: $('#eL', c).value.trim() || null, audience: $('#eA', c).value }).eq('id', d.id).then(function (x) { x.error ? U.toast(x.error.message, 'err') : (close(), load()); }); };
+        });
+      });
+    });
+  }
+
   /* ---------- ANNOUNCEMENTS ---------- */
   function vAnnounce() {
     render('<div class="card p" style="max-width:640px"><h2>Send an announcement</h2><p class="sub">Shows in each user\'s notification bell.</p><div class="form"><label>Audience<select class="select" id="aA"><option value="all">Everyone</option><option value="certified">Certified tutors</option><option value="uncertified">Not certified yet</option><option value="country">One country</option></select></label><label id="aCw" hidden>Country code<input class="input" id="aC" maxlength="2" placeholder="KE"></label><label>Title<input class="input" id="aT" maxlength="80"></label><label>Message<textarea class="textarea" id="aB" maxlength="400"></textarea></label><label>Link <span class="hint">(optional, e.g. certification)</span><input class="input" id="aL"></label><div><button class="btn btn-primary" id="aGo">Send announcement</button></div></div></div>');
+    bannersCard();
     $('#aA').onchange = function () { $('#aCw').hidden = this.value !== 'country'; };
     $('#aGo').onclick = function () {
       var t = $('#aT').value.trim(), b = $('#aB').value.trim(); if (!t || !b) return U.toast('Add a title and message', 'err');

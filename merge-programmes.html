@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3eee3">
+<title>Merge Programmes | MeloTutor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css?v=20261210j">
+<script src="urls.js?v=20261210j"></script>
+<script src="theme.js?v=20261210j"></script>
+<link rel="stylesheet" href="theme.css?v=20261210j">
+<link rel="stylesheet" href="mcp.css?v=20261210j">
+</head>
+<body data-page="app">
+<main class="mcp-wrap">
+  <div class="mcp-top"><a class="back" href="dashboard">&larr; Dashboard</a></div>
+  <section class="merge-hero">
+    <span class="pulse"><i></i> In development</span>
+    <h1>One place for invites and creating</h1>
+    <p>Right now the Referral Programme and the Creator Programme are separate and you choose one. We are working on bringing them together so a single account can do both.</p>
+  </section>
+  <div class="merge-flow">
+    <div class="box"><b>Referral Programme</b><p class="mcp-sub" style="margin:6px 0 0">Invite tutors, earn when they get certified.</p></div>
+    <div class="plus">+</div>
+    <div class="box"><b>Creator Programme</b><p class="mcp-sub" style="margin:6px 0 0">Make posts about MeloTutor, earn per approved post.</p></div>
+  </div>
+  <div class="mcp-card">
+    <h2>What we are building</h2>
+    <div class="g-step"><span class="n">1</span><div><b>One account, both ways to earn</b><p>No more choosing. Invite and create from the same dashboard.</p></div></div>
+    <div class="g-step"><span class="n">2</span><div><b>One combined progress view</b><p>Your levels, streaks and earnings in a single place.</p></div></div>
+    <div class="g-step"><span class="n">3</span><div><b>Clear rules, announced first</b><p>When it opens, the full rules will be posted before anything changes on your account.</p></div></div>
+  </div>
+  <div class="mcp-card">
+    <div class="sw"><button id="notify" role="switch" aria-checked="false" aria-label="Notify me when it is live"></button><span id="notifyLbl">Notify me when it is live</span></div>
+    <div class="mcp-msg" id="nm" role="status"></div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=20261210j"></script>
+<script>
+(function () {
+  var sb = window.sb, b = document.getElementById('notify'), m = document.getElementById('nm'), uid = null;
+  function set(on) { b.setAttribute('aria-checked', String(on)); }
+  sb.auth.getSession().then(function (s) {
+    uid = s.data.session && s.data.session.user.id;
+    if (!uid) { m.textContent = 'Sign in to be notified.'; return; }
+    sb.from('merge_interest').select('user_id').eq('user_id', uid).maybeSingle().then(function (r) { set(!!(r.data)); });
+  });
+  b.onclick = function () {
+    if (!uid) { location.href = 'login?next=merge-programmes'; return; }
+    var on = b.getAttribute('aria-checked') !== 'true';
+    var p = on ? sb.from('merge_interest').upsert({ user_id: uid }) : sb.from('merge_interest').delete().eq('user_id', uid);
+    p.then(function (r) { if (r.error) { m.textContent = 'Could not save. Try again.'; return; } set(on); m.textContent = on ? 'Done. We will let you know.' : 'Notification turned off.'; });
+  };
+})();
+</script>
+</body>
+</html>

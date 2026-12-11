@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3eee3">
+<title>Creator Programme | MeloTutor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css?v=20261210j">
+<script src="urls.js?v=20261210j"></script>
+<script src="theme.js?v=20261210j"></script>
+<link rel="stylesheet" href="theme.css?v=20261210j">
+<link rel="stylesheet" href="mcp.css?v=20261210j">
+</head>
+<body data-page="app">
+<main class="mcp-wrap" id="app">
+  <div class="mcp-top"><a class="back" href="dashboard">&larr; Dashboard</a><div class="mcp-links"><a class="back" href="mcp-guides">Guides</a><a class="back" href="merge-programmes">Merge Programmes</a></div></div>
+  <div id="view"><div class="mcp-card">Loading…</div></div>
+</main>
+
+<div class="mcp-modal" id="termsModal" hidden role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+  <div class="mcp-sheet">
+    <header id="termsTitle">Creator Programme terms</header>
+    <div class="mcp-terms" id="termsBody" tabindex="0">
+      <p>Please read these terms to the end. The accept button unlocks when you reach the bottom.</p>
+      <h3>1. The two paths</h3>
+      <ul>
+        <li><b>Path A, faceless.</b> Screen recordings, slideshows, edits and memes about MeloTutor where your face does not appear. AI-assisted editing tools are allowed.</li>
+        <li><b>Path B, face to camera.</b> Real videos or posts where your face and the MeloTutor platform are both clearly visible, for example split-screen, picture-in-picture or filming your screen and yourself. No AI at all: no AI avatars, AI voices or AI-generated visuals. Path B pays a higher rate than Path A.</li>
+        <li>You choose one path when you join. Your path is shown on your account and cannot be switched later.</li>
+      </ul>
+      <h3>2. Posting rules</h3>
+      <ul>
+        <li>Aim for 3 or more approved posts a day to grow your daily streak.</li>
+        <li>You can submit at most 5 posts a day. Only those posts can be paid.</li>
+        <li>Every post needs a real link and a clear screenshot as proof. The same screenshot or link cannot be submitted twice.</li>
+        <li>Content must be honest. Do not make false claims about earnings or about MeloTutor.</li>
+      </ul>
+      <h3>3. Review and payment</h3>
+      <ul>
+        <li>Our team reviews every post by hand. Posts show as Pending, Approved or Rejected.</li>
+        <li>If a post is rejected, you will see the reason on your page so you can fix it next time.</li>
+        <li>Approved posts are added to your earnings at your current level's rate. Levels go up as your approved posts add up.</li>
+        <li>Posts that break these terms can be rejected, and repeated or serious breaches can end your place in the programme.</li>
+      </ul>
+      <h3>4. Referral Programme</h3>
+      <ul>
+        <li><b>You cannot be in both programmes.</b> When you accept these terms, the Referral Programme is switched off for your account permanently. Invite rewards stop for you from that moment.</li>
+        <li>Both programmes are optional. If you prefer to invite friends, do not join.</li>
+      </ul>
+      <h3>5. Privacy</h3>
+      <ul><li>Your screenshots are stored privately and are seen only by you and the MeloTutor team.</li></ul>
+      <p><b>End of terms.</b></p>
+    </div>
+    <footer>
+      <div class="mcp-note" id="refWarn" hidden></div>
+      <label class="agree"><input type="checkbox" id="termsOk" disabled> I have read the terms and I accept them, including that the Referral Programme will be switched off for my account.</label>
+      <div class="mcp-links"><button class="mcp-btn" id="termsJoin" disabled>Accept and join</button><button class="mcp-btn ghost" id="termsCancel" type="button">Cancel</button></div>
+      <div class="mcp-msg" id="termsMsg" role="alert"></div>
+    </footer>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=20261210j"></script>
+<script src="mcp.js?v=20261210j"></script>
+</body>
+</html>

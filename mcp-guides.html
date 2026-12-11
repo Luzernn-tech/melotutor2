@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3eee3">
+<title>Creator guides | MeloTutor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css?v=20261210j">
+<script src="urls.js?v=20261210j"></script>
+<script src="theme.js?v=20261210j"></script>
+<link rel="stylesheet" href="theme.css?v=20261210j">
+<link rel="stylesheet" href="mcp.css?v=20261210j">
+</head>
+<body data-page="app">
+<main class="mcp-wrap">
+  <div class="mcp-top"><a class="back" href="mcp">&larr; Creator Programme</a></div>
+  <div><h1 class="mcp-h1">Creator <em>guides</em></h1><p class="mcp-sub">How to make posts that get approved. Pick your path.</p></div>
+  <div class="g-tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-t="a">Path A · Faceless</button>
+    <button role="tab" aria-selected="false" data-t="b">Path B · Face to camera</button>
+    <button role="tab" aria-selected="false" data-t="c">Approved or rejected</button>
+  </div>
+
+  <section class="mcp-card" id="t-a">
+    <h2>Path A: faceless posts</h2>
+    <div class="g-step"><span class="n">1</span><div><b>Record the real platform</b><p>Use your phone's screen recorder. Show a real moment: a learner brief, the certificate preview, or your dashboard. Keep it 15 to 45 seconds and hide personal details such as phone numbers and balances you do not want to share.</p></div></div>
+    <div class="g-step"><span class="n">2</span><div><b>Open with a hook</b><p>The first two seconds decide everything. Try: "I teach Swahili online, here is how it works", "3 things I learned about teaching on MeloTutor", or "Free to join, here is what you see first".</p></div></div>
+    <div class="g-step"><span class="n">3</span><div><b>Tell the story with text on screen</b><p>Short lines, large letters, one idea at a time. Show the step, then say what it means: pick a brief, reserve a slot, teach, get paid.</p></div></div>
+    <div class="g-step"><span class="n">4</span><div><b>Editing tools</b><p>Any normal editor works (CapCut, InShot, Canva and similar). AI-assisted editing, captions and voiceover are allowed on Path A. Do not invent features or earnings.</p></div></div>
+    <div class="g-step"><span class="n">5</span><div><b>Post often, not all at once</b><p>Aim for 3 posts a day on different days and times. Only 5 posts a day can be paid. Use a few tags such as #swahili #learnswahili #onlinetutor.</p></div></div>
+    <div class="g-step"><span class="n">6</span><div><b>Take proof that gets approved</b><p>Screenshot the live post with the account name, the post itself and the date or time visible. Do not crop it. Then copy the post link into the form.</p></div></div>
+  </section>
+
+  <section class="mcp-card" id="t-b" hidden>
+    <h2>Path B: face to camera</h2>
+    <div class="g-step"><span class="n">1</span><div><b>Show both: you and the platform</b><p>Your face and MeloTutor must both be clearly visible at the same time. Use split-screen, a small window of your face over your screen recording, or film your phone screen while you are in frame.</p></div></div>
+    <div class="g-step"><span class="n">2</span><div><b>Light and sound</b><p>Face a window or a lamp, not the other way round. Hold the phone steady at eye level. Record somewhere quiet so your voice is clear.</p></div></div>
+    <div class="g-step"><span class="n">3</span><div><b>A simple, real script</b><p>Hook (who you are and what you do) → show the platform live → one honest thing you liked → how to join. Speak in your own words. Do not read a script word for word.</p></div></div>
+    <div class="g-step"><span class="n">4</span><div><b>No AI. Zero.</b><p>No AI avatars, no AI voices, no AI-generated pictures or video. The person on camera must be you, speaking yourself. Posts with any AI are rejected.</p></div></div>
+    <div class="g-step"><span class="n">5</span><div><b>Show real usage</b><p>Open the actual site or app on screen. Scroll a real page, tap a real button. Mock-ups and screenshots pasted over a video are not enough.</p></div></div>
+    <div class="g-step"><span class="n">6</span><div><b>Common mistakes that cause rejection</b><p>Face hidden or too small, the platform not visible, a cropped screenshot, a reused video, music-only posts with no real content, and off-topic posts.</p></div></div>
+  </section>
+
+  <section id="t-c" hidden>
+    <div class="chk">
+      <div class="mcp-card"><h2>Approved</h2><ul>
+        <li>The MeloTutor platform is clearly shown</li><li>Your own, original post</li><li>Path B: your face and the platform both visible</li><li>Uncropped screenshot with account name and the post</li><li>Honest claims only</li><li>A working link to the post</li></ul></div>
+      <div class="mcp-card no"><h2>Rejected</h2><ul>
+        <li>Face not visible (Path B)</li><li>MeloTutor platform not shown</li><li>AI usage detected in Path B</li><li>Unclear or cropped screenshot</li><li>Duplicate post or screenshot</li><li>Low quality or off-topic</li></ul></div>
+    </div>
+  </section>
+</main>
+<script>
+document.querySelectorAll('.g-tabs button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.g-tabs button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+    ['a', 'b', 'c'].forEach(function (k) { document.getElementById('t-' + k).hidden = k !== b.dataset.t; });
+  });
+});
+</script>
+</body>
+</html>

@@ -193,7 +193,9 @@
       quiet(sb.from('slot_reservations').select('id,learner_code,learner_name,preferred_start,status,created_at').eq('user_id', uid).order('created_at', { ascending: false }).limit(30)),
       quiet(sb.rpc('my_payout_accounts')),
       quiet(sb.rpc('my_progress')),
-      quiet(sb.rpc('my_notifications'))
+      quiet(sb.rpc('my_notifications')),
+      quiet(sb.rpc('mcp_status')),
+      quiet(sb.from('announcements').select('id,title,body,link,created_at').eq('active', true).order('created_at', { ascending: false }).limit(3))
     ]);
 
     const profile = r[0].data || {};
@@ -213,6 +215,8 @@
     D.acctsErr = !!r[11].error;
     D.prog = r[12].data && r[12].data.level ? r[12].data : null;
     D.notifs = Array.isArray(r[13].data) ? r[13].data : [];
+    D.mcp = r[14].data && !r[14].data.error ? r[14].data : null;
+    D.anns = Array.isArray(r[15].data) ? r[15].data : [];
 
     computeBalance();
   }
@@ -317,7 +321,7 @@
 
   function render() {
     renderCountry();
-    renderHero(); renderChecklist();
+    renderHero(); renderChecklist(); renderAnn(); renderInviteNotice();
     const first = String(name).trim().split(/\s+/)[0];
     $('avatar').textContent = (first[0] || 'T').toUpperCase();
 
@@ -524,6 +528,37 @@
       const note = x.review_note ? '<span class="m">Reviewer: ' + esc(x.review_note) + '</span>' : '';
       return '<div class="row">' + score + '<div class="grow"><b>' + esc(t.title || 'Task') + '</b><span class="m">' + esc(KIND[t.kind] || '') + extra + (x.score != null ? ' \u00b7 ' + esc(x.score) + '/' + max : '') + '</span>' + note + '</div>' + chip(x.status) + '</div>';
     }).join('') : '<div class="empty">You have not submitted anything yet.</div>';
+  }
+
+  /* ---------- announcement banner + programme notices ---------- */
+  function renderAnn() {
+    const el = $('annBanner'); if (!el) return;
+    const on = !D.mcp || !D.mcp.flags || D.mcp.flags.announcements_active !== false;
+    let hidden = []; try { hidden = JSON.parse(localStorage.getItem('mt_ann_hidden') || '[]'); } catch (e) { /* ignore */ }
+    const list = on ? D.anns.filter(function (a) { return hidden.indexOf(a.id) < 0; }) : [];
+    el.innerHTML = list.map(function (a) {
+      return '<div class="ann" data-id="' + esc(a.id) + '"><div class="grow"><b>' + esc(a.title) + '</b><span>' + esc(a.body) + '</span></div>' +
+        (a.link ? '<a class="link" href="' + esc(/^(https?:|\/|#|[a-z0-9-]+$)/i.test(a.link) ? a.link : '#') + '">Open</a>' : '') +
+        '<button type="button" class="ann-x" aria-label="Dismiss">\u00d7</button></div>';
+    }).join('');
+    el.querySelectorAll('.ann-x').forEach(function (b) {
+      b.onclick = function () {
+        const id = b.closest('.ann').dataset.id; hidden.push(id);
+        try { localStorage.setItem('mt_ann_hidden', JSON.stringify(hidden)); } catch (e) { /* ignore */ }
+        renderAnn();
+      };
+    });
+  }
+  function renderInviteNotice() {
+    const el = $('invNotice'); if (!el) return;
+    const m = D.mcp, f = (m && m.flags) || {};
+    let h = '';
+    if (m && m.joined) h = '<div class="card note-card"><b>Referral Programme is off for your account</b><p class="note">You joined the Creator Programme, so invite rewards are switched off. <a class="link" href="mcp">Go to Creator Programme</a> · <a class="link" href="merge-programmes">Merge Programmes</a></p></div>';
+    else if (f.referral_active === false) h = '<div class="card note-card"><b>Referral Programme is paused</b><p class="note">New invite rewards are on hold for now.</p></div>';
+    else if (m && f.mcp_active !== false) h = '<div class="card note-card"><b>Creator Programme (optional)</b><p class="note">Earn by making posts about MeloTutor. Joining switches the Referral Programme off for your account. <a class="link" href="mcp">Learn more</a> · <a class="link" href="merge-programmes">Merge Programmes</a></p></div>';
+    el.innerHTML = h;
+    const cta = document.querySelector('#v-invite .cta');
+    if (cta) cta.hidden = !!((m && m.joined) || f.referral_active === false);
   }
 
   /* ---------- invites (optional) ---------- */
