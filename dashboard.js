@@ -324,7 +324,6 @@
     renderHero(); renderChecklist(); renderAnn(); renderInviteNotice();
     const first = String(name).trim().split(/\s+/)[0];
     $('avatar').textContent = (first[0] || 'T').toUpperCase();
-    if (!$('avatar').dataset.wired) { const av = $('avatar'); av.dataset.wired = '1'; av.removeAttribute('aria-hidden'); av.setAttribute('role', 'button'); av.setAttribute('tabindex', '0'); av.setAttribute('aria-label', 'Account menu'); const tg = function (e) { e.stopPropagation(); document.querySelector('.top-actions').classList.toggle('open'); }; av.addEventListener('click', tg); av.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tg(e); } }); document.addEventListener('click', function (e) { if (!e.target.closest('.top-actions')) document.querySelector('.top-actions').classList.remove('open'); }); }
 
     const now = new Date();
     const monthEarn = sum(D.earnings, function (e) { const d = new Date(e.created_at); return e.status === 'available' && d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); });
@@ -342,7 +341,6 @@
     $('ctaNote').textContent = balance > 0 ? 'Processing time: ' + CONFIG.processingText + '.' : 'Cleared earnings will appear here.';
 
     renderBars();
-    renderMobileOv(balance, monthEarn, pending);
     renderUpcoming();
     renderActivity();
     renderRequests();
@@ -357,44 +355,6 @@
     renderProgress();
     renderAccounts();
     renderNotifs();
-  }
-
-
-  /* ---------- phone overview ---------- */
-  function renderMobileOv(balance, monthEarn, pending) {
-    const el = $('mOv'); if (!el) return;
-    const p = D.prog, nx = p && p.next;
-    const ratio = !p ? 0 : nx ? Math.min(nx.min_sessions ? p.sessions / nx.min_sessions : 1, nx.min_weeks ? p.weeks / nx.min_weeks : 1) : 1;
-    const pct = Math.round(Math.max(0, Math.min(1, ratio)) * 100);
-    const C = 2 * Math.PI * 122;
-    const ringCap = !p ? 'Your level appears after your first session' : nx ? '<b>' + pct + '%</b> of the way to ' + esc(nx.name) : 'Top level reached';
-    const gauge = '<div class="m-gauge"><svg viewBox="0 0 280 280" aria-hidden="true"><circle cx="140" cy="140" r="122" class="g-track"/><circle cx="140" cy="140" r="122" class="g-val" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - pct / 100)).toFixed(1) + '"/></svg>' +
-      '<div class="g-c"><span class="g-l">Available to withdraw</span><b class="g-n">' + esc(kes(balance)) + '</b><span class="g-s">' + ringCap + '</span></div></div>';
-    const acts = [['#earnings', 'Withdraw', '<path d="M12 19V5M6 11l6-6 6 6"/>'], ['#tasks', 'Tasks', '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>'], ['#sessions', 'Sessions', '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'], ['#invite', 'Invite', '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M17 8v6M14 11h6"/>']]
-      .map(function (a) { return '<a class="m-act" href="' + a[0] + '"><span><svg viewBox="0 0 24 24" aria-hidden="true">' + a[2] + '</svg></span>' + a[1] + '</a>'; }).join('');
-    const tiles = '<div class="m-tiles"><div class="m-tile"><span>This month</span><b>' + esc(kes(monthEarn)) + '</b><small>Cleared earnings</small></div><div class="m-tile"><span>Pending</span><b>' + esc(kes(pending)) + '</b><small>Awaiting review</small></div>' +
-      (p ? '<a class="m-tile wide" href="#progress"><i class="m-mark">' + esc(p.level.level) + '</i><div><strong>' + esc(p.level.name) + (Number(p.level.bonus_pct) > 0 ? ' \u00b7 +' + Number(p.level.bonus_pct) + '% per session' : '') + '</strong><div class="m-bar"><u style="width:' + pct + '%"></u></div><small>' + (nx ? esc((nx.min_sessions - p.sessions > 0 ? plural(nx.min_sessions - p.sessions, 'session') : 'Almost there') + ' to ' + nx.name) : 'You are at the top level') + '</small></div></a>' : '') + '</div>';
-    const up = D.sessions.filter(function (s) { const e = effStatus(s); return e === 'upcoming' || e === 'live' || e === 'awaiting'; }).sort(function (a, b) { return new Date(a.starts_at) - new Date(b.starts_at); })[0];
-    let next = '';
-    if (up) {
-      const d = new Date(up.starts_at), today = new Date().toDateString() === d.toDateString();
-      next = '<div class="m-sec"><h2>Up next</h2><a href="#sessions">All sessions</a></div><div class="m-next"><div class="m-when"><b>' + esc(d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hour12: false })) + '</b><small>' + (today ? 'today' : esc(d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }))) + '</small></div><div class="m-nt"><b>' + esc(up.topic || 'Session') + '</b><span>with ' + esc(up.learner_name) + ' \u00b7 ' + esc(up.duration_min) + ' min</span></div><a class="m-go" href="#sessions">Open</a></div>';
-    }
-    const taken = {}; D.subs.forEach(function (x) { taken[x.task_id] = 1; });
-    const open = D.tasks.filter(function (t) { return !taken[t.id]; }).slice(0, 6);
-    const work = open.length ? '<div class="m-sec"><h2>Work for <em>you</em></h2><a href="#tasks">All tasks</a></div><div class="m-rail">' + open.map(function (t) {
-      const meta = t.kind === 'transcription' ? 'Audio' + (t.audio_seconds ? ' \u00b7 ' + mmss(t.audio_seconds) : '') : t.kind === 'translation' && t.source_text ? wc(t.source_text) + ' words' : t.time_limit_min + ' min';
-      return '<a class="m-tc" href="task?id=' + encodeURIComponent(t.id) + '"><span class="m-k">' + esc(KIND[t.kind] || t.kind) + '</span><b>' + esc(t.title) + '</b><small>' + esc(meta) + ' \u00b7 ' + esc(t.time_limit_min) + ' min</small><i>' + (t.payout_kes ? esc(kes(t.payout_kes)) : 'Practice') + '</i></a>';
-    }).join('') + '</div>' : '';
-    const days = [], now = new Date();
-    for (let i = 6; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i); days.push({ d: d, v: 0 }); }
-    D.earnings.forEach(function (e) { if (e.status !== 'available') return; const t = new Date(e.created_at); days.forEach(function (x) { if (t.toDateString() === x.d.toDateString()) x.v += Number(e.amount_kes) || 0; }); });
-    const mx = Math.max.apply(null, days.map(function (x) { return x.v; }).concat([1]));
-    const week = '<div class="m-sec"><h2>This week</h2><a href="#earnings">Earnings</a></div><div class="m-week">' + days.map(function (x) {
-      const r = x.v / mx, c = x.v === 0 ? '' : r > .66 ? 'c' : r > .33 ? 'b' : 'a';
-      return '<div title="' + esc(kes(x.v)) + '"><i class="' + c + '"></i>' + esc(x.d.toLocaleDateString(undefined, { weekday: 'narrow' })) + '</div>';
-    }).join('') + '</div>';
-    el.innerHTML = gauge + '<div class="m-acts">' + acts + '</div>' + tiles + next + work + week;
   }
 
   function renderBars() {
@@ -708,7 +668,6 @@
   function route() {
     let v = (location.hash || '#overview').slice(1);
     if (VIEWS.indexOf(v) === -1) v = 'overview';
-    document.body.setAttribute('data-view', v);
     VIEWS.forEach(function (n) { $('v-' + n).hidden = n !== v; });
     document.querySelectorAll('#nav a').forEach(function (a) { a.classList.toggle('active', a.dataset.view === v); });
     /* keep the active tab in view on the phone's bottom bar */
