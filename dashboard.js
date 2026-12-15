@@ -501,6 +501,7 @@
   const wc = function (s) { const m = String(s || '').trim().match(/\S+/g); return m ? m.length : 0; };
   const mmss = function (n) { n = Math.round(n || 0); return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); };
   function renderTasks() {
+    (function () { const e = $('taskNext'); if (!e) return; const n = new Date(Date.now() + 3 * 3600e3); const ms = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1) - n.getTime(); const h = Math.floor(ms / 3600e3), m = Math.floor(ms % 3600e3 / 60000); e.textContent = '(next set in ' + (h ? h + 'h ' : '') + m + 'm).'; })();
     const taken = {};
     D.subs.forEach(function (x) { taken[x.task_id] = x; });
     const approved = D.subs.filter(function (x) { return x.status === 'approved'; });
