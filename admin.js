@@ -109,6 +109,30 @@
   /* ---------- USERS ---------- */
   var USERS = { win: 'all', q: '', country: '', off: 0, limit: 25, rows: [] };
   var WINS = [['all', 'All time'], ['today', 'Today'], ['24h', 'Last 24 h'], ['7d', 'This week'], ['30d', 'Last 30 days'], ['month', 'This month'], ['last_month', 'Last month']];
+  function exportLeads() {
+    U.toast('Preparing the list\u2026');
+    q(sb.from('certificate_orders').select('user_id,status,created_at').limit(5000)).then(function (orders) {
+      var done = {}, wait = {};
+      orders.forEach(function (o) {
+        if (o.status === 'paid' || o.status === 'completed' || o.status === 'issued' || o.status === 'scheduled') done[o.user_id] = 1;
+        else if (o.status === 'awaiting_payment' && (!wait[o.user_id] || o.created_at < wait[o.user_id])) wait[o.user_id] = o.created_at;
+      });
+      var ids = Object.keys(wait).filter(function (i) { return !done[i]; }), out = [], i = 0;
+      function next() {
+        if (i >= ids.length) return finish();
+        var part = ids.slice(i, i + 150); i += 150;
+        return q(sb.from('profiles').select('id,full_name,email,phone,country_code').in('id', part)).then(function (rows) { out = out.concat(rows || []); return next(); });
+      }
+      function finish() {
+        var cell = function (v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+        var lines = ['name,email,phone,country,started_on'].concat(out.filter(function (p) { return p.email; }).map(function (p) { return [p.full_name, p.email, p.phone, p.country_code, (wait[p.id] || '').slice(0, 10)].map(cell).join(','); }));
+        var blob = new Blob([lines.join('\n')], { type: 'text/csv' }), a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = 'unpaid-certificate-leads.csv'; document.body.appendChild(a); a.click(); a.remove();
+        U.toast((lines.length - 1) + ' people exported', 'ok');
+      }
+      return next();
+    });
+  }
   function vUsers(alive) {
     return rpc('admin_users_page', { p_search: USERS.q || null, p_window: USERS.win, p_country: USERS.country || null, p_limit: USERS.limit, p_offset: USERS.off }).then(function (rows) {
       if (!alive()) return; rows = rows || []; USERS.rows = rows;
@@ -120,6 +144,7 @@
           return '<tr class="click" data-id="' + r.id + '"><td>' + userCell(r, r.email, r.email) + '</td><td>' + esc(r.country_code || '-') + '</td><td class="nowrap">' + U.date(r.created_at) + '</td><td class="nowrap">' + U.ago(r.last_sign_in_at) + '</td><td>L' + (r.level || 1) + '</td><td class="num">' + U.n(r.sessions_done) + '</td><td class="num">' + U.n(r.available_kes) + '</td><td>' + (r.certified ? U.tag('issued') : '<span class="muted">No</span>') + '</td></tr>';
         }), 'No users match') +
         '<div class="pager"><span>' + (total ? (USERS.off + 1) + '-' + Math.min(USERS.off + USERS.limit, total) + ' of ' + U.n(total) : '') + '</span><span><button class="btn btn-ghost sm" id="pPrev"' + (USERS.off ? '' : ' disabled') + '>Previous</button> <button class="btn btn-ghost sm" id="pNext"' + (USERS.off + USERS.limit < total ? '' : ' disabled') + '>Next</button></span></div></div>');
+      var tb = main.querySelector('.toolbar'); if (tb) { tb.insertAdjacentHTML('beforeend', '<button class="btn btn-ghost sm" id="uLeads" style="margin-left:auto">Export unpaid certificate leads</button>'); $('#uLeads').onclick = exportLeads; }
       U.$$('[data-w]').forEach(function (b) { b.onclick = function () { USERS.win = b.dataset.w; USERS.off = 0; load(); }; });
       var t; $('#uq').oninput = function () { clearTimeout(t); var v = this.value; t = setTimeout(function () { USERS.q = v.trim(); USERS.off = 0; load(); }, 450); };
       $('#uc').onchange = function () { USERS.country = this.value.trim().toUpperCase(); USERS.off = 0; load(); };

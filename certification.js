@@ -187,6 +187,15 @@
 
     await loadProfile();
     await loadAll();
+    try {
+      const od = await sb.from('certificate_orders').select('status').eq('user_id', user.id);
+      const sts = (od.data || []).map(function (o) { return o.status; });
+      if (sts.indexOf('awaiting_payment') > -1 && !sts.some(function (s) { return s === 'paid' || s === 'completed' || s === 'issued'; })) {
+        const b = $('welcomeBanner');
+        b.innerHTML = 'You started your certification. Finish with the <b>$1.00</b> payment to open your tutor dashboard. <a href="#certificates">Go to payment</a>';
+        b.hidden = false;
+      }
+    } catch (e) { /* the notice is optional */ }
   }
 
   /* ---------- PROFILE ---------- */
