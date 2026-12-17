@@ -608,3 +608,14 @@ body[data-page="dashboard"] #hero, #hero { display: none !important; }
   .nav { border-radius: 22px !important; padding: 6px !important; }
   .nav a, .nav .nav-more { min-height: 48px !important; border-radius: 16px !important; font-size: 10px !important; }
 }
+
+/* light-mode clean-up: surfaces that were still hard-coded dark */
+.bottom-strip { background: var(--surface2) !important; border-top: 1px solid var(--line) !important; color: var(--muted) !important; }
+.bottom-strip strong { color: var(--pri) !important; }
+.notif { background: var(--surface) !important; border: 1px solid var(--line-strong) !important; box-shadow: var(--shadow-lg) !important; }
+.av-img { background: var(--surface2) !important; }
+.ring::before { background: var(--surface) !important; }
+.slide.first { background: linear-gradient(150deg, var(--surface), var(--surface2)) !important; }
+.btn.ghost:hover:not(:disabled), .btn-ghost:hover:not(:disabled), .btn-google:hover:not(:disabled) { background: var(--surface2) !important; }
+.learner:hover { box-shadow: var(--shadow-lg) !important; }
+@media (min-width: 900px) { .standards-grid { grid-template-columns: repeat(3, 1fr) !important; } }
