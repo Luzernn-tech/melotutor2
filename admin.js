@@ -7,7 +7,7 @@
     ['approvals', 'Approvals', 'check', 'Applications, certificates, orders, reservations'], ['sessions', 'Sessions', 'cal', 'Upcoming, overdue and recurring'],
     ['money', 'Payouts', 'cash', 'Withdrawals and earnings'], ['tasks', 'Tasks', 'task', 'Teaching tasks and submissions'],
     ['requests', 'Learner requests', 'req', 'Requests tutors can reserve'], ['referrals', 'Referrals', 'gift', 'Invites and rewards'],
-    ['announce', 'Announcements', 'bell', 'Banners and messages'], ['mcp', 'Creator posts', 'task', 'Review proof screenshots'], ['flags', 'Switches', 'log', 'Turn features on or off'], ['audit', 'Audit log', 'log', 'Every admin action']
+    ['announce', 'Announcements', 'bell', 'Banners and messages'], ['email', 'Email', 'bell', 'Message users by email'], ['mcp', 'Creator posts', 'task', 'Review proof screenshots'], ['flags', 'Switches', 'log', 'Turn features on or off'], ['audit', 'Audit log', 'log', 'Every admin action']
   ];
   var cur = 'overview', STATS = null, tok = 0;
 
@@ -51,7 +51,7 @@
   }
   function load() {
     var my = ++tok; loading();
-    var fn = { overview: vOverview, users: vUsers, approvals: vApprovals, sessions: vSessions, money: vMoney, tasks: vTasks, requests: vRequests, referrals: vReferrals, announce: vAnnounce, mcp: vMcp, flags: vFlags, audit: vAudit }[cur];
+    var fn = { overview: vOverview, users: vUsers, approvals: vApprovals, sessions: vSessions, money: vMoney, tasks: vTasks, requests: vRequests, referrals: vReferrals, announce: vAnnounce, email: vEmail, mcp: vMcp, flags: vFlags, audit: vAudit }[cur];
     Promise.resolve().then(function () { return fn(function () { return my === tok; }); }).catch(function (e) { render('<div class="card p"><div class="empty">Could not load: ' + esc(e.message || e) + '</div></div>'); });
   }
   function setBadge(id, n) { var b = $('#cnt-' + id); if (!b) return; b.hidden = !n; b.textContent = n > 99 ? '99+' : n; }
@@ -448,6 +448,45 @@
   }
 
   /* ---------- ANNOUNCEMENTS ---------- */
+  function vEmail(alive) {
+    var SEG = [['all', 'All users'], ['unpaid_cert', 'Unpaid certificate leads'], ['certified', 'Certified tutors'], ['no_task', 'Never done a task']];
+    return Promise.all([q(sb.from('email_broadcasts').select('*').order('created_at', { ascending: false }).limit(8)), q(sb.from('email_queue').select('broadcast_id,status').limit(10000))]).then(function (r) {
+      if (!alive()) return; var bcs = r[0] || [], qs = r[1] || [], st = {};
+      qs.forEach(function (x) { var s = st[x.broadcast_id] = st[x.broadcast_id] || { queued: 0, sent: 0, failed: 0, skipped: 0 }; s[x.status] = (s[x.status] || 0) + 1; });
+      var waiting = qs.filter(function (x) { return x.status === 'queued'; }).length;
+      render('<div class="card p" style="max-width:720px"><h2>Message users by email</h2><p class="sub">Sent from hello@melotutor.site. Replies go to your Gmail. Up to 290 emails go out per day; anything left sends automatically every 15 minutes.</p><div class="form">' +
+        '<div class="two"><label>Who gets it<select class="select" id="eSeg">' + SEG.map(function (s) { return '<option value="' + s[0] + '">' + s[1] + '</option>'; }).join('') + '</select></label><label>Country code <span class="hint">(optional, e.g. KE)</span><input class="input" id="eCty" maxlength="2"></label></div>' +
+        '<p class="muted" id="eCnt" style="margin:0">Counting\u2026</p>' +
+        '<label>Subject<input class="input" id="eSub" maxlength="120"></label>' +
+        '<label>Message <span class="hint">(use {{name}} for their first name; leave a blank line between paragraphs)</span><textarea class="textarea" id="eBody" rows="9"></textarea></label>' +
+        '<div class="two"><label>Button text <span class="hint">(optional)</span><input class="input" id="eCl" maxlength="40" placeholder="Finish my certification"></label><label>Button link <span class="hint">(https://)</span><input class="input" id="eCu" placeholder="https://melotutor.site/certification"></label></div>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-ghost" id="eTest">Send me a test</button><button class="btn btn-primary" id="eGo">Queue and send</button></div><div class="muted" id="eMsg"></div></div></div>' +
+        '<div class="card p" style="max-width:720px;margin-top:14px"><div class="card-head"><div><h2>Sending status</h2><p class="sub">' + waiting + ' waiting to send</p></div><button class="btn btn-ghost sm" id="eNext">Send next batch now</button></div>' +
+        (bcs.length ? table(['Subject', 'Sent', 'Waiting', 'Failed', 'Date'], bcs.map(function (b) { var s = st[b.id] || {}; return '<tr><td><b>' + esc(b.subject) + '</b><br><span class="muted">' + esc(b.segment) + (b.country ? ' \u00b7 ' + esc(b.country) : '') + '</span></td><td class="num">' + (s.sent || 0) + '</td><td class="num">' + (s.queued || 0) + '</td><td class="num">' + (s.failed || 0) + '</td><td class="nowrap">' + U.date(b.created_at) + '</td></tr>'; }), 'Nothing sent yet') : '<div class="empty">Nothing sent yet.</div>') + '</div>');
+      function seg() { return $('#eSeg').value; }
+      function cty() { return $('#eCty').value.trim().toUpperCase() || null; }
+      function say(t, bad) { var m = $('#eMsg'); m.textContent = t; m.style.color = bad ? 'var(--err)' : ''; }
+      function count() { sb.rpc('admin_email_count', { p_segment: seg(), p_country: cty() }).then(function (x) { $('#eCnt').textContent = x.error ? 'Could not count' : (x.data || 0) + ' people will receive this (people who unsubscribed are left out).'; }); }
+      $('#eSeg').onchange = count; $('#eCty').oninput = count; count();
+      function call(body) { return sb.functions.invoke('send-emails', { body: body }).then(function (x) { if (x.error) { var c = x.error.context; return (c && c.json ? c.json().catch(function () { return {}; }) : Promise.resolve({})).then(function (j) { throw new Error(j.error || x.error.message || 'Failed'); }); } return x.data || {}; }); }
+      function fields() { return { subject: $('#eSub').value.trim(), body: $('#eBody').value.trim(), cta_label: $('#eCl').value.trim(), cta_url: $('#eCu').value.trim() }; }
+      $('#eTest').onclick = function () { var f = fields(); if (f.subject.length < 3 || f.body.length < 10) return say('Add a subject and a message first.', true); say('Sending a test\u2026'); call(Object.assign({ action: 'test' }, f)).then(function () { say('Test sent to your account email. Check your inbox and spam.'); }).catch(function (e) { say(e.message, true); }); };
+      $('#eGo').onclick = function () {
+        var f = fields(); if (f.subject.length < 3 || f.body.length < 10) return say('Add a subject and a message.', true);
+        if (f.cta_url && !/^https:\/\//i.test(f.cta_url)) return say('The button link must start with https://', true);
+        U.confirm('Send this to ' + ($('#eCnt').textContent.match(/^\d+/) || ['?'])[0] + ' people?', 'It goes out now, up to 290 a day, and the rest follow automatically. You cannot recall it.', 'Send').then(function (y) {
+          if (!y) return; say('Queuing\u2026');
+          sb.rpc('admin_email_queue', { p_subject: f.subject, p_body: f.body, p_segment: seg(), p_country: cty(), p_cta_label: f.cta_label || null, p_cta_url: f.cta_url || null }).then(function (x) {
+            if (x.error) return say(x.error.message, true);
+            say((x.data.queued || 0) + ' queued. Sending the first batch\u2026');
+            call({}).then(function (d) { U.toast((d.sent || 0) + ' sent', 'ok'); load(); }).catch(function (e) { say(e.message, true); });
+          });
+        });
+      };
+      $('#eNext').onclick = function () { call({}).then(function (d) { U.toast((d.sent || 0) + ' sent, ' + (d.waiting || 0) + ' waiting' + (d.stopped ? ' (stopped: ' + d.stopped + ')' : ''), d.stopped ? 'err' : 'ok'); load(); }).catch(function (e) { U.toast(e.message, 'err'); }); };
+    });
+  }
+
   function vAnnounce() {
     render('<div class="card p" style="max-width:640px"><h2>Send an announcement</h2><p class="sub">Shows in each user\'s notification bell.</p><div class="form"><label>Audience<select class="select" id="aA"><option value="all">Everyone</option><option value="certified">Certified tutors</option><option value="uncertified">Not certified yet</option><option value="country">One country</option></select></label><label id="aCw" hidden>Country code<input class="input" id="aC" maxlength="2" placeholder="KE"></label><label>Title<input class="input" id="aT" maxlength="80"></label><label>Message<textarea class="textarea" id="aB" maxlength="400"></textarea></label><label>Link <span class="hint">(optional, e.g. certification)</span><input class="input" id="aL"></label><div><button class="btn btn-primary" id="aGo">Send announcement</button></div></div></div>');
     bannersCard();
