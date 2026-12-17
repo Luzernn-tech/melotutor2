@@ -800,7 +800,13 @@
       if (!D.accts.some(function (a) { return a.id === selAcct; })) selAcct = D.accts[0].id;
       list.innerHTML = D.accts.map(acctCard).join('');
     }
-    $('wdForm').hidden = !selAcct || !$('acctForm').hidden;
+    $('wdForm').hidden = !selAcct || !$('acctForm').hidden || withdrawGated();
+    const g = $('wdGate'); if (g) g.hidden = !withdrawGated();
+  }
+
+  function withdrawGated() {
+    const m = D.mcp;
+    return !!(m && m.flags && m.flags.withdraw_requires_path !== false && m.flags.withdraw_requires_path !== undefined && !(m.joined && m.path));
   }
 
   function fillProviders() {

@@ -414,7 +414,7 @@
   function vFlags(alive) {
     return Promise.all([q(sb.from('app_flags').select('*').order('key')), q(sb.from('mcp_rates').select('*').order('path').order('level'))]).then(function (r) {
       if (!alive()) return; var fl = r[0], rates = r[1];
-      var order = ['mcp_active', 'path_a_active', 'path_b_active', 'referral_active', 'announcements_active', 'task_shield_active'];
+      var order = ['mcp_active', 'path_a_active', 'path_b_active', 'referral_active', 'announcements_active', 'task_shield_active', 'withdraw_requires_path'];
       fl.sort(function (a, b) { return order.indexOf(a.key) - order.indexOf(b.key); });
       render('<div class="card p" style="max-width:640px"><h2>Feature switches</h2><p class="sub">Changes apply straight away.</p><div class="sw-list">' + fl.map(function (f) {
         return '<div class="sw-row"><div><b>' + esc(f.label || f.key) + '</b></div><button class="sw" role="switch" aria-checked="' + f.enabled + '" aria-label="' + esc(f.label || f.key) + '" data-act="flag" data-k="' + esc(f.key) + '"></button></div>';
