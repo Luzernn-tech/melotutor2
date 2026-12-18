@@ -2,6 +2,7 @@
   'use strict';
 
   const PAY_URL = 'https://miivclnv.mychariow.online/prd_sph7nc9s';
+  window.MT_PAY_URL = PAY_URL;
   const sb = window.sb;
   if (!sb) return;
 

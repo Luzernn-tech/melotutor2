@@ -104,8 +104,10 @@
 
     try {
       fee.textContent = formatCertificateFee(currency);
+      if ($('readyFee')) $('readyFee').textContent = fee.textContent;
     } catch (err) {
       fee.textContent = 'USD $1';
+      if ($('readyFee')) $('readyFee').textContent = '$1.00';
     }
   }
 
@@ -456,14 +458,8 @@
     const country = $('readyCountry').value;
     const experience = $('readyExperience').value.trim();
 
-    if (experience.length < 10) {
-      setMsg(
-        'readyMsg',
-        'Please describe your Swahili teaching experience.',
-        'error'
-      );
-      return;
-    }
+    /* Open checkout straight away from the tap, so phone browsers do not block it */
+    try { if (window.MT_PAY_URL) window.open(window.MT_PAY_URL, '_blank', 'noopener'); } catch (e) {}
 
     $('readyBtn').disabled = true;
 
@@ -486,7 +482,7 @@
       if (waiting.data && waiting.data.length) {
         setMsg(
           'readyMsg',
-          'You already have an application waiting for payment. Use the Pay now button below.',
+          'Checkout opened in a new tab. If it did not open, use the Pay now button below.',
           'ok'
         );
       } else {
@@ -495,7 +491,7 @@
           country_code: country,
           amount: amount,
           currency: currency,
-          experience_note: experience,
+          experience_note: experience || 'Not provided',
           status: 'awaiting_payment'
         });
 
@@ -503,7 +499,7 @@
 
         setMsg(
           'readyMsg',
-          'Application recorded. Complete your payment below to receive your certificate.',
+          'Checkout opened in a new tab. If it did not open, use the Pay now button below.',
           'ok'
         );
       }

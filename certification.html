@@ -13,10 +13,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="certification.css?v=20261210p">
-<script src="urls.js?v=20261210p"></script>
-<script src="theme.js?v=20261210p"></script>
-<link rel="stylesheet" href="theme.css?v=20261210p">
+<link rel="stylesheet" href="certification.css?v=20261218c">
+<script src="urls.js?v=20261218c"></script>
+<script src="theme.js?v=20261218c"></script>
+<link rel="stylesheet" href="theme.css?v=20261218c">
 </head>
 <body data-page="cert">
 
@@ -120,11 +120,21 @@
       <h2>Certificate options</h2>
       <p class="sub">Choose your preferred MeloTutor certification pathway.</p>
 
+      <div class="earn-pot card" style="margin:0 0 16px">
+        <span class="tag">What certified tutors earn</span>
+        <div class="ep-grid">
+          <div><b>Up to 4 tasks a day</b><span>Translation, marking and questions. KSh 100 to 150 each (about $0.77 to $1.15).</span></div>
+          <div><b>Sessions with learners</b><span>KSh 500 to 800 per 60 minutes (about $3.85 to $6.15).</span></div>
+          <div><b>Paid to your phone</b><span>Withdraw to M-Pesa or other supported accounts. Payouts are processed within 24 hours.</span></div>
+        </div>
+        <p class="note" style="margin:12px 0 0">Example: 4 tasks every day plus 2 sessions a week comes to roughly $33 a week. Your $1 fee is covered by your first 1 or 2 approved tasks. Earnings depend on the work you complete and have approved.</p>
+      </div>
+
       <div class="paths">
 
         <!-- 1. Free course -->
         <div class="path">
-          <span class="tag">Option 1</span>
+          <span class="tag">Free option</span>
           <h3>Earn a MeloTutor certificate — free</h3>
           <p class="sub">The standard MeloTutor Swahili Tutor Certification Programme is free and takes two months or longer. Enrolment is not open yet.</p>
 
@@ -134,9 +144,9 @@
 
         <!-- 2. Expedited assessment -->
         <div class="path">
-          <span class="tag">Option 2</span>
+          <span class="tag">Fast track</span>
           <h3>Expedited assessment</h3>
-          <p class="sub">Complete your details and proceed directly to secure payment for expedited certification assessment.</p>
+          <p class="sub">One payment, one tap. Your tutor dashboard opens as soon as it is confirmed.</p>
 
           <div class="fee" id="certificateFee">$1.00</div>
 
@@ -149,16 +159,16 @@
               </select>
             </div>
 
-            <div class="field">
-              <label for="readyExperience">Tell us a bit about yourself and your Swahili background</label>
-              <textarea id="readyExperience" required rows="4" maxlength="1000" placeholder="Native speaker, informal tutoring, helping friends, or conversational practice..."></textarea>
-            </div>
+            <details class="opt-note">
+              <summary>Add a note about your Swahili background (optional)</summary>
+              <textarea id="readyExperience" rows="3" maxlength="1000" placeholder="Native speaker, informal tutoring, helping friends, or conversational practice..."></textarea>
+            </details>
 
-            <button class="btn btn-primary" id="readyBtn" type="submit">Continue to payment</button>
+            <button class="btn btn-primary" id="readyBtn" type="submit">Pay <span id="readyFee">$1.00</span> now</button>
             <div class="dmsg" id="readyMsg" role="status" aria-live="polite"></div>
 
             <div class="hint" style="margin-top:12px">
-              After you continue, a <strong>Pay now</strong> button appears below. Pay with the
+              The secure checkout opens in a new tab. Pay with the
               <strong>same email you signed up with</strong> so your payment is matched to your account.
               Your certificate unlocks automatically, usually within a minute.
             </div>
@@ -178,10 +188,10 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=20261210p"></script>
-<script src="countries.js?v=20261210p"></script>
-<script src="referral.js?v=20261210p"></script>
-<script src="certification.js?v=20261210p"></script>
-<script src="chariow-pay.js?v=20261210p"></script>
+<script src="config.js?v=20261218c"></script>
+<script src="countries.js?v=20261218c"></script>
+<script src="referral.js?v=20261218c"></script>
+<script src="certification.js?v=20261218c"></script>
+<script src="chariow-pay.js?v=20261218c"></script>
 </body>
 </html>

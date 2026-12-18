@@ -621,3 +621,18 @@ body[data-page="dashboard"] #hero, #hero { display: none !important; }
 @media (min-width: 900px) { .standards-grid { grid-template-columns: repeat(3, 1fr) !important; } }
 /* learner card goal text: readable on both themes (the .goal rule above is for the homepage streak ring) */
 .learner p.goal { display: block; text-align: left; color: var(--muted) !important; font-size: 14px; line-height: 1.55; }
+
+/* certification: earnings block + optional note */
+.earn-pot .ep-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+.earn-pot .ep-grid div { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface2); }
+.earn-pot .ep-grid b { display: block; margin-bottom: 4px; color: var(--text); font-size: 14px; }
+.earn-pot .ep-grid span { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.opt-note { margin: 4px 0 14px; }
+.opt-note summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.opt-note textarea { width: 100%; margin-top: 8px; }
+@media (max-width: 820px) {
+  .earn-pot .ep-grid { grid-template-columns: 1fr; }
+  #certificates .paths .path:nth-child(2) { order: -1; }
+  #certificates .paths { display: flex; flex-direction: column; }
+}
+#readyBtn { display: block; width: 100%; text-align: center; }
