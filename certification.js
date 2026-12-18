@@ -203,11 +203,9 @@
     try {
       const od2 = await sb.from('certificate_orders').select('status').eq('user_id', user.id);
       const paidAny = (od2.data || []).some(function (o) { return o.status === 'paid' || o.status === 'completed' || o.status === 'issued'; });
-      if (!paidAny && $('overview') && $('certificates')) {
-        $('overview').after($('certificates'));
-        if ($('steps')) $('steps').hidden = true;
-        const nl = document.querySelector('.nav a[href="#steps"]'); if (nl) nl.hidden = true;
-      }
+      if ($('steps')) $('steps').hidden = true;
+      const nl = document.querySelector('.nav a[href="#steps"]'); if (nl) nl.hidden = true;
+      if (!paidAny && $('overview') && $('certificates')) $('overview').after($('certificates'));
     } catch (e) { /* layout only */ }
   }
 
