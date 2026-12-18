@@ -636,3 +636,19 @@ body[data-page="dashboard"] #hero, #hero { display: none !important; }
   #certificates .paths { display: flex; flex-direction: column; }
 }
 #readyBtn { display: block; width: 100%; text-align: center; }
+
+/* certification page, light theme: the side panel, steps and status card were still dark */
+:root[data-theme="light"] .side { background: var(--surface) !important; border: 1px solid var(--line) !important; box-shadow: var(--shadow-lg); }
+:root[data-theme="light"] .brand-name { color: var(--text) !important; }
+:root[data-theme="light"] .side .nav { background: var(--surface2) !important; border: 1px solid var(--line) !important; border-radius: 16px; padding: 4px; }
+:root[data-theme="light"] .nav a { color: var(--muted) !important; }
+:root[data-theme="light"] .nav a:hover { background: rgba(var(--pri-rgb),.1); color: var(--text) !important; }
+:root[data-theme="light"] .nav a.active { background: var(--pri) !important; color: var(--on-pri) !important; }
+:root[data-theme="light"] .cert-status-widget { background: linear-gradient(135deg, rgba(var(--pri-rgb),.10), var(--surface2)) !important; border: 1px solid rgba(var(--pri-rgb),.35) !important; box-shadow: none !important; }
+:root[data-theme="light"] .csw-eyebrow { color: var(--pri-text) !important; }
+:root[data-theme="light"] .csw-value { color: var(--text) !important; }
+:root[data-theme="light"] .csw-badge-icon { color: var(--pri-text) !important; background: rgba(var(--pri-rgb),.14) !important; }
+:root[data-theme="light"] .slide { background: var(--surface) !important; border: 1px solid var(--line) !important; }
+:root[data-theme="light"] .slide.first { background: linear-gradient(150deg, rgba(var(--pri-rgb),.10), var(--surface)) !important; }
+:root[data-theme="light"] .slide h3 { color: var(--text) !important; }
+:root[data-theme="light"] .slide .step-no { color: var(--pri-text) !important; }
