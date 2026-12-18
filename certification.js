@@ -362,7 +362,7 @@
 
     orderList.forEach((o) => {
       items.push({
-        text: 'Expedited assessment application: ' + pretty(o.status),
+        text: 'Certification payment: ' + pretty(o.status),
         date: o.created_at
       });
     });
