@@ -652,3 +652,55 @@ body[data-page="dashboard"] #hero, #hero { display: none !important; }
 :root[data-theme="light"] .slide.first { background: linear-gradient(150deg, rgba(var(--pri-rgb),.10), var(--surface)) !important; }
 :root[data-theme="light"] .slide h3 { color: var(--text) !important; }
 :root[data-theme="light"] .slide .step-no { color: var(--pri-text) !important; }
+
+/* ===== Fintech refresh: Earnings ===== */
+#v-earnings .stats { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; margin-bottom: 14px; }
+#v-earnings .stat { position: relative; overflow: hidden; border: 0 !important; border-radius: 22px !important; box-shadow: none !important; padding: 16px 18px !important; }
+#v-earnings .stat::before { display: none !important; }
+#v-earnings .stat .label { padding-left: 0 !important; min-height: 0 !important; display: block !important; font-size: 11px !important; font-weight: 700; letter-spacing: .8px !important; text-transform: uppercase; color: inherit !important; opacity: .8; }
+#v-earnings .stat strong { color: inherit !important; font-family: var(--sans, inherit) !important; font-weight: 800 !important; font-size: 26px !important; letter-spacing: -.6px; margin-top: 6px !important; }
+#v-earnings .stat small { color: inherit !important; opacity: .75; font-size: 12px !important; }
+#v-earnings .stat:nth-child(1) { grid-column: 1 / -1; background: #d9541e !important; color: #fff; padding: 24px 22px !important; }
+#v-earnings .stat:nth-child(1)::after { content: ""; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; border: 34px solid rgba(255,255,255,.14); pointer-events: none; }
+#v-earnings .stat:nth-child(1) strong { font-size: 52px !important; letter-spacing: -2px; margin: 8px 0 4px !important; }
+#v-earnings .stat:nth-child(2) { background: var(--surface2) !important; color: var(--text); }
+#v-earnings .stat:nth-child(3) { background: #111 !important; color: #fff; }
+#v-earnings .stat:nth-child(4) { background: #0e9f6e !important; color: #fff; grid-column: auto; }
+#v-earnings .hero-acts { display: flex; gap: 10px; margin-top: 16px; position: relative; z-index: 1; }
+#v-earnings .hbtn { flex: 1; min-height: 46px; border-radius: 16px; font: 800 15px/1 inherit; cursor: pointer; border: 2px solid transparent; }
+#v-earnings .hbtn.w { background: #fff; color: #111; }
+#v-earnings .hbtn.o { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+@media (max-width: 960px) {
+  #v-earnings .stats { grid-template-columns: 1fr 1fr !important; }
+  #v-earnings .stat:nth-child(4) { grid-column: 1 / -1 !important; }
+  #v-earnings .stat:nth-child(1) strong { font-size: 46px !important; }
+}
+#wdCard { border-radius: 22px !important; }
+#wdGate { background: #e9f9a8 !important; border: 0 !important; color: #2b3a00 !important; border-radius: 16px !important; }
+#wdGate b, #wdGate .note { color: #2b3a00 !important; }
+#wdGate .btn { background: #111 !important; color: #fff !important; border: 0 !important; }
+
+/* ===== Fintech refresh: certification payment ===== */
+#certificates .paths .path:nth-child(2) { position: relative; overflow: hidden; background: #111 !important; border: 0 !important; border-radius: 26px !important; padding: 24px 22px !important; color: #fff; }
+#certificates .paths .path:nth-child(2)::after { content: ""; position: absolute; right: -70px; top: -70px; width: 210px; height: 210px; border-radius: 50%; border: 34px solid rgba(255,255,255,.08); pointer-events: none; }
+#certificates .paths .path:nth-child(2) > * { position: relative; z-index: 1; }
+#certificates .paths .path:nth-child(2) .tag { background: #e9f9a8 !important; color: #2b3a00 !important; border: 0 !important; }
+#certificates .paths .path:nth-child(2) h3 { color: #fff !important; }
+#certificates .paths .path:nth-child(2) .sub, #certificates .paths .path:nth-child(2) .hint { color: rgba(255,255,255,.75) !important; }
+#certificates .paths .path:nth-child(2) .hint strong { color: #fff; }
+#certificates .paths .path:nth-child(2) .fee { color: #fff !important; font: 800 56px/1.05 inherit !important; letter-spacing: -2px; margin: 10px 0 14px; }
+#certificates .paths .path:nth-child(2) label { color: rgba(255,255,255,.85) !important; }
+#certificates .paths .path:nth-child(2) .opt-note summary { color: rgba(255,255,255,.7); }
+#readyBtn { min-height: 58px; border-radius: 18px !important; font-size: 17px !important; font-weight: 800 !important; background: #d9541e !important; color: #fff !important; box-shadow: 0 12px 30px rgba(217,84,30,.4); }
+.earn-pot { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+.earn-pot .tag { background: none !important; border: 0 !important; padding: 0 !important; color: var(--text) !important; font-size: 17px !important; font-weight: 800; text-transform: none !important; letter-spacing: -.2px; }
+.earn-pot .ep-grid div { border: 0 !important; border-radius: 20px; padding: 16px; }
+.earn-pot .ep-grid div:nth-child(1) { background: #0e9f6e !important; }
+.earn-pot .ep-grid div:nth-child(2) { background: var(--surface2) !important; }
+.earn-pot .ep-grid div:nth-child(3) { background: #111 !important; }
+.earn-pot .ep-grid div:nth-child(1) b, .earn-pot .ep-grid div:nth-child(1) span, .earn-pot .ep-grid div:nth-child(3) b, .earn-pot .ep-grid div:nth-child(3) span { color: #fff !important; }
+.earn-pot .ep-grid div:nth-child(1) span, .earn-pot .ep-grid div:nth-child(3) span { opacity: .85; }
+.earn-pot .ep-grid b { font-size: 16px; font-weight: 800; }
+#certificates .paths .path:nth-child(2) .fee { font-size: 56px !important; font-weight: 800 !important; line-height: 1.05 !important; }
+#certificates .paths .path:nth-child(2) select { background: #fffdf8 !important; color: #111 !important; border-radius: 14px; min-height: 50px; }
+#v-earnings .hbtn { font-size: 15px; font-weight: 800; }

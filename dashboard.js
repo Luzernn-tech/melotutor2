@@ -590,7 +590,14 @@
       ['Pending clearance', kes(pending), 'Awaiting verification', ''],
       ['Total withdrawn', kes(withdrawn), processing ? kes(processing) + ' processing' : 'Paid out', ''],
       ['Lifetime earned', kes(lifetime), 'Cleared earnings', '']
-    ].map(function (p) { return '<div class="stat ' + p[3] + '"><div class="label">' + p[0] + '</div><strong>' + p[1] + '</strong><small>' + p[2] + '</small></div>'; }).join('');
+    ].map(function (p, i) { return '<div class="stat ' + p[3] + '"><div class="label">' + p[0] + '</div><strong>' + p[1] + '</strong><small>' + p[2] + '</small>' + (i === 0 ? '<div class="hero-acts"><button type="button" class="hbtn w" data-go="wdCard">Withdraw</button><button type="button" class="hbtn o" data-go="wdTable">History</button></div>' : '') + '</div>'; }).join('');
+    if (!$('earnStats').dataset.bound) {
+      $('earnStats').dataset.bound = '1';
+      $('earnStats').addEventListener('click', function (e) {
+        const b = e.target.closest('[data-go]'); if (!b) return;
+        const t = $(b.getAttribute('data-go')); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
 
     $('wdAvail').textContent = 'You can withdraw up to your available balance of ' + kes(balance) + '.';
     $('wdRules').innerHTML = [
