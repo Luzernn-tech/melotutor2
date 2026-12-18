@@ -1003,8 +1003,8 @@
     }
 
     const totalMatching = filtered.length;
-    // Show only the first 8 items on the public landing page
-    const visibleItems = filtered.slice(0, 8);
+    // Show the first 15 items on the public landing page
+    const visibleItems = filtered.slice(0, 15);
 
     if (resultCount) {
       resultCount.textContent = `Showing ${visibleItems.length} of ${totalMatching} new learner requests today`;
@@ -1281,7 +1281,8 @@
     function updatePlanner() {
       const sessions = parseInt(range.value, 10);
       const hours = sessions * 1.0;
-      const weeklyUsd = sessions * 20;
+      const lowUsd = sessions * 4;
+      const highUsd = sessions * 6;
 
       if (sessLabel) {
         sessLabel.textContent =
@@ -1293,7 +1294,7 @@
       }
 
       if (usdOut) {
-        usdOut.textContent = `${formatPrice(weeklyUsd)} / wk`;
+        usdOut.textContent = `${formatPrice(lowUsd)} to ${formatPrice(highUsd)} / wk`;
       }
     }
 
@@ -1305,7 +1306,7 @@
     const estRate = $('#estimatorRate');
 
     if (estRate) {
-      estRate.textContent = `${formatPrice(20)}/hr`;
+      estRate.textContent = `${formatPrice(4)} to ${formatPrice(6)}/hr`;
     }
   }
 
