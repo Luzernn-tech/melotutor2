@@ -704,3 +704,42 @@ body[data-page="dashboard"] #hero, #hero { display: none !important; }
 #certificates .paths .path:nth-child(2) .fee { font-size: 56px !important; font-weight: 800 !important; line-height: 1.05 !important; }
 #certificates .paths .path:nth-child(2) select { background: #fffdf8 !important; color: #111 !important; border-radius: 14px; min-height: 50px; }
 #v-earnings .hbtn { font-size: 15px; font-weight: 800; }
+
+/* ===== Fintech refresh: Tasks ===== */
+#taskSummary { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+#taskSummary .stat { border: 0 !important; border-radius: 20px !important; box-shadow: none !important; padding: 16px !important; }
+#taskSummary .stat::before { display: none !important; }
+#taskSummary .stat .label { padding-left: 0 !important; min-height: 0 !important; display: block !important; font-size: 11px !important; font-weight: 700; letter-spacing: .8px !important; text-transform: uppercase; color: inherit !important; opacity: .8; }
+#taskSummary .stat strong { color: inherit !important; font-family: var(--sans, inherit) !important; font-weight: 800 !important; font-size: 24px !important; letter-spacing: -.6px; margin-top: 6px !important; }
+#taskSummary .stat:nth-child(1) { background: #d9541e !important; color: #fff; }
+#taskSummary .stat:nth-child(2) { background: #0e9f6e !important; color: #fff; }
+#taskSummary .stat:nth-child(3) { background: #111 !important; color: #fff; }
+#taskSummary .stat:nth-child(4) { background: var(--surface2) !important; color: var(--text); grid-column: auto !important; }
+@media (max-width: 960px) { #taskSummary { grid-template-columns: 1fr 1fr; } }
+.task-card { border-radius: 22px !important; padding: 18px !important; }
+.task-card .task-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.task-card .tk { border-radius: 999px !important; padding: 6px 12px !important; font-size: 11px !important; font-weight: 800 !important; letter-spacing: .6px; text-transform: uppercase; color: #fff !important; border: 0 !important; background: #111 !important; }
+.task-card .tk-translation { background: #d9541e !important; }
+.task-card .tk-marking { background: #0e9f6e !important; }
+.task-card .tk-questions { background: #111 !important; }
+.task-card .tk-transcription { background: #6d4ae0 !important; }
+.task-card .task-pay { background: #d9f2e6; color: #0a5c40 !important; border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 800; }
+.task-card h3 { font-size: 19px; letter-spacing: -.3px; }
+.task-card .btn-gold { background: #d9541e !important; color: #fff !important; border: 0 !important; border-radius: 16px !important; min-height: 50px; font-weight: 800; width: 100%; text-align: center; }
+.task-card.done { opacity: .75; }
+.task-card .task-pay { font-family: var(--sans, inherit) !important; }
+/* ===== Fintech refresh: Overview tiles ===== */
+#v-overview .stat { border: 0 !important; box-shadow: none !important; border-radius: 20px !important; }
+#v-overview .stat::before { display: none !important; }
+#v-overview .stat .label { padding-left: 0 !important; display: block !important; min-height: 0 !important; font-size: 11px !important; font-weight: 700; letter-spacing: .8px !important; text-transform: uppercase; color: inherit !important; opacity: .8; }
+#v-overview .stat strong { color: inherit !important; font-family: var(--sans, inherit) !important; font-weight: 800 !important; letter-spacing: -.6px; }
+#v-overview .stat small { color: inherit !important; opacity: .75; }
+#v-overview .stat:nth-child(2) { background: #0e9f6e !important; color: #fff; }
+#v-overview .stat:nth-child(3) { background: #111 !important; color: #fff; }
+#v-overview .stat:nth-child(4) { background: var(--surface2) !important; color: var(--text); }
+.ov-top .cta { background: #d9541e !important; border: 0 !important; color: #fff !important; }
+.ov-top .cta::after { border-color: rgba(255,255,255,.14) !important; }
+.ov-top .cta .big { color: #fff !important; font-family: var(--sans, inherit) !important; font-weight: 800 !important; font-size: 48px !important; letter-spacing: -2px !important; }
+.ov-top .cta .label, .ov-top .cta .note { color: rgba(255,255,255,.85) !important; }
+.ov-top .cta .btn { background: #fff !important; color: #111 !important; border: 0 !important; font-weight: 800; }
+.ov-top .cta .btn:first-child { background: #111 !important; color: #fff !important; }
