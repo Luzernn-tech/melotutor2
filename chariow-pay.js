@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const PAY_URL = 'https://miivclnv.mychariow.online/prd_sph7nc9s';
+  const PAY_URL = 'https://miivclnv.mychariow.online/prd_5jfzqd0e';
   window.MT_PAY_URL = PAY_URL;
   const sb = window.sb;
   if (!sb) return;
