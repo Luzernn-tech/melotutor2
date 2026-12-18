@@ -764,3 +764,10 @@ body[data-page="dashboard"] #hero, #hero { display: none !important; }
 #reqList .req { border-radius: 22px !important; padding: 16px !important; }
 #reqList .req .chip { background: #e9f9a8 !important; color: #2b3a00 !important; border: 0 !important; font-weight: 800; }
 #reqList .req > b { display: inline-block; margin-top: 10px; background: #d9f2e6; color: #0a5c40 !important; border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 800; }
+
+/* sticky payment reminder */
+#payBar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: #111; color: #fff; box-shadow: 0 14px 34px rgba(0,0,0,.35); font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+#payBar[hidden] { display: none; }
+#payBar span { flex: 1; }
+#payBar a { flex: none; background: #d9541e; color: #fff; text-decoration: none; padding: 11px 16px; border-radius: 13px; font-weight: 800; }
+@media (min-width: 900px) { #payBar { left: auto; right: 20px; max-width: 460px; } }

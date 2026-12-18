@@ -198,6 +198,17 @@
         b.hidden = false;
       }
     } catch (e) { /* the notice is optional */ }
+
+    /* Anyone who has not paid sees the payment card straight away, not the steps slider */
+    try {
+      const od2 = await sb.from('certificate_orders').select('status').eq('user_id', user.id);
+      const paidAny = (od2.data || []).some(function (o) { return o.status === 'paid' || o.status === 'completed' || o.status === 'issued'; });
+      if (!paidAny && $('overview') && $('certificates')) {
+        $('overview').after($('certificates'));
+        if ($('steps')) $('steps').hidden = true;
+        const nl = document.querySelector('.nav a[href="#steps"]'); if (nl) nl.hidden = true;
+      }
+    } catch (e) { /* layout only */ }
   }
 
   /* ---------- PROFILE ---------- */
@@ -459,7 +470,7 @@
     const experience = $('readyExperience').value.trim();
 
     /* Open checkout straight away from the tap, so phone browsers do not block it */
-    try { if (window.MT_PAY_URL) window.open(window.MT_PAY_URL, '_blank', 'noopener'); } catch (e) {}
+    try { if (window.MT_TRACK) window.MT_TRACK('pay_click'); if (window.MT_PAY_URL_FOR) window.open(window.MT_PAY_URL_FOR(user && user.email), '_blank', 'noopener'); } catch (e) {}
 
     $('readyBtn').disabled = true;
 

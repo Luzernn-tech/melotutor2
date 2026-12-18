@@ -3,6 +3,7 @@
 
   const PAY_URL = 'https://miivclnv.mychariow.online/prd_5jfzqd0e';
   window.MT_PAY_URL = PAY_URL;
+  window.MT_PAY_URL_FOR = function (email) { return email ? PAY_URL + '?email=' + encodeURIComponent(email) : PAY_URL; };
   const sb = window.sb;
   if (!sb) return;
 
@@ -40,15 +41,37 @@
 
     const a = document.createElement('a');
     a.className = 'btn btn-gold';
-    a.href = PAY_URL;
+    a.href = window.MT_PAY_URL_FOR(user.email);
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     a.style.display = 'inline-block';
     a.textContent = 'Pay now →';
-    a.addEventListener('click', startPolling);
+    a.addEventListener('click', function () { if (window.MT_TRACK) window.MT_TRACK('pay_click'); startPolling(); });
     el.appendChild(a);
     el.hidden = false;
+    showBar(false);
   }
+
+
+  /* sticky reminder for anyone who has not paid yet */
+  let wasReturned = false;
+  function showBar(returned) {
+    if (returned) wasReturned = true; returned = wasReturned;
+    let b = document.getElementById('payBar');
+    if (!b) { b = document.createElement('div'); b.id = 'payBar'; document.body.appendChild(b); }
+    b.textContent = '';
+    const t = document.createElement('span');
+    t.textContent = returned ? 'Payment not confirmed yet. If you already paid, this page updates by itself within a minute.' : 'Finish your $1.00 payment to unlock your tutor dashboard.';
+    const a = document.createElement('a');
+    a.href = window.MT_PAY_URL_FOR(user && user.email); a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.textContent = returned ? 'Try again' : 'Pay now';
+    a.addEventListener('click', function () { if (window.MT_TRACK) window.MT_TRACK('pay_click'); startPolling(); });
+    b.appendChild(t); b.appendChild(a);
+    b.hidden = false;
+  }
+  function hideBar() { const b = document.getElementById('payBar'); if (b) b.hidden = true; }
+  let clicked = false;
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#readyBtn')) clicked = true; });
 
   function showConfirming(el) {
     el.textContent = '';
@@ -89,10 +112,12 @@
       if (latest && latest.status === 'awaiting_payment') {
         showPay(el);
       } else if (latest && latest.status === 'paid') {
+        hideBar();
         showConfirming(el);
         startPolling();
       } else {
         el.hidden = true;
+        hideBar();
       }
     } catch (err) {
       console.warn('MeloTutor pay check failed:', err);
@@ -122,7 +147,7 @@
     await check();
 
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) check();
+      if (!document.hidden) { check().then(function () { const pb = document.getElementById('payBar'); if (clicked && pb && !pb.hidden) showBar(true); }); }
     });
 
     const msg = document.getElementById('readyMsg');

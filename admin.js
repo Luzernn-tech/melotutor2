@@ -7,7 +7,7 @@
     ['approvals', 'Approvals', 'check', 'Applications, certificates, orders, reservations'], ['sessions', 'Sessions', 'cal', 'Upcoming, overdue and recurring'],
     ['money', 'Payouts', 'cash', 'Withdrawals and earnings'], ['tasks', 'Tasks', 'task', 'Teaching tasks and submissions'],
     ['requests', 'Learner requests', 'req', 'Requests tutors can reserve'], ['referrals', 'Referrals', 'gift', 'Invites and rewards'],
-    ['announce', 'Announcements', 'bell', 'Banners and messages'], ['email', 'Email', 'bell', 'Message users by email'], ['mcp', 'Creator posts', 'task', 'Review proof screenshots'], ['flags', 'Switches', 'log', 'Turn features on or off'], ['audit', 'Audit log', 'log', 'Every admin action']
+    ['announce', 'Announcements', 'bell', 'Banners and messages'], ['funnel', 'Funnel', 'check', 'Where visitors drop off'], ['email', 'Email', 'bell', 'Message users by email'], ['mcp', 'Creator posts', 'task', 'Review proof screenshots'], ['flags', 'Switches', 'log', 'Turn features on or off'], ['audit', 'Audit log', 'log', 'Every admin action']
   ];
   var cur = 'overview', STATS = null, tok = 0;
 
@@ -51,7 +51,7 @@
   }
   function load() {
     var my = ++tok; loading();
-    var fn = { overview: vOverview, users: vUsers, approvals: vApprovals, sessions: vSessions, money: vMoney, tasks: vTasks, requests: vRequests, referrals: vReferrals, announce: vAnnounce, email: vEmail, mcp: vMcp, flags: vFlags, audit: vAudit }[cur];
+    var fn = { overview: vOverview, users: vUsers, approvals: vApprovals, sessions: vSessions, money: vMoney, tasks: vTasks, requests: vRequests, referrals: vReferrals, announce: vAnnounce, funnel: vFunnel, email: vEmail, mcp: vMcp, flags: vFlags, audit: vAudit }[cur];
     Promise.resolve().then(function () { return fn(function () { return my === tok; }); }).catch(function (e) { render('<div class="card p"><div class="empty">Could not load: ' + esc(e.message || e) + '</div></div>'); });
   }
   function setBadge(id, n) { var b = $('#cnt-' + id); if (!b) return; b.hidden = !n; b.textContent = n > 99 ? '99+' : n; }
@@ -448,6 +448,23 @@
   }
 
   /* ---------- ANNOUNCEMENTS ---------- */
+  function vFunnel(alive) {
+    var days = Number((location.search.match(/[?&]d=(\d+)/) || [])[1]) || 7;
+    return sb.rpc('admin_funnel', { p_days: days }).then(function (r) {
+      if (!alive()) return; if (r.error) throw new Error(r.error.message);
+      var f = r.data || {};
+      var steps = [['Visited the homepage', f.visitors, 'Tracked from the day this panel went live'], ['Opened the signup page', f.signup_views, ''], ['Signed up', f.signups, ''], ['Started certification', f.cert_started, ''], ['Tapped Pay', f.pay_clicks, ''], ['Paid', f.paid, '']];
+      var top = Math.max.apply(null, steps.map(function (s) { return Number(s[1]) || 0; }).concat([1]));
+      var rows = steps.map(function (s, i) {
+        var n = Number(s[1]) || 0, prev = i ? Number(steps[i - 1][1]) || 0 : 0, pct = i && prev ? Math.round(n / prev * 100) + '% of previous' : '';
+        return '<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:10px"><b>' + esc(s[0]) + '</b><span><b>' + n + '</b> <span class="muted">' + pct + '</span></span></div><div style="height:12px;border-radius:99px;background:var(--surface2,#ebe4d5);margin-top:6px;overflow:hidden"><div style="height:100%;width:' + Math.max(2, Math.round(n / top * 100)) + '%;background:' + (i === steps.length - 1 ? '#0e9f6e' : '#d9541e') + ';border-radius:99px"></div></div></div>';
+      }).join('');
+      var rate = f.signups ? Math.round((f.paid || 0) / f.signups * 100) : 0;
+      render('<div class="card p" style="max-width:720px"><div class="card-head"><div><h2>Sales funnel</h2><p class="sub">Last ' + days + ' days. Signups, certification and payments come from your real data. Visitor and button counts start when this panel went live' + (f.tracking_since ? ' (' + new Date(f.tracking_since).toLocaleDateString('en-GB') + ')' : '') + '.</p></div><div><select class="select" id="fDays">' + [1, 7, 30, 90].map(function (d) { return '<option value="' + d + '"' + (d === days ? ' selected' : '') + '>' + (d === 1 ? 'Today' : 'Last ' + d + ' days') + '</option>'; }).join('') + '</select></div></div>' + rows +
+        '<p style="margin-top:16px"><b>' + rate + '%</b> of people who signed up in this period have paid.</p></div>');
+      $('#fDays').onchange = function () { history.replaceState(null, '', location.pathname + '?d=' + this.value + location.hash); load(); };
+    });
+  }
   function vEmail(alive) {
     var SEG = [['all', 'All users'], ['unpaid_cert', 'Unpaid certificate leads'], ['certified', 'Certified tutors'], ['no_task', 'Never done a task']];
     return Promise.all([q(sb.from('email_broadcasts').select('*').order('created_at', { ascending: false }).limit(8)), q(sb.from('email_queue').select('broadcast_id,status').limit(10000))]).then(function (r) {
