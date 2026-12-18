@@ -619,3 +619,5 @@ body[data-page="dashboard"] #hero, #hero { display: none !important; }
 .btn.ghost:hover:not(:disabled), .btn-ghost:hover:not(:disabled), .btn-google:hover:not(:disabled) { background: var(--surface2) !important; }
 .learner:hover { box-shadow: var(--shadow-lg) !important; }
 @media (min-width: 900px) { .standards-grid { grid-template-columns: repeat(3, 1fr) !important; } }
+/* learner card goal text: readable on both themes (the .goal rule above is for the homepage streak ring) */
+.learner p.goal { display: block; text-align: left; color: var(--muted) !important; font-size: 14px; line-height: 1.55; }
