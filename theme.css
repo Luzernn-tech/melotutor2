@@ -743,3 +743,24 @@ body[data-page="dashboard"] #hero, #hero { display: none !important; }
 .ov-top .cta .label, .ov-top .cta .note { color: rgba(255,255,255,.85) !important; }
 .ov-top .cta .btn { background: #fff !important; color: #111 !important; border: 0 !important; font-weight: 800; }
 .ov-top .cta .btn:first-child { background: #111 !important; color: #fff !important; }
+
+/* ===== Fintech refresh: homepage and learner requests ===== */
+.proof-row { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 10px; border: 0 !important; padding: 0 !important; }
+.proof-row > div { border: 0 !important; border-radius: 18px; padding: 14px 12px; }
+.proof-row > div:nth-child(1) { background: #0e9f6e; }
+.proof-row > div:nth-child(2) { background: #111; }
+.proof-row > div:nth-child(3) { background: var(--surface2); }
+.proof-row > div:nth-child(1) strong, .proof-row > div:nth-child(1) span, .proof-row > div:nth-child(2) strong, .proof-row > div:nth-child(2) span { color: #fff !important; }
+.proof-row > div:nth-child(1) span, .proof-row > div:nth-child(2) span { opacity: .8; }
+.proof-row strong { font-weight: 800 !important; letter-spacing: -.4px; font-family: var(--sans, inherit) !important; }
+.hero-actions .btn { min-height: 52px; border-radius: 16px !important; font-weight: 800 !important; }
+.card.learner { border-radius: 22px !important; padding: 18px !important; }
+.learner .av-img { width: 54px; height: 54px; }
+.learner .tag-row .tag { background: #e9f9a8 !important; color: #2b3a00 !important; border: 0 !important; font-weight: 800; border-radius: 999px; }
+.learner .l-pay .amount { color: #0e9f6e !important; font-size: 30px !important; font-weight: 800 !important; letter-spacing: -1px; font-family: var(--sans, inherit) !important; }
+.learner .l-pay .amount small { color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: 0; }
+.learner .slots-left { color: #0e9f6e !important; font-weight: 700; }
+.learner .brief-trigger { background: #d9541e !important; color: #fff !important; border: 0 !important; border-radius: 14px !important; min-height: 46px; font-weight: 800; }
+#reqList .req { border-radius: 22px !important; padding: 16px !important; }
+#reqList .req .chip { background: #e9f9a8 !important; color: #2b3a00 !important; border: 0 !important; font-weight: 800; }
+#reqList .req > b { display: inline-block; margin-top: 10px; background: #d9f2e6; color: #0a5c40 !important; border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 800; }
