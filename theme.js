@@ -34,3 +34,23 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 })();
+
+/* Safety: stop the site being framed by other sites (clickjacking / look-alike overlays), limit referrer leaks,
+   and remind people where MeloTutor will and will not ask for details. */
+(function () {
+  'use strict';
+  try { if (window.top !== window.self) { window.top.location = window.self.location; } } catch (e) { document.documentElement.style.display = 'none'; }
+  if (!document.querySelector('meta[name="referrer"]')) {
+    var m = document.createElement('meta'); m.name = 'referrer'; m.content = 'strict-origin-when-cross-origin'; document.head.appendChild(m);
+  }
+  var p = location.pathname.replace(/\/$/, '').split('/').pop().replace('.html', '');
+  if (['login', 'signup', 'certification', 'payment'].indexOf(p) < 0) return;
+  function add() {
+    if (document.getElementById('mtSafe')) return;
+    var d = document.createElement('p'); d.id = 'mtSafe';
+    d.style.cssText = 'max-width:520px;margin:22px auto 28px;padding:0 16px;text-align:center;font:500 12.5px/1.5 Inter,system-ui,sans-serif;opacity:.7';
+    d.textContent = 'Stay safe: only enter your password on melotutor.site. MeloTutor never asks for your password, PIN or card details by message, email or WhatsApp.';
+    document.body.appendChild(d);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+})();
