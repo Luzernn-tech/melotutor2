@@ -144,6 +144,16 @@
   if (countrySelect && window.MT_COUNTRY) {
     countrySelect.innerHTML = window.MT_COUNTRY.optionsHtml('', 'Select your country');
   }
+  /* Landing pages can pass ?c=tz (or ke) to pre-select the country */
+  try {
+    var wantC = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
+    if (countrySelect && wantC) {
+      for (var oi = 0; oi < countrySelect.options.length; oi++) {
+        var ov = String(countrySelect.options[oi].value).toUpperCase();
+        if (ov === wantC || ov === (wantC === 'TZ' ? 'TANZANIA' : wantC === 'KE' ? 'KENYA' : wantC)) { countrySelect.selectedIndex = oi; break; }
+      }
+    }
+  } catch (e) { /* the country can still be chosen by hand */ }
 
   if (signupForm) {
     signupForm.addEventListener('submit', async function (e) {

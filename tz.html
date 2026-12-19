@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Fundisha Kiswahili mtandaoni kwa wanafunzi duniani kote. Fanya kazi za kulipwa kila siku na upokee malipo kupitia Vodacom M-Pesa, Mixx by Yas, Airtel Money au HaloPesa.">
+<meta name="theme-color" content="#090b10">
+<title>MeloTutor Tanzania | Fundisha Kiswahili na ulipwe</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css?v=20261219h">
+<script src="urls.js?v=20261219h"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<script src="theme.js?v=20261219h"></script>
+<link rel="stylesheet" href="theme.css?v=20261219h">
+</head>
+<body data-page="home">
+
+<!-- TOP BAR -->
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark">M</span>
+      <span>Melo<span class="accent">Tutor</span></span>
+    </a>
+
+    <div class="nav-right">
+      <div class="currency-dropdown-wrap" id="currencyDropdownWrap" hidden style="display:none">
+        <button type="button" class="currency-trigger" id="currencyTrigger" aria-expanded="false" aria-label="Change currency">
+          <span id="currSymbolBadge">USD ($)</span> ▾
+        </button>
+        <div class="currency-menu" id="currencyMenu" hidden>
+          <button type="button" class="currency-option active" data-curr="USD">USD ($) · Global</button>
+          <button type="button" class="currency-option" data-curr="KES">KES (KSh) · Kenya</button>
+          <button type="button" class="currency-option" data-curr="TZS">TZS (Tsh) · Tanzania</button>
+        </div>
+      </div>
+
+      <button type="button" class="shortlist-btn" id="openDrawerBtn" aria-label="Saved learner requests">
+        <span>★</span>
+        <span class="shortlist-label">Zilizohifadhiwa</span>
+        <span class="badge-count" id="savedCount">0</span>
+      </button>
+
+      <button type="button" class="theme-toggle" data-theme-toggle></button>
+
+      <a class="top-cta" href="signup?c=tz">Anza sasa</a>
+
+      <button type="button" class="menu-toggle" id="menuToggleBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteSidebar">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- SIDEBAR MENU -->
+<div class="site-sidebar-bg" id="siteSidebarBg" hidden>
+  <aside class="site-sidebar" id="siteSidebar" role="dialog" aria-modal="true" aria-labelledby="sidebarTitle">
+    <div class="sidebar-head">
+      <div class="sidebar-brand" id="sidebarTitle">Melo<span>Tutor</span></div>
+      <button type="button" class="sidebar-close" id="closeSidebarBtn" aria-label="Close navigation menu">✕</button>
+    </div>
+
+    <div class="sidebar-intro">
+      <div class="pill"><i></i> Menu</div>
+      <h3>Where would you like to go?</h3>
+    </div>
+
+    <nav class="sidebar-links" aria-label="Sidebar navigation">
+      <a href="#learners"><span class="side-icon">▤</span> Maombi ya wanafunzi</a>
+      <a href="#earn"><span class="side-icon">$</span> Njia za kupata kipato</a>
+      <a href="#process"><span class="side-icon">↗</span> Jinsi inavyofanya kazi</a>
+      <a href="#onboarding"><span class="side-icon">◈</span> Usajili na mapato</a>
+      <button type="button" id="sidebarTermsBtn"><span class="side-icon">§</span> Masharti</button>
+      <a href="dashboard"><span class="side-icon">◉</span> Dashibodi yangu</a>
+      <a href="login"><span class="side-icon">↪</span> Ingia</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <p>Uko tayari kufundisha? Fungua akaunti ya mwalimu.</p>
+      <a class="btn sidebar-apply" href="signup?c=tz">Anza sasa →</a>
+    </div>
+  </aside>
+</div>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <section>
+    <div class="hero-grid">
+      <div>
+        <div class="pill"><i></i> Mtandao wa walimu wa Kiswahili</div>
+        <h1>Fundisha Kiswahili kwa <em>wanafunzi duniani kote.</em></h1>
+        <p class="sub">Chagua ombi la mwanafunzi, hifadhi nafasi yako, na uanze kupata kipato kupitia vipindi vya Kiswahili mtandaoni, mmoja kwa mmoja.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#learners">Tazama maombi</a>
+          <a class="btn ghost" href="signup?c=tz">Jiunge kama mwalimu →</a>
+        </div>
+        <div class="proof-row">
+          <div><strong>Mubashara</strong><span>Maombi ya wanafunzi</span></div>
+          <div><strong id="heroRateUsd">$4–$6</strong><span>Kwa kipindi cha dakika 60</span></div>
+          <div><strong>Pesa za simu</strong><span>Malipo moja kwa moja</span></div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-img">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85" alt="Swahili language tutor preparing structured lesson notes">
+          <div class="hero-overlay">
+            <span class="tag">Ualimu wa Kiswahili</span>
+            <h3>Kiswahili cha mazungumzo na biashara</h3>
+            <p>Vipindi vya mmoja kwa mmoja · Ratiba unayochagua mwenyewe</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARNER REQUESTS -->
+  <section id="learners">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Maombi yaliyo wazi</div>
+        <h2>Wanafunzi wanaotafuta <em>walimu wa Kiswahili</em></h2>
+        <p class="sub">Chagua ombi, soma maelezo, kisha hifadhi nafasi yako ya kufundisha.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-top">
+        <div class="search-box">
+          <span class="search-ico">⌕</span>
+          <input type="search" id="searchInput" placeholder="Tafuta kwa nchi, mada au kiwango…" aria-label="Search learner requests">
+        </div>
+        <select id="sortSelect" class="sort-select" aria-label="Sort requests">
+          <option value="featured">Mapya kwanza</option>
+          <option value="payout-desc">Highest payout</option>
+          <option value="slots-asc">Fewest slots left</option>
+        </select>
+      </div>
+      <div class="filters" id="levelFilters" role="tablist">
+        <button type="button" class="fchip on" data-level="all">Viwango vyote</button>
+        <button type="button" class="fchip" data-level="beginner">Mwanzo</button>
+        <button type="button" class="fchip" data-level="intermediate">Kati</button>
+        <button type="button" class="fchip" data-level="advanced">Juu</button>
+        <button type="button" class="fchip" data-level="business">Biashara na NGO</button>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span id="resultCount">Maombi ya wanafunzi</span>
+      <button type="button" id="resetBtn" class="btn ghost sm" hidden>Futa vichujio</button>
+    </div>
+
+    <div class="learner-grid" id="learnerGrid"></div>
+    <div class="card empty" id="learnerEmpty" hidden>Hakuna ombi linalolingana. Jaribu kubadilisha utafutaji au vichujio.</div>
+
+    <div class="card expand-banner">
+      <div>
+        <div class="eyebrow">Akaunti ya mwalimu</div>
+        <h3>Hifadhi maombi na uombe nafasi</h3>
+        <p>Kutazama ni bure. Fungua akaunti au ingia ili kuhifadhi maombi na kuomba nafasi.</p>
+      </div>
+      <a class="btn" href="signup?c=tz">Fungua akaunti →</a>
+    </div>
+  </section>
+
+  <!-- CERTIFICATE PREVIEW -->
+  <!-- WAYS TO EARN -->
+  <section id="earn" class="reveal">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Njia za kupata kipato</div>
+        <h2>Akaunti moja, <em>njia tatu</em> za kupata kipato</h2>
+        <p class="sub" style="margin-top:8px;max-width:620px">Fundisha vipindi vya moja kwa moja, fanya kazi za lugha zinazolipwa kati ya vipindi, au jiunge na Mpango wa Waundaji. Chagua kinachokufaa wiki yako. Kila kitu ni hiari.</p>
+      </div>
+    </div>
+
+    <div class="earn-tabs" role="tablist" aria-label="Ways to earn">
+      <button type="button" role="tab" id="tab-teach" aria-selected="true" aria-controls="panel-teach">Fundisha</button>
+      <button type="button" role="tab" id="tab-tasks" aria-selected="false" aria-controls="panel-tasks" tabindex="-1">Kazi</button>
+      <button type="button" role="tab" id="tab-create" aria-selected="false" aria-controls="panel-create" tabindex="-1">Waundaji</button>
+    </div>
+
+    <!-- TEACH -->
+    <div class="earn-panel" id="panel-teach" role="tabpanel" aria-labelledby="tab-teach">
+      <div class="earn-grid">
+        <div class="earn-card">
+          <span class="earn-tag live"><i></i> Inapatikana sasa</span>
+<h3>Vipindi vya Kiswahili vya mmoja kwa mmoja</h3>
+          <p>Soma maombi halisi ya wanafunzi, hifadhi nafasi inayokufaa, na fundisha vipindi vya dakika 60 mtandaoni. Wanafunzi hulinganishwa na walimu kulingana na kiwango na lengo.</p>
+          <ul class="earn-list"><li>$4 hadi $6 kwa kila kipindi cha dakika 60</li><li>Viwango huongeza hadi +20% kwa kila kipindi</li><li>Unachagua siku na saa zako mwenyewe</li></ul>
+          <a class="btn" href="#learners">Tazama maombi yaliyo wazi</a>
+        </div>
+        <div class="earn-card earn-visual" aria-hidden="true">
+          <div class="mini-brief"><b>Biashara na NGO</b><span>Nafasi 2 · Dak 60</span></div>
+          <div class="mini-brief"><b>Kati</b><span>Nafasi 1 · Dak 60</span></div>
+          <div class="mini-brief"><b>Mwanzo</b><span>Nafasi 3 · Dak 60</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASKS -->
+    <div class="earn-panel" id="panel-tasks" role="tabpanel" aria-labelledby="tab-tasks" hidden>
+      <p class="earn-lead">Kazi fupi zenye muda maalum unazoweza kufanya kwa simu yako. Kila jibu hukaguliwa na timu yetu, na kazi iliyoidhinishwa huongezwa kwenye mapato yako. Jaribio moja kwa kila kazi, kwa hiyo chukua muda wako.</p>
+      <div class="task-types">
+        <article class="ttype">
+          <span class="earn-tag live"><i></i> Inapatikana</span>
+          <h3>Tafsiri</h3>
+<p>Geuza kifungu cha Kiingereza kuwa Kiswahili cha asili.</p>
+          <div class="ex"><div class="ex-l">Mfano wa kazi</div>
+            <p class="ex-src">"Good morning! I would like to buy five mangoes and two kilos of tomatoes. How much are they?"</p>
+            <p class="ex-out">Habari za asubuhi! Ningependa kununua maembe matano na nyanya kilo mbili. Ni bei gani?</p></div>
+        </article>
+        <article class="ttype">
+          <span class="earn-tag live"><i></i> Inapatikana</span>
+          <h3>Kusahihisha</h3>
+<p>Soma aya ya mwanafunzi na uipe alama kwa vigezo vilivyo wazi.</p>
+          <div class="ex"><div class="ex-l">Mfano wa kazi</div>
+            <p class="ex-src">"Jana mimi nilikwenda sokoni na kununua matunda tatu."</p>
+            <p class="ex-out">Spot the agreement slip: <b>matunda matatu</b>. Score grammar, vocabulary, spelling and clarity out of 20.</p></div>
+        </article>
+        <article class="ttype">
+          <span class="earn-tag live"><i></i> Inapatikana</span>
+          <h3>Maswali</h3>
+<p>Jibu maswali ya lugha kwa sentensi kamili, pamoja na mifano.</p>
+          <div class="ex"><div class="ex-l">Mfano wa kazi</div>
+            <p class="ex-src">"Show subject agreement for: The child is sleeping. The children are sleeping."</p>
+            <p class="ex-out">Mtoto amelala. <span class="dim">/</span> Watoto wamelala.</p></div>
+        </article>
+        <article class="ttype wide">
+          <span class="earn-tag soon">Inakuja hivi karibuni</span>
+<h3>Kunakili sauti</h3>
+<p>Sikiliza klipu fupi ya Kiswahili na uandike kila neno linalosemwa.</p>
+          <div class="ex"><div class="ex-l">Itakavyoonekana</div>
+            <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="tr"><span class="ts">0:03</span> Habari za asubuhi, wanafunzi.</p>
+            <p class="tr"><span class="ts">0:06</span> Leo tutajifunza kuhusu soko.</p>
+            <p class="tr"><span class="ts">0:10</span> Kila mtu afungue kitabu chake.</p></div>
+        </article>
+      </div>
+      <div class="earn-note">Kazi hizi ni kwa watu wanaoandika na kufikiri wenyewe. Zana za AI haziruhusiwi, kunakili na kubandika kumezuiwa, na kila jibu hukaguliwa kabla ya kulipwa.</div>
+    </div>
+
+    <!-- CREATOR PROGRAMME -->
+    <div class="earn-panel" id="panel-create" role="tabpanel" aria-labelledby="tab-create" hidden>
+      <div class="mcp-hero">
+        <div>
+          <span class="earn-tag live"><i></i> Wazi kujiunga</span>
+<h3>Mpango wa Waundaji wa MeloTutor</h3>
+          <p>Weka machapisho halisi kuhusu MeloTutor kwenye TikTok, Instagram, YouTube, X au Facebook. Tuma picha ya skrini ya kila chapisho kama uthibitisho na ulipwe kwa kila moja inayoidhinishwa na timu yetu.</p>
+          <div class="mcp-cta"><a class="btn" href="signup?next=mcp&amp;c=tz">Jiunge na Mpango wa Waundaji</a><a class="btn ghost" href="mcp-guides">Soma miongozo</a></div>
+        </div>
+        <div class="goal" aria-hidden="true">
+          <div class="goal-ring"><i>3<small>/day</small></i></div>
+          <span>Daily goal: 3 approved posts<br>Up to 5 paid per day</span>
+        </div>
+      </div>
+
+      <div class="earn-grid two">
+        <div class="earn-card">
+          <h3>Path A · Faceless</h3>
+          <p>Screen recordings, slideshows, edits and memes where your face does not appear. AI-assisted editing tools are allowed.</p>
+          <div class="rate-big">$0.25 <span>to $0.45 per post</span></div>
+        </div>
+        <div class="earn-card">
+          <h3>Path B · Face to camera</h3>
+          <p>Real videos with your face <b>and</b> the MeloTutor platform clearly visible. No AI at all. Higher pay.</p>
+          <div class="rate-big">$0.50 <span>to $1.00 per post</span></div>
+        </div>
+      </div>
+
+      <div class="earn-card">
+        <h3>How it works</h3>
+        <ol class="mcp-steps">
+          <li><b>Join and choose a path.</b> Read the terms and pick Path A or Path B. Your path stays the same once you join.</li>
+          <li><b>Post.</b> Make your content and publish it on your own account.</li>
+          <li><b>Send proof.</b> Upload a screenshot and the link to your post.</li>
+          <li><b>Get reviewed.</b> Our team checks each post. If one is rejected, you see the exact reason.</li>
+          <li><b>Get paid and level up.</b> Approved posts are added to your earnings, and your level goes up as they add up.</li>
+        </ol>
+        <div class="lvl-row" aria-label="Levels"><span>L1 Starter</span><span>L2 Rising</span><span>L3 Established</span><span>L4 Pro</span><span>L5 Elite</span></div>
+      </div>
+
+      <div class="earn-note"><b>Good to know:</b> the Creator Programme and the Referral Programme cannot be used together. Joining the Creator Programme turns referrals off for your account. Both are optional.</div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="process">
+    <div class="sec-head">
+      <div><div class="eyebrow">Jinsi inavyofanya kazi</div><h2>Hatua <em>nne</em> rahisi</h2></div>
+    </div>
+    <div class="steps-grid">
+      <div class="card step-card"><div class="step-num">01</div><h3>Tazama na uchague</h3><p>Soma malengo na ratiba za wanafunzi. Hifadhi unaowapenda.</p></div>
+      <div class="card step-card"><div class="step-num">02</div><h3>Request a slot</h3><p>Sign in and send a reservation request for your preferred learner. Once your request is confirmed, your matching session brief, direct meeting links, and student communication portal open instantly in your dashboard.</p></div>
+      <div class="card step-card"><div class="step-num">03</div><h3>Kamilisha cheti</h3><p>Lipa ada ndogo ya mara moja ya $1.00 na dashibodi yako ya mwalimu itafunguka.</p></div>
+      <div class="card step-card"><div class="step-num">04</div><h3>Fundisha na utoe pesa</h3><p>Fundisha vipindi vya dakika 60 na utoe mapato yako moja kwa moja kwenye simu au benki.</p></div>
+    </div>
+  </section>
+
+  <!-- ONBOARDING & EARNINGS PLANNER -->
+  <section id="onboarding">
+    <div class="sec-head">
+      <div><div class="eyebrow">Anza sasa</div><h2>Cheti na <em>kipanga mapato</em></h2></div>
+    </div>
+    <div class="onboard-grid">
+      <div class="card fee-box">
+        <div class="eyebrow">Cheti cha mwalimu</div>
+        <div class="fee-price" id="feePriceDisplay">$1.00 <span style="font-size:13px;font-weight:500;color:var(--muted)">ada ya cheti</span></div>
+        
+        <p style="font-size:13px;color:var(--muted);margin-top:10px">Ada ndogo ya mara moja inatumika kuthibitisha utambulisho wako, kutoa cheti chako na kuzuia akaunti bandia, ili walimu waliothibitishwa pekee wawasiliane na wanafunzi.</p>
+        <div class="fee-list"><div><span>✓</span> Cheti rasmi cha ualimu cha MeloTutor</div><div><span>✓</span> Kazi za kila siku hadi 4 zinazolipwa</div><div><span>✓</span> Simamia nafasi ulizohifadhi na maombi uliyoweka</div><div><span>✓</span> Toa pesa kwenda Vodacom M-Pesa, Mixx by Yas, Airtel Money, HaloPesa au benki</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn" href="signup?c=tz">Anza sasa →</a><a class="btn ghost" href="login">Ingia</a>
+        </div>
+      </div>
+
+      <div class="card planner-box">
+        <div>
+          <div class="eyebrow">Kikadiriaji cha ratiba</div>
+          <h3 style="font-size:19px;margin:6px 0">Panga saa zako za wiki</h3>
+          <p style="font-size:12.5px;color:var(--muted)">Kulingana na kiwango cha kipindi cha <span id="estimatorRate">$4 hadi $6/saa</span>.</p>
+          <div class="range-wrap">
+            <div class="range-head"><span>Vipindi kwa wiki</span><strong id="sessLabel" style="color:var(--gold2)">6 sessions</strong></div>
+            <input type="range" id="sessRange" min="1" max="20" value="6" aria-label="Sessions per week">
+          </div>
+        </div>
+        <div>
+          <div class="est-grid">
+            <div><span class="label">Muda wa wiki</span><strong id="hrsOut">6.0 hrs</strong></div>
+            <div><span class="label">Makadirio ya mapato ya wiki</span><strong id="usdOut">$24 to $36 / wk</strong></div>
+          </div>
+          <p style="font-size:11px;color:var(--muted);margin-top:10px">Imekokotolewa kutokana na vipindi ulivyochagua kwa wiki, kwa $4 hadi $6 kwa saa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div><strong style="color:var(--text)">Melo<span style="color:var(--gold2)">Tutor</span></strong> · Mtandao wa walimu wa Kiswahili · © <span id="year">2026</span></div>
+    <div class="foot-links">
+      <a href="#learners">Maombi ya wanafunzi</a>
+            <a href="verify">Thibitisha cheti</a>
+            <a href="login">Ingia</a><button type="button" id="footerFaqBtn">Maswali</button>
+      <button type="button" id="footerTermsBtn">Masharti</button>
+      <button type="button" id="footerSupportBtn">Wasiliana nasi</button>
+    </div>
+  </div>
+</footer>
+
+<div class="bottom-strip">
+  <strong>MeloTutor</strong> · Walimu wa Kiswahili kwa vipindi vya mmoja kwa mmoja
+</div>
+
+<!-- FLOATING SUPPORT & FAQ -->
+<div class="float-dock" id="floatDock">
+  <div class="support-popover" id="supportPopover" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+      <h4>Msaada kwa walimu</h4>
+      <button type="button" id="closeSupportPop" style="background:none;border:0;color:var(--muted);font-size:14px" aria-label="Close support options">✕</button>
+    </div>
+    <p>Chagua njia ya kuwasiliana na timu yetu:</p>
+    <a class="sup-choice" href="https://wa.me/254105961022?text=Hello%20MeloTutor%20Support%2C%20I%20need%20help%20with%20my%20Swahili%20tutor%20application." target="_blank" rel="noopener noreferrer">
+      <span style="width:26px;height:26px;border-radius:50%;background:rgba(74,222,128,.15);color:#4ade80;display:grid;place-items:center;font-size:13px">💬</span><span>Chat on WhatsApp</span>
+    </a>
+    <a class="sup-choice" href="mailto:climaxedray1@gmail.com?subject=MeloTutor%20Tutor%20Support">
+      <span style="width:26px;height:26px;border-radius:50%;background:rgba(212,175,55,.16);color:var(--gold2);display:grid;place-items:center;font-size:13px">✉</span><span>Send an email</span>
+    </a>
+  </div>
+
+  <button type="button" class="bubble-btn" id="faqBubbleBtn" aria-label="Open Frequently Asked Questions"><span class="faq-icon-av">?</span><span>FAQs</span></button>
+
+  <button type="button" class="bubble-btn" id="supportBubbleBtn" aria-label="Contact Support">
+    <span class="cartoon-av" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="34" height="34" fill="none">
+        <rect width="64" height="64" fill="#d4af37"/>
+        <path d="M12 64C12 51 20 45 32 45C44 45 52 51 52 64" fill="#0b1322"/>
+        <path d="M27 45L32 54L37 45" fill="#ffffff"/>
+        <rect x="27" y="36" width="10" height="10" rx="4" fill="#8d5524"/>
+        <path d="M20 24C20 16.5 25.4 12 32 12C38.6 12 44 16.5 44 24V28C44 35.2 38.6 40 32 40C25.4 40 20 35.2 20 28V24Z" fill="#a56734"/>
+        <path d="M19 24C19 14.5 24.5 10 32 10C39.5 10 45 14.5 45 24C44 19 40 16.5 32 16.5C24 16.5 20 19 19 24Z" fill="#111827"/>
+        <rect x="22.5" y="23" width="8" height="6" rx="2" stroke="#0b1322" stroke-width="1.8" fill="rgba(255,255,255,0.15)"/>
+        <rect x="33.5" y="23" width="8" height="6" rx="2" stroke="#0b1322" stroke-width="1.8" fill="rgba(255,255,255,0.15)"/>
+        <path d="M30.5 25.5H33.5" stroke="#0b1322" stroke-width="1.8"/>
+        <circle cx="26.5" cy="26" r="1.3" fill="#0b1322"/>
+        <circle cx="37.5" cy="26" r="1.3" fill="#0b1322"/>
+        <path d="M28 32.5C29.5 34.5 34.5 34.5 36 32.5" stroke="#0b1322" stroke-width="2" stroke-linecap="round"/>
+        <path d="M19 25V29C19 32.5 22 35 26 35" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="26.5" cy="35" r="2" fill="#0b1322"/>
+      </svg>
+    </span><span>Contact support</span>
+  </button>
+</div>
+
+<!-- LEARNER BRIEF & RESERVATION MODAL -->
+<div class="backdrop" id="briefModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-head">
+      <div><span class="eyebrow" id="mCode"></span><h2 id="mTitle" style="font-size:22px">Learner request brief</h2></div>
+      <button type="button" class="m-close" id="closeModalBtn" aria-label="Close modal">✕</button>
+    </div>
+
+    <div class="m-tabs">
+      <button type="button" class="m-tab on" id="tabBrief">01. Session brief</button>
+      <button type="button" class="m-tab" id="tabReserve">02. Request a slot</button>
+    </div>
+
+    <div id="viewBrief">
+      <div class="m-learner">
+        <div class="av-img" id="mAvatar"></div>
+        <div style="flex:1;min-width:0"><strong id="mName" style="display:block;font-size:15px"></strong><small id="mMeta" style="color:var(--muted);font-size:12px"></small></div>
+        <div style="text-align:right"><div class="amount" id="mPayout"></div><div class="slots-left" id="mSlots"></div></div>
+      </div>
+      <div class="label">Learning objective</div>
+      <p id="mGoal" style="font-size:13.5px;color:var(--muted2);margin:6px 0 14px"></p>
+      <div class="label">Session focus</div>
+      <ul class="m-list" id="mChecklist"></ul>
+      <div style="font-size:12px;color:var(--muted);background:var(--input);border:1px solid var(--line2);border-radius:11px;padding:11px 13px;margin-top:12px">
+        <div style="display:flex;justify-content:space-between;gap:10px"><span>Request posted</span><strong id="mPostedDate" style="color:var(--text)"></strong></div>
+        <div style="display:flex;justify-content:space-between;gap:10px;margin-top:5px"><span>Preferred start</span><strong id="mStartDate" style="color:var(--gold2)"></strong></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button type="button" class="btn ghost sm" id="mSaveBtn">★ Save to shortlist</button>
+        <button type="button" class="btn sm" id="goReserveBtn" style="flex:1">Request slot →</button>
+      </div>
+    </div>
+
+    <div id="viewReserve" hidden>
+      <p style="font-size:12.5px;color:var(--muted2);background:var(--input);border:1px solid var(--line2);padding:11px 13px;border-radius:11px;margin-bottom:14px">
+        <strong style="color:var(--gold2)">Slot reservation:</strong> Sign in to submit your reservation request for this learner brief.
+      </p>
+      <form id="reserveForm">
+        <div class="row2">
+          <div class="field"><label for="fName">Full name *</label><input type="text" id="fName" required placeholder="Full name"></div>
+          <div class="field"><label for="fEmail">Email address *</label><input type="email" id="fEmail" required placeholder="Email address" pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$" title="Please enter a valid email address (e.g. name@domain.com)"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="fDate">Preferred start date *</label><input type="date" id="fDate" required></div>
+          <div class="field">
+            <label for="fStrength">Teaching specialty</label>
+            <select id="fStrength">
+              <option>Conversational &amp; Everyday Swahili</option>
+              <option>Beginner Foundations &amp; Pronunciation</option>
+              <option>Grammar, Noun Classes &amp; Composition</option>
+              <option>Business, NGO &amp; Diplomatic Swahili</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="fNote">Note on your Swahili background (optional)</label><textarea id="fNote" rows="2" placeholder="Native speaker, teaching experience, dialects…"></textarea></div>
+        <div style="display:flex;gap:10px;margin-top:6px">
+          <button type="button" class="btn ghost sm" id="backBriefBtn">← Back</button>
+          <button type="submit" class="btn sm" style="flex:1">Submit reservation request ✓</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="viewDone" hidden>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <span style="width:36px;height:36px;border-radius:50%;background:rgba(74,222,128,.15);color:#4ade80;display:grid;place-items:center;font-weight:800">✓</span>
+        <div><div class="eyebrow" id="dRef"></div><h3 style="font-size:18px">Request submitted for <span id="dTutorName" style="color:var(--gold2)"></span></h3></div>
+      </div>
+      <div class="handoff-box">
+        <h4>Next: complete your tutor profile</h4>
+        <p>Your reservation for <strong id="dLearnerName"></strong> has been recorded. Manage your sessions from your dashboard.</p>
+        <a class="btn sm" href="dashboard" style="width:100%">Go to my dashboard →</a>
+      </div>
+      <div style="font-size:12px;color:var(--muted);display:grid;gap:6px;background:var(--input);padding:13px;border-radius:11px;margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between"><span>Learner:</span><strong id="dSummaryLearner" style="color:var(--text)"></strong></div>
+        <div style="display:flex;justify-content:space-between"><span>Email:</span><strong id="dSummaryEmail" style="color:var(--text)"></strong></div>
+        <div style="display:flex;justify-content:space-between"><span>Preferred start:</span><strong id="dSummaryDate" style="color:var(--text)"></strong></div>
+      </div>
+      <button type="button" class="btn ghost sm" id="doneCloseBtn" style="width:100%">← Back to open requests</button>
+    </div>
+  </div>
+</div>
+
+<!-- FAQS MODAL -->
+<div class="backdrop" id="faqModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="faqModalTitle">
+    <div class="m-head">
+      <div><span class="eyebrow">Help centre</span><h2 id="faqModalTitle" style="font-size:22px">Frequently asked questions</h2></div>
+      <button type="button" class="m-close" id="closeFaqModal" aria-label="Close FAQs">✕</button>
+    </div>
+    <details class="acc" open>
+      <summary>Why do I enter my name, email and date when requesting a slot?</summary>
+      <div class="acc-body">Your details are saved with your reservation reference (<code style="color:var(--gold2)">#MT-XXXXXXXX</code>) so your session schedule and learner match can be confirmed in your dashboard.</div>
+    </details>
+    <details class="acc">
+      <summary>What does the tutor certificate fee cover?</summary>
+      <div class="acc-body">Ada ndogo ya mara moja inatumika kuthibitisha utambulisho wako, kutoa cheti chako na kuzuia akaunti bandia, ili walimu waliothibitishwa pekee wawasiliane na wanafunzi.</div>
+    </details>
+    <details class="acc">
+      <summary>Walimu hulipwa vipi na lini?</summary>
+      <div class="acc-body">Mapato huingizwa baada ya kila kipindi cha dakika 60 kukamilika, na unaweza kuyatoa moja kwa moja kwenda Vodacom M-Pesa, Mixx by Yas, Airtel Money, HaloPesa au benki.</div>
+    </details>
+    <div style="margin-top:14px;display:flex;gap:10px">
+      <a class="btn sm" href="signup?c=tz" style="flex:1">Jiunge kama mwalimu →</a>
+    </div>
+  </div>
+</div>
+
+<!-- TERMS & CONDITIONS MODAL -->
+<div class="backdrop" id="termsModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+    <div class="m-head">
+      <div><span class="eyebrow">Platform governance</span><h2 id="termsModalTitle" style="font-size:22px">Terms &amp; conditions</h2></div>
+      <button type="button" class="m-close" id="closeTermsModal" aria-label="Close Terms and Conditions">✕</button>
+    </div>
+    <div class="terms-doc">
+      <div><h4>1. Independent tutor status &amp; eligibility</h4><p>Tutors registered through MeloTutor operate as independent language instructors. Applicants must have strong spoken and written fluency in Swahili, be at least 18 years of age, and submit accurate identity details during registration.</p></div>
+      <div><h4>2. Session completion &amp; payout verification</h4><p>Tutor earnings are tied to completed sessions of at least 60 minutes delivered in line with the learner’s brief. Withdrawals are processed directly to your verified mobile money account.</p></div>
+      <div><h4>3. Certification &amp; standards</h4><p>Certified tutors maintain high teaching standards, punctuality, and clear audio/video quality across all scheduled 1-on-1 Swahili sessions.</p></div>
+    </div>
+    <div style="margin-top:16px"><button type="button" class="btn sm" id="acceptTermsBtn" style="width:100%">I understand &amp; close</button></div>
+  </div>
+</div>
+
+<!-- SHORTLIST DRAWER -->
+<div class="drawer-bg" id="drawerBg" hidden>
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line2)">
+      <div><div class="eyebrow">Shortlist</div><h3 id="drawerTitle" style="font-size:20px">Saved learner requests</h3></div>
+      <button type="button" class="m-close" id="closeDrawerBtn" aria-label="Close shortlist">✕</button>
+    </div>
+    <div class="drawer-list" id="drawerList"></div>
+    <div style="border-top:1px solid var(--line2);padding-top:14px">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px"><span style="color:var(--muted)">Combined session value:</span><strong id="drawerTotal" style="color:var(--gold2);font-size:16px">$0.00</strong></div>
+      <a class="btn sm" href="dashboard" style="width:100%">Go to my dashboard →</a>
+    </div>
+  </div>
+</div>
+
+<!-- NUDGE -->
+<aside class="nudge" id="nudgeCard" aria-live="polite">
+  <button type="button" class="nudge-close" id="closeNudgeBtn" aria-label="Dismiss notice">✕</button>
+  <div class="eyebrow" style="margin-bottom:6px">Onboarding notice</div>
+  <p id="nudgeText" style="font-size:12.5px;line-height:1.55;margin-bottom:12px;padding-right:16px"></p>
+  <a class="btn sm" href="dashboard" style="width:100%">Go to my dashboard →</a>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=20261219h"></script>
+<script src="track.js?v=20261219h"></script>
+<script src="countries.js?v=20261219h"></script>
+<script src="qr.js?v=20261219h"></script>
+<script src="certificate.js?v=20261219h"></script>
+<script src="alive.js?v=20261219h"></script>
+<script src="main.js?v=20261219h"></script>
+</body>
+</html>

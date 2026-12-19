@@ -477,6 +477,8 @@
   let shortlist = JSON.parse(localStorage.getItem('mt_shortlist') || '[]');
   let activeLearner = null;
 
+  const SW = document.documentElement.lang === 'sw';
+
   /* Currency conversion rates and symbols */
   const currencyConfig = {
     USD: {
@@ -975,8 +977,8 @@
     if (!grid) return;
 
     if (catalogueLoading) {
-      grid.innerHTML = '<div class="card empty" style="grid-column:1/-1">Loading learner requests…</div>';
-      if (resultCount) resultCount.textContent = 'Loading learner requests…';
+      grid.innerHTML = '<div class="card empty" style="grid-column:1/-1">' + (SW ? 'Inapakia maombi…' : 'Loading learner requests…') + '</div>';
+      if (resultCount) resultCount.textContent = SW ? 'Inapakia maombi…' : 'Loading learner requests…';
       if (emptyBox) emptyBox.hidden = true;
       return;
     }
@@ -1007,7 +1009,7 @@
     const visibleItems = filtered.slice(0, 15);
 
     if (resultCount) {
-      resultCount.textContent = `Showing ${visibleItems.length} of ${totalMatching} new learner requests today`;
+      resultCount.textContent = SW ? `Inaonyesha ${visibleItems.length} kati ya ${totalMatching} maombi mapya ya wanafunzi leo` : `Showing ${visibleItems.length} of ${totalMatching} new learner requests today`;
     }
 
     if (resetBtn) {
@@ -1064,16 +1066,16 @@
             <div>
               <div class="amount">
                 ${formatPrice(item.payoutUsd)}
-                <small>/ 60 min</small>
+                <small>${SW ? '/ dak 60' : '/ 60 min'}</small>
               </div>
               <div class="slots-left">
-                ● ${item.slotsLeft} slot${item.slotsLeft > 1 ? 's' : ''} remaining
+                ● ${SW ? 'Nafasi ' + item.slotsLeft + ' zimebaki' : item.slotsLeft + ' slot' + (item.slotsLeft > 1 ? 's' : '') + ' remaining'}
               </div>
             </div>
 
             <button type="button" class="btn sm brief-trigger"
               data-id="${item.id}">
-              View Brief &amp; Apply
+              ${SW ? 'Soma na uombe' : 'View Brief &amp; Apply'}
             </button>
           </div>
         </article>
@@ -1082,7 +1084,7 @@
 
     // Handle gate banner for remaining hidden requests
     let lockWallWrap = $('#lockWallWrap');
-    if (totalMatching > 8) {
+    if (totalMatching > 15) {
       if (!lockWallWrap) {
         lockWallWrap = document.createElement('div');
         lockWallWrap.id = 'lockWallWrap';
@@ -1091,11 +1093,11 @@
       }
       lockWallWrap.innerHTML = `
         <div style="font-size: 24px; margin-bottom: 8px;">🔒</div>
-        <h3 style="font-size: 18px; margin-bottom: 6px; color: var(--text);">Want to unlock all ${totalMatching} learner requests?</h3>
-        <p style="font-size: 13.5px; color: var(--muted); max-width: 460px; margin: 0 auto 16px;">Create a tutor account or sign in to browse the full directory, bookmark briefs, and reserve your teaching slots.</p>
+        <h3 style="font-size: 18px; margin-bottom: 6px; color: var(--text);">${SW ? 'Unataka kufungua maombi yote ' + totalMatching + '?' : 'Want to unlock all ' + totalMatching + ' learner requests?'}</h3>
+        <p style="font-size: 13.5px; color: var(--muted); max-width: 460px; margin: 0 auto 16px;">${SW ? 'Fungua akaunti au ingia ili kuona maombi yote, kuhifadhi na kuomba nafasi za kufundisha.' : 'Create a tutor account or sign in to browse the full directory, bookmark briefs, and reserve your teaching slots.'}</p>
         <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-          <a class="btn sm" href="signup">Create a tutor account →</a>
-          <a class="btn ghost sm" href="login">Sign in</a>
+          <a class="btn sm" href="signup${SW ? '?c=tz' : ''}">${SW ? 'Fungua akaunti →' : 'Create a tutor account →'}</a>
+          <a class="btn ghost sm" href="login">${SW ? 'Ingia' : 'Sign in'}</a>
         </div>
       `;
     } else {
@@ -1286,15 +1288,15 @@
 
       if (sessLabel) {
         sessLabel.textContent =
-          `${sessions} session${sessions > 1 ? 's' : ''}`;
+          SW ? `Vipindi ${sessions}` : `${sessions} session${sessions > 1 ? 's' : ''}`;
       }
 
       if (hrsOut) {
-        hrsOut.textContent = `${hours.toFixed(1)} hrs`;
+        hrsOut.textContent = SW ? `Saa ${hours.toFixed(1)}` : `${hours.toFixed(1)} hrs`;
       }
 
       if (usdOut) {
-        usdOut.textContent = `${formatPrice(lowUsd)} to ${formatPrice(highUsd)} / wk`;
+        usdOut.textContent = SW ? `${formatPrice(lowUsd)} hadi ${formatPrice(highUsd)} / wiki` : `${formatPrice(lowUsd)} to ${formatPrice(highUsd)} / wk`;
       }
     }
 
@@ -1306,7 +1308,7 @@
     const estRate = $('#estimatorRate');
 
     if (estRate) {
-      estRate.textContent = `${formatPrice(4)} to ${formatPrice(6)}/hr`;
+      estRate.textContent = SW ? `${formatPrice(4)} hadi ${formatPrice(6)}/saa` : `${formatPrice(4)} to ${formatPrice(6)}/hr`;
     }
   }
 
