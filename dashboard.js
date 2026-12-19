@@ -599,7 +599,13 @@
       });
     }
 
-    $('wdAvail').textContent = 'You can withdraw up to your available balance of ' + kes(balance) + '.';
+    $('wdAvail').textContent = 'Available balance: ' + kes(balance) + '.';
+    sb.rpc('withdraw_status').then(function (r) {
+      const d = r && r.data; if (!d || typeof d.withdrawable !== 'number') return;
+      $('wdAvail').textContent = d.locked > 0
+        ? 'Ready to withdraw now: ' + kes(d.withdrawable) + '. Another ' + kes(d.locked) + ' is unlocking as you keep progressing in the Creator Programme.'
+        : 'You can withdraw up to ' + kes(d.withdrawable) + ' right now.';
+    }).catch(function () {});
     $('wdRules').innerHTML = [
       'Minimum withdrawal: ' + kes(CONFIG.minWithdrawal) + '.',
       'Payouts are processed ' + CONFIG.processingText + '.',
