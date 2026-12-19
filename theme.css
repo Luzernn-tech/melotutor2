@@ -638,20 +638,20 @@ body[data-page="dashboard"] #hero, #hero { display: none !important; }
 #readyBtn { display: block; width: 100%; text-align: center; }
 
 /* certification page, light theme: the side panel, steps and status card were still dark */
-:root[data-theme="light"] .side { background: var(--surface) !important; border: 1px solid var(--line) !important; box-shadow: var(--shadow-lg); }
-:root[data-theme="light"] .brand-name { color: var(--text) !important; }
-:root[data-theme="light"] .side .nav { background: var(--surface2) !important; border: 1px solid var(--line) !important; border-radius: 16px; padding: 4px; }
-:root[data-theme="light"] .nav a { color: var(--muted) !important; }
-:root[data-theme="light"] .nav a:hover { background: rgba(var(--pri-rgb),.1); color: var(--text) !important; }
-:root[data-theme="light"] .nav a.active { background: var(--pri) !important; color: var(--on-pri) !important; }
-:root[data-theme="light"] .cert-status-widget { background: linear-gradient(135deg, rgba(var(--pri-rgb),.10), var(--surface2)) !important; border: 1px solid rgba(var(--pri-rgb),.35) !important; box-shadow: none !important; }
-:root[data-theme="light"] .csw-eyebrow { color: var(--pri-text) !important; }
-:root[data-theme="light"] .csw-value { color: var(--text) !important; }
-:root[data-theme="light"] .csw-badge-icon { color: var(--pri-text) !important; background: rgba(var(--pri-rgb),.14) !important; }
-:root[data-theme="light"] .slide { background: var(--surface) !important; border: 1px solid var(--line) !important; }
-:root[data-theme="light"] .slide.first { background: linear-gradient(150deg, rgba(var(--pri-rgb),.10), var(--surface)) !important; }
-:root[data-theme="light"] .slide h3 { color: var(--text) !important; }
-:root[data-theme="light"] .slide .step-no { color: var(--pri-text) !important; }
+:root[data-theme="light"] body[data-page="cert"] .side { background: var(--surface) !important; border: 1px solid var(--line) !important; box-shadow: var(--shadow-lg); }
+:root[data-theme="light"] body[data-page="cert"] .brand-name { color: var(--text) !important; }
+:root[data-theme="light"] body[data-page="cert"] .side .nav { background: var(--surface2) !important; border: 1px solid var(--line) !important; border-radius: 16px; padding: 4px; }
+:root[data-theme="light"] body[data-page="cert"] .nav a { color: var(--muted) !important; }
+:root[data-theme="light"] body[data-page="cert"] .nav a:hover { background: rgba(var(--pri-rgb),.1); color: var(--text) !important; }
+:root[data-theme="light"] body[data-page="cert"] .nav a.active { background: var(--pri) !important; color: var(--on-pri) !important; }
+:root[data-theme="light"] body[data-page="cert"] .cert-status-widget { background: linear-gradient(135deg, rgba(var(--pri-rgb),.10), var(--surface2)) !important; border: 1px solid rgba(var(--pri-rgb),.35) !important; box-shadow: none !important; }
+:root[data-theme="light"] body[data-page="cert"] .csw-eyebrow { color: var(--pri-text) !important; }
+:root[data-theme="light"] body[data-page="cert"] .csw-value { color: var(--text) !important; }
+:root[data-theme="light"] body[data-page="cert"] .csw-badge-icon { color: var(--pri-text) !important; background: rgba(var(--pri-rgb),.14) !important; }
+:root[data-theme="light"] body[data-page="cert"] .slide { background: var(--surface) !important; border: 1px solid var(--line) !important; }
+:root[data-theme="light"] body[data-page="cert"] .slide.first { background: linear-gradient(150deg, rgba(var(--pri-rgb),.10), var(--surface)) !important; }
+:root[data-theme="light"] body[data-page="cert"] .slide h3 { color: var(--text) !important; }
+:root[data-theme="light"] body[data-page="cert"] .slide .step-no { color: var(--pri-text) !important; }
 
 /* ===== Fintech refresh: Earnings ===== */
 #v-earnings .stats { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; margin-bottom: 14px; }
@@ -773,19 +773,19 @@ body[data-page="dashboard"] #hero, #hero { display: none !important; }
 @media (min-width: 900px) { #payBar { left: auto; right: 20px; max-width: 460px; } }
 
 /* ===== Certification page: as light as possible ===== */
-.side { position: static !important; min-height: 0 !important; padding: 4px 0 !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; background: none !important; border: 0 !important; box-shadow: none !important; gap: 10px !important; }
-.side .nav, .side .user-chip { display: none !important; }
-.side .side-foot { margin: 0 !important; }
-.side .side-foot .btn { width: auto !important; padding: 8px 14px !important; min-height: 38px !important; }
-#overview { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
-#overview > :not(.banner) { display: none !important; }
-#overview .banner { margin: 0 0 12px !important; }
-#activity { display: none !important; }
-#certificates > h2 { font-size: 28px; letter-spacing: -.8px; margin: 6px 0 4px; }
-#certificates > .sub { margin-bottom: 16px; }
-.mini { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 9px; }
-.mini li { position: relative; padding-left: 28px; font-size: 15px; font-weight: 600; color: #fff; }
-.mini li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: #0e9f6e; color: #fff; font-size: 12px; display: grid; place-items: center; }
-.dash { grid-template-columns: minmax(0, 1fr) !important; max-width: 560px; margin: 0 auto; }
-.field:has(#readyCountry:disabled) { display: none !important; }
-.opt-note { display: none !important; }
+body[data-page="cert"] .side { position: static !important; min-height: 0 !important; padding: 4px 0 !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; background: none !important; border: 0 !important; box-shadow: none !important; gap: 10px !important; }
+body[data-page="cert"] .side .nav, body[data-page="cert"] .side .user-chip { display: none !important; }
+body[data-page="cert"] .side .side-foot { margin: 0 !important; }
+body[data-page="cert"] .side .side-foot .btn { width: auto !important; padding: 8px 14px !important; min-height: 38px !important; }
+body[data-page="cert"] #overview { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+body[data-page="cert"] #overview > :not(.banner) { display: none !important; }
+body[data-page="cert"] #overview .banner { margin: 0 0 12px !important; }
+body[data-page="cert"] #activity { display: none !important; }
+body[data-page="cert"] #certificates > h2 { font-size: 28px; letter-spacing: -.8px; margin: 6px 0 4px; }
+body[data-page="cert"] #certificates > .sub { margin-bottom: 16px; }
+body[data-page="cert"] .mini { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 9px; }
+body[data-page="cert"] .mini li { position: relative; padding-left: 28px; font-size: 15px; font-weight: 600; color: #fff; }
+body[data-page="cert"] .mini li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: #0e9f6e; color: #fff; font-size: 12px; display: grid; place-items: center; }
+body[data-page="cert"] .dash { grid-template-columns: minmax(0, 1fr) !important; max-width: 560px; margin: 0 auto; }
+body[data-page="cert"] .field:has(#readyCountry:disabled) { display: none !important; }
+body[data-page="cert"] .opt-note { display: none !important; }
