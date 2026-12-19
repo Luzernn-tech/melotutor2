@@ -813,7 +813,7 @@
 
   function withdrawGated() {
     const m = D.mcp;
-    return !!(m && m.flags && m.flags.withdraw_requires_path !== false && m.flags.withdraw_requires_path !== undefined && !(m.joined && m.path));
+    return !!(m && m.flags && m.flags.withdraw_requires_path !== false && m.flags.withdraw_requires_path !== undefined && !(m.joined && m.path && Number(m.approved_total || 0) >= 1));
   }
 
   function fillProviders() {
