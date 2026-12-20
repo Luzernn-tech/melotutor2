@@ -375,7 +375,7 @@
 
   /* ---------- CREATOR PROGRAMME: review queue ---------- */
   var MC = { tab: 'pending' };
-  var REASONS = ['Face not visible', 'Melotutor platform not shown', 'AI usage detected in Path B', 'Unclear/cropped screenshot', 'Duplicate post', 'Low quality / off-topic'];
+  var REASONS = ['Missing #melotutor and #mcp hashtags', 'Face not visible', 'Melotutor platform not shown', 'AI usage detected in Path B', 'Unclear/cropped screenshot', 'Duplicate post', 'Low quality / off-topic'];
   function vMcp(alive) {
     var pend = MC.tab === 'pending';
     return q(sb.from('mcp_posts').select('*').order('submitted_at', { ascending: pend }).limit(300)).then(function (all) {
