@@ -12,7 +12,7 @@
   /* ---- YOUR POLICIES: edit these to match supabase-setup.sql ---- */
   const CONFIG = {
     certIssuedStatus: 'issued',         // the certificates.status value that means "issued"
-    minWithdrawal: 1000,                // must equal v_min in request_withdrawal()
+    minWithdrawal: 350,                // must equal v_min in request_withdrawal()
     processingText: 'within 24 hours',
     feesText: 'none, you receive the full amount',
     sessionMinutes: 60,                 // every session is one hour
