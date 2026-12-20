@@ -602,6 +602,7 @@
     $('wdAvail').textContent = 'Available balance: ' + kes(balance) + '.';
     sb.rpc('withdraw_status').then(function (r) {
       const d = r && r.data; if (!d || typeof d.withdrawable !== 'number') return;
+      const was = withdrawGated(); D.wd = d; if (was !== withdrawGated() && typeof renderAccounts === 'function') renderAccounts();
       $('wdAvail').textContent = d.locked > 0
         ? 'Ready to withdraw now: ' + kes(d.withdrawable) + '. Another ' + kes(d.locked) + ' is unlocking as you keep progressing in the Creator Programme.'
         : 'You can withdraw up to ' + kes(d.withdrawable) + ' right now.';
@@ -818,8 +819,9 @@
   }
 
   function withdrawGated() {
+    if (D.wd && typeof D.wd.eligible === 'boolean') return !D.wd.eligible;
     const m = D.mcp;
-    return !!(m && m.flags && m.flags.withdraw_requires_path !== false && m.flags.withdraw_requires_path !== undefined && !(m.joined && m.path && Number(m.approved_total || 0) >= 1));
+    return !!(m && m.flags && m.flags.withdraw_requires_path !== false && m.flags.withdraw_requires_path !== undefined);
   }
 
   function fillProviders() {
