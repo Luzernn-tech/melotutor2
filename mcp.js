@@ -72,6 +72,7 @@
     return '<form class="mcp-form" id="pf" novalidate><label>Platform<select id="pfPlat">' + PLAT.map(function (p) { return '<option>' + p + '</option>'; }).join('') + '</select></label>' +
       '<label>Link to your post<input id="pfUrl" type="url" inputmode="url" placeholder="https://"></label>' +
       '<label>Screenshot proof<input id="pfFile" type="file" accept="image/png,image/jpeg,image/webp"></label>' +
+      '<label class="agree"><input type="checkbox" id="pfTags"> My post includes <b>#melotutor</b> and <b>#mcp</b> (required, posts without both are rejected)</label>' +
       '<label>Short note (optional)<textarea id="pfNote" maxlength="300" rows="2"></textarea></label>' +
       '<div class="mcp-msg" id="pfMsg" role="alert"></div><div><button class="mcp-btn" id="pfGo" type="submit">Submit for review</button></div></form>';
   }
@@ -82,6 +83,7 @@
     $('pf').onsubmit = function (e) {
       e.preventDefault(); var f = $('pfFile').files[0], url = $('pfUrl').value.trim();
       if (!/^https?:\/\/\S{4,}$/i.test(url)) return say('Enter the full link to your post.', 'err');
+      if (!$('pfTags').checked) return say('Add #melotutor and #mcp to your post, then tick the box.', 'err');
       if (!f) return say('Add a screenshot of your post.', 'err');
       if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 5 * 1024 * 1024) return say('Use a PNG, JPG or WebP image under 5 MB.', 'err');
       $('pfGo').disabled = true; say('Uploading…');
