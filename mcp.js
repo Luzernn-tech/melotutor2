@@ -71,8 +71,11 @@
   function submitForm() {
     return '<form class="mcp-form" id="pf" novalidate><label>Platform<select id="pfPlat">' + PLAT.map(function (p) { return '<option>' + p + '</option>'; }).join('') + '</select></label>' +
       '<label>Link to your post<input id="pfUrl" type="url" inputmode="url" placeholder="https://"></label>' +
-      '<label>Screenshot proof<input id="pfFile" type="file" accept="image/png,image/jpeg,image/webp"></label>' +
+      '<label>Screenshot 1: the post page<input id="pfFile" type="file" accept="image/png,image/jpeg,image/webp"></label>' +
+      '<label>Screenshot 2: the hashtags in your caption<input id="pfFile2" type="file" accept="image/png,image/jpeg,image/webp"></label>' +
+      '<label>Date you posted<input id="pfDate" type="date"></label>' +
       '<label class="agree"><input type="checkbox" id="pfTags"> My post includes <b>#melotutor</b> and <b>#mcp</b> (required, posts without both are rejected)</label>' +
+      '<label class="agree"><input type="checkbox" id="pf24"> I took both screenshots at least 24 hours after posting</label>' +
       '<label>Short note (optional)<textarea id="pfNote" maxlength="300" rows="2"></textarea></label>' +
       '<div class="mcp-msg" id="pfMsg" role="alert"></div><div><button class="mcp-btn" id="pfGo" type="submit">Submit for review</button></div></form>';
   }
@@ -80,21 +83,30 @@
   function sha256(buf) { return crypto.subtle.digest('SHA-256', buf).then(function (d) { return Array.prototype.map.call(new Uint8Array(d), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }); }
 
   function wireForm() {
+    (function () { var d = new Date(Date.now() - 864e5); $('pfDate').max = d.toISOString().slice(0, 10); })();
     $('pf').onsubmit = function (e) {
-      e.preventDefault(); var f = $('pfFile').files[0], url = $('pfUrl').value.trim();
+      e.preventDefault(); var f = $('pfFile').files[0], f2 = $('pfFile2').files[0], url = $('pfUrl').value.trim(), dt = $('pfDate').value;
       if (!/^https?:\/\/\S{4,}$/i.test(url)) return say('Enter the full link to your post.', 'err');
+      if (!f || !f2) return say('Add both screenshots: the post page and the hashtags.', 'err');
+      if (!dt) return say('Enter the date you posted.', 'err');
       if (!$('pfTags').checked) return say('Add #melotutor and #mcp to your post, then tick the box.', 'err');
-      if (!f) return say('Add a screenshot of your post.', 'err');
-      if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 5 * 1024 * 1024) return say('Use a PNG, JPG or WebP image under 5 MB.', 'err');
+      if (!$('pf24').checked) return say('Screenshots must be taken at least 24 hours after posting.', 'err');
+      var bad = [f, f2].some(function (x) { return !/^image\/(png|jpeg|webp)$/.test(x.type) || x.size > 5 * 1024 * 1024; });
+      if (bad) return say('Use PNG, JPG or WebP images under 5 MB.', 'err');
       $('pfGo').disabled = true; say('Uploading…');
       var uid;
-      sb.auth.getSession().then(function (s) { uid = s.data.session.user.id; return f.arrayBuffer(); })
-        .then(sha256).then(function (hash) {
-          var ext = f.type === 'image/png' ? 'png' : f.type === 'image/webp' ? 'webp' : 'jpg', p = uid + '/' + hash.slice(0, 24) + '.' + ext;
-          return sb.storage.from('mcp-proofs').upload(p, f, { contentType: f.type, upsert: false }).then(function (up) {
+      function up1(file) {
+        return file.arrayBuffer().then(sha256).then(function (hash) {
+          var ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg', p = uid + '/' + hash.slice(0, 24) + '.' + ext;
+          return sb.storage.from('mcp-proofs').upload(p, file, { contentType: file.type, upsert: false }).then(function (up) {
             if (up.error && !/exist|duplicate/i.test(up.error.message)) throw up.error;
-            return sb.rpc('mcp_submit_post', { p_platform: $('pfPlat').value, p_url: url, p_note: $('pfNote').value.trim(), p_shot: p, p_hash: hash });
+            return { p: p, hash: hash };
           });
+        });
+      }
+      sb.auth.getSession().then(function (s) { uid = s.data.session.user.id; return Promise.all([up1(f), up1(f2)]); })
+        .then(function (u) {
+          return sb.rpc('mcp_submit_post', { p_platform: $('pfPlat').value, p_url: url, p_note: $('pfNote').value.trim(), p_shot: u[0].p, p_hash: u[0].hash, p_shot2: u[1].p, p_hash2: u[1].hash, p_posted_on: dt });
         }).then(function (r) {
           $('pfGo').disabled = false;
           if (r.error) return say(r.error.message, 'err');

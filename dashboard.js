@@ -12,9 +12,9 @@
   /* ---- YOUR POLICIES: edit these to match supabase-setup.sql ---- */
   const CONFIG = {
     certIssuedStatus: 'issued',         // the certificates.status value that means "issued"
-    minWithdrawal: 350,                // must equal v_min in request_withdrawal()
+    minWithdrawal: 645,                // must equal v_min in request_withdrawal()
     processingText: 'within 24 hours',
-    feesText: 'none, you receive the full amount',
+    feesText: 'KSh 45 per withdrawal, taken from the amount you withdraw',
     sessionMinutes: 60,                 // every session is one hour
     startWindowMin: 15,                 // tutors can start a session this many minutes early
     adminUrl: ''                        // address of your admin panel, e.g. 'https://admin.example.com'. Leave empty to hide the Admin link.
