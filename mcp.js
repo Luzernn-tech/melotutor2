@@ -63,9 +63,19 @@
       '<div style="flex:1;min-width:200px"><h2>Today\'s goal</h2><p class="mcp-sub" style="margin:0">Submit 3 to 5 video posts a day, all at once. Get ' + S.daily_goal + ' approved to grow your streak. Submitted today: ' + S.today_submitted + '.</p></div></div></div>' +
       '<div class="mcp-card"><h2>' + (nx ? 'Next: Level ' + nx.level + ' · ' + esc(nx.name) : 'You are at the top level') + '</h2><div class="mcp-bar"><i style="width:' + pct + '%"></i></div><p class="mcp-sub" style="margin:0">' + S.approved_total + ' approved posts' + (nx ? ' · ' + left + ' to go' : '') + '</p></div>' +
       '<div class="mcp-card"><h2>Submit a post</h2>' + (S.today_submitted === 0 ? submitForm() : '<p class="mcp-sub">You have submitted today\'s posts. Come back tomorrow.</p>') + '</div>' +
+      '<div class="mcp-card" id="rules"><h2>Programme rules</h2><ul class="mcp-sub" style="margin:0;padding-left:18px;line-height:1.7">' +
+        '<li>Submit <b>3 to 5 posts a day, all at once</b>. 1 or 2 posts are not accepted.</li>' +
+        '<li>Only <b>video</b> posts are approved. Photos, screenshots and still-image slideshows are rejected.</li>' +
+        '<li>Each caption needs <b>at least two hashtags</b>, including <b>#melotutor</b> and <b>#mcp</b>.</li>' +
+        '<li>Copy the link to each post and paste it in the form. We open every link and check it.</li>' +
+        '<li>Posts must be at least 24 hours old when you submit them, and the link must be public.</li>' +
+        '<li>Your own original content only, no false claims about earnings, and no reused videos.</li>' +
+        '<li>Path A: your face stays off camera. Path B: your face and the platform are both visible, with no AI.</li></ul>' +
+        '<p class="mcp-sub" style="margin:10px 0 0"><a href="mcp-guides">Read the full guide</a></p></div>' +
       '<div class="mcp-card"><h2>Your posts</h2><div id="hist">Loading…</div></div>' +
       '<div class="mcp-note">The Referral Programme is switched off for your account because you are in the Creator Programme. <a href="merge-programmes">See what is coming next</a>.</div>';
     if (S.today_submitted === 0) wireForm(); history();
+    if (location.hash === '#rules') { var rr = document.getElementById('rules'); if (rr) rr.scrollIntoView(); }
   }
 
   function submitForm() {
