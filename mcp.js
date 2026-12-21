@@ -19,8 +19,8 @@
     view.innerHTML = head('Earn by making content about <em>MeloTutor</em>') +
       '<div class="mcp-note">This is completely optional. Your tutoring, tasks and certificate work exactly the same whether you join or not.</div>' +
       '<div class="mcp-card"><h2>Choose your path</h2><div class="mcp-grid">' +
-      '<button class="mcp-path" data-p="A" aria-pressed="false" ' + (a ? '' : 'disabled') + '><b>Path A · Faceless</b><span class="mcp-rate">from ' + usd(rate('A', 1)) + ' <small>per approved post</small></span><small>Screen recordings, slideshows, edits and memes. Your face is not needed.</small></button>' +
-      '<button class="mcp-path" data-p="B" aria-pressed="false" ' + (b ? '' : 'disabled') + '><b>Path B · Face to camera</b><span class="mcp-rate">from ' + usd(rate('B', 1)) + ' <small>per approved post</small></span><small>You and the MeloTutor platform both on screen. No AI at all. Higher pay.</small></button>' +
+      '<button class="mcp-path" data-p="A" aria-pressed="false" ' + (a ? '' : 'disabled') + '><b>Path A · Faceless</b><span class="mcp-rate">KSh 35 <small>per approved post</small></span><small>Screen recordings, slideshows, edits and memes. Your face is not needed.</small></button>' +
+      '<button class="mcp-path" data-p="B" aria-pressed="false" ' + (b ? '' : 'disabled') + '><b>Path B · Face to camera</b><span class="mcp-rate">KSh 35 <small>per approved post</small></span><small>You and the MeloTutor platform both on screen. No AI at all.</small></button>' +
       '</div><p class="mcp-sub" style="margin-top:12px">Your path cannot be changed after you join.</p>' +
       '<div style="margin-top:12px"><button class="mcp-btn" id="goTerms" disabled>Read the terms and join</button></div></div>' +
       '<div class="mcp-card"><h2>Pay per approved post</h2>' + ratesTable() + '<p class="mcp-sub" style="margin-top:10px">Up to 5 paid posts a day. Reach 3 a day to build your streak.</p></div>';
@@ -57,7 +57,7 @@
     view.innerHTML = head('Creator <em>dashboard</em>') +
       '<div class="mcp-stats"><div class="mcp-stat"><div class="l">Path</div><div class="v">' + (S.path === 'A' ? 'A · Faceless' : 'B · Face') + '</div></div>' +
       '<div class="mcp-stat"><div class="l">Level</div><div class="v">' + S.level + ' · ' + esc(lvl.name) + '</div></div>' +
-      '<div class="mcp-stat"><div class="l">Pay per post</div><div class="v">' + usd(rate(S.path, S.level)) + '</div></div>' +
+      '<div class="mcp-stat"><div class="l">Pay per post</div><div class="v">KSh 35</div></div>' +
       '<div class="mcp-stat"><div class="l">Streak</div><div class="v">' + S.streak + ' day' + (S.streak === 1 ? '' : 's') + '</div></div></div>' +
       '<div class="mcp-card"><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">' + ring(goalPct, S.today_approved + '/' + S.daily_goal) +
       '<div style="flex:1;min-width:200px"><h2>Today\'s goal</h2><p class="mcp-sub" style="margin:0">Submit 3 to 5 video posts a day, all at once. Get ' + S.daily_goal + ' approved to grow your streak. Submitted today: ' + S.today_submitted + '.</p></div></div></div>' +
@@ -68,9 +68,11 @@
         '<li><b>Submit 3 to 5 posts at once, once a day.</b> Never 1 or 2. Paste the link to each post in the form.</li>' +
         '<li><b>Videos only.</b> Photos, screenshots and slideshows of still images are rejected.</li>' +
         '<li><b>Hashtags:</b> every caption needs at least two hashtags, and they must include <b>#melotutor</b> and <b>#mcp</b>.</li>' +
+        '<li><b>Say it in the video.</b> In the video, clearly say that the post is for the MeloTutor Creator Programme (MCP), as well as promoting MeloTutor.</li>' +
         '<li><b>Public links that work.</b> Private, deleted or broken links are rejected.</li>' +
         '<li><b>Original content only.</b> No reused or copied videos, and the same video cannot be submitted twice.</li>' +
         '<li><b>Honest content.</b> No false claims about earnings or about MeloTutor.</li>' +
+        '<li><b>How you get paid:</b> each approved post is worth KSh 35. Your task earnings stay in your balance, and what you earn from posts unlocks the same amount of it for withdrawal.</li>' +
         '<li><b>Path A:</b> your face stays off camera. <b>Path B:</b> your face and the platform are both visible, with no AI.</li></ol>' +
         '<p class="mcp-sub" style="margin:10px 0 0">We open and check every link by hand. <a href="mcp-guides">Read the full guide</a></p></div>' +
       '<div class="mcp-card"><h2>Your posts</h2><div id="hist">Loading…</div></div>' +
@@ -110,7 +112,7 @@
     sb.from('mcp_posts').select('id,platform,post_url,status,reject_reason,submitted_at,rate_usd').order('submitted_at', { ascending: false }).limit(30).then(function (r) {
       var rows = r.data || [], el = $('hist'); if (!el) return;
       el.innerHTML = rows.length ? rows.map(function (p) {
-        var lab = p.status === 'pending' ? 'Pending review' : p.status === 'approved' ? 'Approved · ' + usd(p.rate_usd) : 'Rejected';
+        var lab = p.status === 'pending' ? 'Pending review' : p.status === 'approved' ? 'Approved · KSh 35' : 'Rejected';
         return '<div class="mcp-post"><div><b>' + esc(p.platform) + '</b><div class="mcp-sub" style="margin:2px 0 0;font-size:13px">' + new Date(p.submitted_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</div>' +
           (p.status === 'rejected' && p.reject_reason ? '<div class="mcp-reason">Reason: ' + esc(p.reject_reason) + '</div>' : '') + '</div><span class="mcp-pill ' + p.status + '">' + lab + '</span></div>';
       }).join('') : '<p class="mcp-sub">No posts yet. Your first one will show here.</p>';

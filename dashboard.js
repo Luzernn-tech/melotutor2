@@ -33,6 +33,7 @@
   let D = { myRes: [], earnings: [], sessions: [], withdrawals: [], requests: [], certs: [], app: null, tasks: [], subs: [], invites: [], refCode: '', accts: [], acctsErr: false, prog: null, notifs: [] };
   let isAdmin = false;
   let balance = 0;
+  function wdLimit() { return (D.wd && typeof D.wd.withdrawable === 'number') ? Math.min(balance, D.wd.withdrawable) : balance; }
   let selAcct = null;      /* the payout account picked for a withdrawal */
   let acctPanel = null;    /* {id, mode:'rm'|'pw'} while a remove / change-password box is open */
   let sessFilter = 'all';
@@ -224,7 +225,7 @@
   function sum(list, fn) { return list.reduce(function (t, x) { return t + (fn(x) ? Number(x.amount_kes) || 0 : 0); }, 0); }
 
   function computeBalance() {
-    const cleared = sum(D.earnings, function (e) { return e.status === 'available'; });
+    const cleared = sum(D.earnings, function (e) { return e.status === 'available' && e.note !== 'Creator post' && e.note !== 'Invite reward'; });
     const out = sum(D.withdrawals, function (w) { return w.status === 'processing' || w.status === 'paid'; });
     balance = Math.max(0, cleared - out);
   }
@@ -764,7 +765,7 @@
   document.querySelector('.quick').addEventListener('click', function (e) {
     const b = e.target.closest('button[data-q]');
     if (!b) return;
-    const v = b.dataset.q === 'all' ? balance : Math.min(Number(b.dataset.q), balance);
+    const lim = wdLimit(); const v = b.dataset.q === 'all' ? lim : Math.min(Number(b.dataset.q), lim);
     $('wdAmount').value = v ? (v / 130).toFixed(2) : '';
   });
 
@@ -947,12 +948,13 @@
     msg('');
     const usdIn = parseFloat($('wdAmount').value.replace(/[^\d.]/g, ''));
     let amount = Math.round(usdIn * 130);
-    if (Math.abs(amount - balance) <= 1) amount = balance;
+    if (Math.abs(amount - wdLimit()) <= 1) amount = wdLimit();
     const pass = $('wdPass').value;
 
     if (!selAcct) return msg('Pick or add a payout account first.', 'err');
     if (!amount || amount < CONFIG.minWithdrawal) return msg('Minimum withdrawal is ' + kes(CONFIG.minWithdrawal) + '.', 'err');
     if (amount > balance) return msg('That is more than your available balance of ' + kes(balance) + '.', 'err');
+    if (amount > wdLimit()) return msg('You can withdraw up to ' + kes(wdLimit()) + ' right now. The rest unlocks as you progress in your programme.', 'err');
     if (!pass) return msg('Enter the password for this payout account.', 'err');
 
     const btn = $('wdBtn');
