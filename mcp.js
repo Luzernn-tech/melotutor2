@@ -63,15 +63,16 @@
       '<div style="flex:1;min-width:200px"><h2>Today\'s goal</h2><p class="mcp-sub" style="margin:0">Submit 3 to 5 video posts a day, all at once. Get ' + S.daily_goal + ' approved to grow your streak. Submitted today: ' + S.today_submitted + '.</p></div></div></div>' +
       '<div class="mcp-card"><h2>' + (nx ? 'Next: Level ' + nx.level + ' · ' + esc(nx.name) : 'You are at the top level') + '</h2><div class="mcp-bar"><i style="width:' + pct + '%"></i></div><p class="mcp-sub" style="margin:0">' + S.approved_total + ' approved posts' + (nx ? ' · ' + left + ' to go' : '') + '</p></div>' +
       '<div class="mcp-card"><h2>Submit a post</h2>' + (S.today_submitted === 0 ? submitForm() : '<p class="mcp-sub">You have submitted today\'s posts. Come back tomorrow.</p>') + '</div>' +
-      '<div class="mcp-card" id="rules"><h2>Programme rules</h2><ul class="mcp-sub" style="margin:0;padding-left:18px;line-height:1.7">' +
-        '<li>Submit <b>3 to 5 posts a day, all at once</b>. 1 or 2 posts are not accepted.</li>' +
-        '<li>Only <b>video</b> posts are approved. Photos, screenshots and still-image slideshows are rejected.</li>' +
-        '<li>Each caption needs <b>at least two hashtags</b>, including <b>#melotutor</b> and <b>#mcp</b>.</li>' +
-        '<li>Copy the link to each post and paste it in the form. We open every link and check it.</li>' +
-        '<li>Posts must be at least 24 hours old when you submit them, and the link must be public.</li>' +
-        '<li>Your own original content only, no false claims about earnings, and no reused videos.</li>' +
-        '<li>Path A: your face stays off camera. Path B: your face and the platform are both visible, with no AI.</li></ul>' +
-        '<p class="mcp-sub" style="margin:10px 0 0"><a href="mcp-guides">Read the full guide</a></p></div>' +
+      '<div class="mcp-card" id="rules"><h2>Programme rules</h2><p class="mcp-sub" style="margin:0 0 8px"><b>Breaking any rule below means your posts are rejected and not paid.</b> Repeated or serious breaches can remove you from the programme.</p><ol class="mcp-sub" style="margin:0;padding-left:20px;line-height:1.75">' +
+        '<li><b>Post first, submit later.</b> Submit your posts only <b>24 hours or more after they went live</b>. A post made on Monday at 10:00 can be submitted from Tuesday at 10:00.</li>' +
+        '<li><b>Submit 3 to 5 posts at once, once a day.</b> Never 1 or 2. Paste the link to each post in the form.</li>' +
+        '<li><b>Videos only.</b> Photos, screenshots and slideshows of still images are rejected.</li>' +
+        '<li><b>Hashtags:</b> every caption needs at least two hashtags, and they must include <b>#melotutor</b> and <b>#mcp</b>.</li>' +
+        '<li><b>Public links that work.</b> Private, deleted or broken links are rejected.</li>' +
+        '<li><b>Original content only.</b> No reused or copied videos, and the same video cannot be submitted twice.</li>' +
+        '<li><b>Honest content.</b> No false claims about earnings or about MeloTutor.</li>' +
+        '<li><b>Path A:</b> your face stays off camera. <b>Path B:</b> your face and the platform are both visible, with no AI.</li></ol>' +
+        '<p class="mcp-sub" style="margin:10px 0 0">We open and check every link by hand. <a href="mcp-guides">Read the full guide</a></p></div>' +
       '<div class="mcp-card"><h2>Your posts</h2><div id="hist">Loading…</div></div>' +
       '<div class="mcp-note">The Referral Programme is switched off for your account because you are in the Creator Programme. <a href="merge-programmes">See what is coming next</a>.</div>';
     if (S.today_submitted === 0) wireForm(); history();
@@ -79,10 +80,10 @@
   }
 
   function submitForm() {
-    return '<form class="mcp-form" id="pf" novalidate><p class="mcp-sub" style="margin:0 0 6px">Paste the links to <b>3 to 5 video posts</b> and send them together. Submitting 1 or 2 is not accepted.</p>' +
+    return '<form class="mcp-form" id="pf" novalidate><p class="mcp-sub" style="margin:0 0 6px">Post your videos first. Then, <b>24 or more hours later</b>, paste the links to <b>3 to 5 video posts</b> and send them together. Submitting 1 or 2 is not accepted.</p>' +
       '<label>Platform<select id="pfPlat">' + PLAT.map(function (p) { return '<option>' + p + '</option>'; }).join('') + '</select></label>' +
       [1, 2, 3, 4, 5].map(function (i) { return '<label>Post link ' + i + (i > 3 ? ' (optional)' : '') + '<input class="pfUrl" type="url" inputmode="url" placeholder="https://"></label>'; }).join('') +
-      '<label class="agree"><input type="checkbox" id="pfOk"> All of these are <b>videos</b> (not photos or screenshots), each caption has at least two hashtags including <b>#melotutor</b> and <b>#mcp</b>, and each was posted at least 24 hours ago</label>' +
+      '<label class="agree"><input type="checkbox" id="pfOk"> All of these are <b>videos</b> (not photos or screenshots), each caption has at least two hashtags including <b>#melotutor</b> and <b>#mcp</b>, and each was posted 24 or more hours ago. I understand that posts breaking the rules are rejected and not paid</label>' +
       '<label>Short note (optional)<textarea id="pfNote" maxlength="300" rows="2"></textarea></label>' +
       '<div class="mcp-msg" id="pfMsg" role="alert"></div><div><button class="mcp-btn" id="pfGo" type="submit">Submit posts for review</button></div></form>';
   }
