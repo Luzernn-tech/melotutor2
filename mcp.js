@@ -60,58 +60,38 @@
       '<div class="mcp-stat"><div class="l">Pay per post</div><div class="v">' + usd(rate(S.path, S.level)) + '</div></div>' +
       '<div class="mcp-stat"><div class="l">Streak</div><div class="v">' + S.streak + ' day' + (S.streak === 1 ? '' : 's') + '</div></div></div>' +
       '<div class="mcp-card"><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">' + ring(goalPct, S.today_approved + '/' + S.daily_goal) +
-      '<div style="flex:1;min-width:200px"><h2>Today\'s goal</h2><p class="mcp-sub" style="margin:0">Get ' + S.daily_goal + ' posts approved today to grow your streak. You have submitted ' + S.today_submitted + ' of ' + S.daily_cap + ' allowed today.</p></div></div></div>' +
+      '<div style="flex:1;min-width:200px"><h2>Today\'s goal</h2><p class="mcp-sub" style="margin:0">Submit 3 to 5 video posts a day, all at once. Get ' + S.daily_goal + ' approved to grow your streak. Submitted today: ' + S.today_submitted + '.</p></div></div></div>' +
       '<div class="mcp-card"><h2>' + (nx ? 'Next: Level ' + nx.level + ' · ' + esc(nx.name) : 'You are at the top level') + '</h2><div class="mcp-bar"><i style="width:' + pct + '%"></i></div><p class="mcp-sub" style="margin:0">' + S.approved_total + ' approved posts' + (nx ? ' · ' + left + ' to go' : '') + '</p></div>' +
-      '<div class="mcp-card"><h2>Submit a post</h2>' + (capLeft ? submitForm() : '<p class="mcp-sub">You have reached today\'s limit of ' + S.daily_cap + ' posts. Come back tomorrow.</p>') + '</div>' +
+      '<div class="mcp-card"><h2>Submit a post</h2>' + (S.today_submitted === 0 ? submitForm() : '<p class="mcp-sub">You have submitted today\'s posts. Come back tomorrow.</p>') + '</div>' +
       '<div class="mcp-card"><h2>Your posts</h2><div id="hist">Loading…</div></div>' +
       '<div class="mcp-note">The Referral Programme is switched off for your account because you are in the Creator Programme. <a href="merge-programmes">See what is coming next</a>.</div>';
-    if (capLeft) wireForm(); history();
+    if (S.today_submitted === 0) wireForm(); history();
   }
 
   function submitForm() {
-    return '<form class="mcp-form" id="pf" novalidate><label>Platform<select id="pfPlat">' + PLAT.map(function (p) { return '<option>' + p + '</option>'; }).join('') + '</select></label>' +
-      '<label>Link to your post<input id="pfUrl" type="url" inputmode="url" placeholder="https://"></label>' +
-      '<label>Screenshot 1: the post page<input id="pfFile" type="file" accept="image/png,image/jpeg,image/webp"></label>' +
-      '<label>Screenshot 2: the hashtags in your caption<input id="pfFile2" type="file" accept="image/png,image/jpeg,image/webp"></label>' +
-      '<label>Date you posted<input id="pfDate" type="date"></label>' +
-      '<label class="agree"><input type="checkbox" id="pfTags"> My post includes <b>#melotutor</b> and <b>#mcp</b> (required, posts without both are rejected)</label>' +
-      '<label class="agree"><input type="checkbox" id="pf24"> I took both screenshots at least 24 hours after posting</label>' +
+    return '<form class="mcp-form" id="pf" novalidate><p class="mcp-sub" style="margin:0 0 6px">Paste the links to <b>3 to 5 video posts</b> and send them together. Submitting 1 or 2 is not accepted.</p>' +
+      '<label>Platform<select id="pfPlat">' + PLAT.map(function (p) { return '<option>' + p + '</option>'; }).join('') + '</select></label>' +
+      [1, 2, 3, 4, 5].map(function (i) { return '<label>Post link ' + i + (i > 3 ? ' (optional)' : '') + '<input class="pfUrl" type="url" inputmode="url" placeholder="https://"></label>'; }).join('') +
+      '<label class="agree"><input type="checkbox" id="pfOk"> All of these are <b>videos</b> (not photos or screenshots), each caption has at least two hashtags including <b>#melotutor</b> and <b>#mcp</b>, and each was posted at least 24 hours ago</label>' +
       '<label>Short note (optional)<textarea id="pfNote" maxlength="300" rows="2"></textarea></label>' +
-      '<div class="mcp-msg" id="pfMsg" role="alert"></div><div><button class="mcp-btn" id="pfGo" type="submit">Submit for review</button></div></form>';
+      '<div class="mcp-msg" id="pfMsg" role="alert"></div><div><button class="mcp-btn" id="pfGo" type="submit">Submit posts for review</button></div></form>';
   }
   function say(t, c) { var m = $('pfMsg'); if (m) { m.textContent = t; m.className = 'mcp-msg ' + (c || ''); } }
   function sha256(buf) { return crypto.subtle.digest('SHA-256', buf).then(function (d) { return Array.prototype.map.call(new Uint8Array(d), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }); }
 
   function wireForm() {
-    (function () { var d = new Date(Date.now() - 864e5); $('pfDate').max = d.toISOString().slice(0, 10); })();
     $('pf').onsubmit = function (e) {
-      e.preventDefault(); var f = $('pfFile').files[0], f2 = $('pfFile2').files[0], url = $('pfUrl').value.trim(), dt = $('pfDate').value;
-      if (!/^https?:\/\/\S{4,}$/i.test(url)) return say('Enter the full link to your post.', 'err');
-      if (!f || !f2) return say('Add both screenshots: the post page and the hashtags.', 'err');
-      if (!dt) return say('Enter the date you posted.', 'err');
-      if (!$('pfTags').checked) return say('Add #melotutor and #mcp to your post, then tick the box.', 'err');
-      if (!$('pf24').checked) return say('Screenshots must be taken at least 24 hours after posting.', 'err');
-      var bad = [f, f2].some(function (x) { return !/^image\/(png|jpeg|webp)$/.test(x.type) || x.size > 5 * 1024 * 1024; });
-      if (bad) return say('Use PNG, JPG or WebP images under 5 MB.', 'err');
-      $('pfGo').disabled = true; say('Uploading…');
-      var uid;
-      function up1(file) {
-        return file.arrayBuffer().then(sha256).then(function (hash) {
-          var ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg', p = uid + '/' + hash.slice(0, 24) + '.' + ext;
-          return sb.storage.from('mcp-proofs').upload(p, file, { contentType: file.type, upsert: false }).then(function (up) {
-            if (up.error && !/exist|duplicate/i.test(up.error.message)) throw up.error;
-            return { p: p, hash: hash };
-          });
-        });
-      }
-      sb.auth.getSession().then(function (s) { uid = s.data.session.user.id; return Promise.all([up1(f), up1(f2)]); })
-        .then(function (u) {
-          return sb.rpc('mcp_submit_post', { p_platform: $('pfPlat').value, p_url: url, p_note: $('pfNote').value.trim(), p_shot: u[0].p, p_hash: u[0].hash, p_shot2: u[1].p, p_hash2: u[1].hash, p_posted_on: dt });
-        }).then(function (r) {
-          $('pfGo').disabled = false;
-          if (r.error) return say(r.error.message, 'err');
-          say('Submitted. We will review it soon.', 'ok'); load();
-        }).catch(function (err) { $('pfGo').disabled = false; say((err && err.message) || 'Could not submit. Try again.', 'err'); });
+      e.preventDefault();
+      var urls = Array.prototype.map.call(document.querySelectorAll('.pfUrl'), function (i) { return i.value.trim(); }).filter(Boolean);
+      if (urls.length < 3) return say('Submit at least 3 posts at a time. 1 or 2 are not accepted.', 'err');
+      if (urls.some(function (u) { return !/^https?:\/\/\S{8,}$/i.test(u); })) return say('Each link must be the full post link, starting with https://', 'err');
+      if (!$('pfOk').checked) return say('Tick the box to confirm your posts are videos with the required hashtags, posted 24+ hours ago.', 'err');
+      $('pfGo').disabled = true; say('Sending…');
+      sb.rpc('mcp_submit_batch', { p_platform: $('pfPlat').value, p_urls: urls, p_note: $('pfNote').value.trim() }).then(function (r) {
+        $('pfGo').disabled = false;
+        if (r.error) return say(r.error.message, 'err');
+        say('Submitted. We will review your posts soon.', 'ok'); load();
+      }).catch(function (err) { $('pfGo').disabled = false; say((err && err.message) || 'Could not submit. Try again.', 'err'); });
     };
   }
 

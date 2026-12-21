@@ -62,6 +62,7 @@
       setBadge('approvals', (qs.certificates_pending || 0) + (qs.applications_pending || 0) + (qs.reservations_pending || 0));
       setBadge('money', qs.withdrawals_processing || 0); setBadge('tasks', qs.submissions_pending || 0);
       setBadge('sessions', (STATS.sessions || {}).overdue || 0);
+      sb.rpc('admin_mcp_pending').then(function (m) { if (m && m.data) { setBadge('mcp', m.data.posts || 0); var el = $('#cnt-mcp'); if (el) el.title = (m.data.posts || 0) + ' posts from ' + (m.data.creators || 0) + ' creators waiting'; } });
       return STATS;
     });
   }
@@ -375,7 +376,7 @@
 
   /* ---------- CREATOR PROGRAMME: review queue ---------- */
   var MC = { tab: 'pending' };
-  var REASONS = ['Missing #melotutor and #mcp hashtags', 'Face not visible', 'Melotutor platform not shown', 'AI usage detected in Path B', 'Unclear/cropped screenshot', 'Duplicate post', 'Low quality / off-topic'];
+  var REASONS = ['Not a video (photo or screenshot post)', 'Missing #melotutor and #mcp hashtags', 'Fewer than two hashtags', 'Post link not working or private', 'Face not visible', 'Melotutor platform not shown', 'AI usage detected in Path B', 'Unclear/cropped screenshot', 'Duplicate post', 'Low quality / off-topic'];
   function vMcp(alive) {
     var pend = MC.tab === 'pending';
     return q(sb.from('mcp_posts').select('*').order('submitted_at', { ascending: pend }).limit(300)).then(function (all) {
@@ -391,8 +392,8 @@
           return '<div class="card p mc-user"><div class="card-head">' + userCell(pm[uid], uid) + '<div class="chips"><span class="chip">Path ' + esc(m.mcp_path || ps[0].path) + '</span><span class="chip">Level ' + esc(m.mcp_level || 1) + '</span><span class="chip">' + ps.length + ' post' + (ps.length === 1 ? '' : 's') + '</span></div>' +
             (np > 1 ? '<button class="btn btn-primary" data-act="all" data-u="' + esc(uid) + '">Approve all pending (' + np + ')</button>' : '') + '</div><div class="mc-posts">' +
             ps.map(function (p) {
-              return '<div class="mc-post"><a href="' + esc(urls[p.screenshot_path] || '#') + '" target="_blank" rel="noopener" class="mc-shot">' + (urls[p.screenshot_path] ? '<img src="' + esc(urls[p.screenshot_path]) + '" alt="Proof screenshot" loading="lazy">' : '<span>No preview</span>') + '</a>' +
-                (p.screenshot2_path && urls[p.screenshot2_path] ? '<a href="' + esc(urls[p.screenshot2_path]) + '" target="_blank" rel="noopener" class="mc-shot"><img src="' + esc(urls[p.screenshot2_path]) + '" alt="Hashtag screenshot" loading="lazy"></a>' : '') + '<div class="mc-info"><b>' + esc(p.platform) + '</b>' + (p.posted_on ? ' <span class="chip">Posted ' + esc(p.posted_on) + '</span>' : '') + ' <span class="chip">Path ' + esc(p.path) + '</span><div class="sub">' + esc(U.dt(p.submitted_at)) + '</div><a href="' + esc(p.post_url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.post_url.length > 60 ? p.post_url.slice(0, 60) + '…' : p.post_url) + '</a>' + (p.note ? '<div class="sub">' + esc(p.note) + '</div>' : '') +
+              return '<div class="mc-post"><a class="btn btn-primary" href="' + esc(p.post_url) + '" target="_blank" rel="noopener noreferrer" style="align-self:flex-start">Open post ↗</a>' + (p.screenshot_path ? '<a href="' + esc(urls[p.screenshot_path] || '#') + '" target="_blank" rel="noopener" class="mc-shot">' + (urls[p.screenshot_path] ? '<img src="' + esc(urls[p.screenshot_path]) + '" alt="Proof screenshot" loading="lazy">' : '<span>No preview</span>') + '</a>' +
+                (p.screenshot2_path && urls[p.screenshot2_path] ? '<a href="' + esc(urls[p.screenshot2_path]) + '" target="_blank" rel="noopener" class="mc-shot"><img src="' + esc(urls[p.screenshot2_path]) + '" alt="Hashtag screenshot" loading="lazy"></a>' : '') : '') + '<div class="mc-info"><b>' + esc(p.platform) + '</b>' + (p.posted_on ? ' <span class="chip">Posted ' + esc(p.posted_on) + '</span>' : '') + ' <span class="chip">Path ' + esc(p.path) + '</span><div class="sub">' + esc(U.dt(p.submitted_at)) + '</div><a href="' + esc(p.post_url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.post_url.length > 60 ? p.post_url.slice(0, 60) + '…' : p.post_url) + '</a>' + (p.note ? '<div class="sub">' + esc(p.note) + '</div>' : '') +
                 (p.status !== 'pending' ? '<div class="sub">' + esc(p.status) + (p.reject_reason ? ': ' + esc(p.reject_reason) : '') + '</div>' : '') + '</div>' +
                 (p.status === 'pending' ? '<div class="mc-act"><button class="btn btn-primary" data-act="ok" data-id="' + esc(p.id) + '">Approve</button><button class="btn no" data-act="no" data-id="' + esc(p.id) + '">Reject</button></div>' : '') + '</div>';
             }).join('') + '</div></div>';
