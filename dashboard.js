@@ -225,7 +225,10 @@
   function sum(list, fn) { return list.reduce(function (t, x) { return t + (fn(x) ? Number(x.amount_kes) || 0 : 0); }, 0); }
 
   function computeBalance() {
-    const cleared = sum(D.earnings, function (e) { return e.status === 'available' && e.note !== 'Creator post' && e.note !== 'Invite reward'; });
+    const isPath = function (e) { return e.note === 'Creator post' || e.note === 'Invite reward'; };
+    const tasksEarned = sum(D.earnings, function (e) { return e.status === 'available' && !isPath(e); });
+    const pathEarned = sum(D.earnings, function (e) { return e.status === 'available' && isPath(e); });
+    const cleared = Math.max(tasksEarned, pathEarned);
     const out = sum(D.withdrawals, function (w) { return w.status === 'processing' || w.status === 'paid'; });
     balance = Math.max(0, cleared - out);
   }

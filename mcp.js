@@ -72,7 +72,7 @@
         '<li><b>Public links that work.</b> Private, deleted or broken links are rejected.</li>' +
         '<li><b>Original content only.</b> No reused or copied videos, and the same video cannot be submitted twice.</li>' +
         '<li><b>Honest content.</b> No false claims about earnings or about MeloTutor.</li>' +
-        '<li><b>How you get paid:</b> each approved post is worth KSh 35. Your task earnings stay in your balance, and what you earn from posts unlocks the same amount of it for withdrawal.</li>' +
+        '<li><b>How you get paid:</b> each approved post is worth KSh 35. What you earn from posts fills your balance: it unlocks the same amount of your task earnings for withdrawal, and if you have no task earnings yet it shows in your balance directly.</li>' +
         '<li><b>Path A:</b> your face stays off camera. <b>Path B:</b> your face and the platform are both visible, with no AI.</li></ol>' +
         '<p class="mcp-sub" style="margin:10px 0 0">We open and check every link by hand. <a href="mcp-guides">Read the full guide</a></p></div>' +
       '<div class="mcp-card"><h2>Your posts</h2><div id="hist">Loading…</div></div>' +
