@@ -22,10 +22,10 @@
 
   const sb = window.sb;
   const $ = (id) => document.getElementById(id);
-  const VIEWS = ['overview', 'requests', 'tasks', 'sessions', 'earnings', 'progress', 'invite', 'activity', 'certificate', 'profile'];
+  const VIEWS = ['overview', 'requests', 'tasks', 'sessions', 'earnings', 'progress', 'invite', 'activity', 'certificate', 'community', 'profile'];
   const TITLES = {
     overview: 'Overview', requests: 'Learner requests', tasks: 'Tasks', progress: 'Your progress', invite: 'Invite friends', sessions: 'Sessions',
-    earnings: 'Earnings & withdrawals', activity: 'Activity', certificate: 'Certificate', profile: 'Profile'
+    earnings: 'Earnings & withdrawals', activity: 'Activity', certificate: 'Certificate', community: 'Community', profile: 'Profile'
   };
 
   let user = null;
@@ -680,10 +680,20 @@
   }
 
   /* ---------- routing ---------- */
+  function loadCommunity() {
+    sb.from('site_settings').select('value').eq('key', 'community_url').maybeSingle().then(function (r) {
+      const u = r && r.data && r.data.value;
+      const ok = /^https:\/\/chat\.whatsapp\.com\//i.test(u || '');
+      $('commJoin').hidden = !ok; $('commNone').hidden = ok;
+      if (ok) $('commJoin').href = u;
+    }).catch(function () { $('commNone').hidden = false; });
+  }
+
   function route() {
     let v = (location.hash || '#overview').slice(1);
     if (VIEWS.indexOf(v) === -1) v = 'overview';
     VIEWS.forEach(function (n) { $('v-' + n).hidden = n !== v; });
+    if (v === 'community') loadCommunity();
     document.querySelectorAll('#nav a').forEach(function (a) { a.classList.toggle('active', a.dataset.view === v); });
     /* keep the active tab in view on the phone's bottom bar */
     try {
