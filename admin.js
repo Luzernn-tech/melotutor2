@@ -365,10 +365,19 @@
   function vReferrals(alive) {
     return sb.rpc('admin_referral_overview').then(function (r) {
       if (!alive()) return; if (r.error) return render('<div class="card p"><div class="empty">' + esc(r.error.message) + '</div></div>');
-      var d = r.data, rows = Array.isArray(d) ? d : (d && (d.rows || d.referrals || d.recent)) || [], sum = Array.isArray(d) ? null : d;
-      var kv = sum ? Object.keys(sum).filter(function (k) { return typeof sum[k] !== 'object'; }) : [];
-      render((kv.length ? '<div class="kpis">' + kv.map(function (k) { return '<div class="card kpi"><div class="k">' + esc(k.replace(/_/g, ' ')) + '</div><div class="v">' + U.n(sum[k]) + '</div></div>'; }).join('') + '</div>' : '') +
-        '<div class="card p"><h2>Referrals</h2><p class="sub">Void a referral to cancel its reward</p>' + (rows.length ? table(Object.keys(rows[0]).filter(function (k) { return typeof rows[0][k] !== 'object'; }).slice(0, 7).concat(['']), rows.slice(0, 200).map(function (x) { var ks = Object.keys(rows[0]).filter(function (k) { return typeof rows[0][k] !== 'object'; }).slice(0, 7); return '<tr>' + ks.map(function (k) { return '<td>' + (k === 'status' ? U.tag(x[k]) : /_at$/.test(k) ? U.dt(x[k]) : esc(x[k])) + '</td>'; }).join('') + '<td>' + (x.id && x.status !== 'void' ? '<button class="btn no sm" data-act="void" data-id="' + x.id + '">Void</button>' : '') + '</td></tr>'; }), '') : '<div class="empty">No referral rows returned</div>') + '</div>');
+      var d = r.data || {}, t = d.totals || {}, rows = d.rows || [], top = d.top || [];
+      function kpi(k, v) { return '<div class="card kpi"><div class="k">' + k + '</div><div class="v">' + v + '</div></div>'; }
+      var state = function (x) {
+        if (x.status === 'void') return 'Voided';
+        if (x.status === 'rewarded') return 'Rewarded';
+        return x.referred_paid ? 'Paid, reward pending' : 'Joined, not certified yet';
+      };
+      render('<div class="kpis">' + kpi('Joined, waiting', U.n(t.joined)) + kpi('Rewarded', U.n(t.rewarded)) + kpi('Voided', U.n(t.void)) + kpi('Paid out', U.kes(t.paid_kes)) + kpi('Possible rewards', U.kes(t.pending_kes)) + '</div>' +
+        '<div class="card p"><h2>Referrals</h2><p class="sub">A reward is paid when the invited person gets certified. Only a waiting referral can be voided.</p>' +
+        (rows.length ? table(['Invited by', 'Friend', 'Status', 'Reward', 'Invited', 'Rewarded', ''], rows.map(function (x) {
+          return '<tr><td>' + esc(x.referrer || '-') + (x.referrer_in_mcp ? ' <span class="muted">(MCP)</span>' : '') + '</td><td>' + esc(x.referred || '-') + '</td><td>' + esc(state(x)) + '</td><td>' + U.kes(x.reward_kes) + '</td><td>' + U.dt(x.created_at) + '</td><td>' + (x.rewarded_at ? U.dt(x.rewarded_at) : '-') + '</td><td>' + (x.id && x.status === 'joined' ? '<button class="btn no sm" data-act="void" data-id="' + x.id + '">Void</button>' : '') + '</td></tr>';
+        }), '') : '<div class="empty">No referrals yet</div>') + '</div>' +
+        (top.length ? '<div class="card p"><h2>Top inviters</h2>' + table(['Username', 'Invited', 'Rewarded'], top.map(function (x) { return '<tr><td>' + esc(x.username || x.full_name || '-') + '</td><td>' + U.n(x.invited) + '</td><td>' + U.n(x.rewarded) + '</td></tr>'; }), '') + '</div>' : ''));
       wireActions(main, function (a, dd) { U.confirm('Void this referral?', 'The reward is cancelled.', 'Void', true).then(function (y) { if (y) rpc('admin_void_referral', { p_id: dd.id }, 'Voided').then(load); }); });
     });
   }

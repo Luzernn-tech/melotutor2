@@ -4,7 +4,8 @@
      went to checkout, and came back without completing payment. */
   var sb = window.sb;
   var KEY = 'mt_nyra', SNOOZE = 'mt_nyra_snooze', SHOWN = 'mt_nyra_n';
-  var SUPPORT = 'petermwasighwaa@gmail.com';
+  var SUPPORT = 'petermwasighwaa@gmail.com', WA = 'https://wa.me/254105961022';
+  function waLink(t) { return WA + '?text=' + encodeURIComponent(t); }
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
   function del(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } }
@@ -112,6 +113,7 @@
       if (s === 'paid') { del(KEY); location.replace('dashboard'); return; }
       if (s === 'confirming') { panel(['Your payment has been received and your certificate is being issued. This page will open your dashboard in a moment.'], null); return; }
       var opts = [{ label: 'Check again', go: paid }];
+      opts.push({ label: 'Chat with us on WhatsApp', href: waLink('Hi MeloTutor, I paid the $1.00 certification but my account is not unlocked. Account email: ' + ((user && user.email) || '')), blank: true, ev: 'nyra_contact' });
       if (user) opts.push({ label: 'Email us with my details', href: mailto('Payment not showing', 'Hi, I paid the $1.00 MeloTutor certification but my account is not unlocked.\nAccount email: ' + (user.email || '') + '\nPayment reference or email used at checkout: '), ev: 'nyra_contact' });
       panel(user
         ? ['I cannot see your payment yet. Confirmation can take a few minutes. Please make sure you paid with the same email as your account: ' + (user.email || '') + '.', 'If it has been more than 15 minutes, email us your payment reference and we will unlock your account.']
@@ -131,6 +133,7 @@
       'You can try again now. If it still fails, email us and we will help you finish.'
     ], [
       { label: 'Try again', cta: true, href: payUrl(), blank: true, ev: 'nyra_retry', after: snooze },
+      { label: 'Chat with us on WhatsApp', href: waLink('Hi MeloTutor, my $1.00 payment did not go through. Account email: ' + ((user && user.email) || '')), blank: true, ev: 'nyra_contact' },
       { label: 'Email us for help', href: mailto('Payment problem', 'Hi, I could not complete the $1.00 MeloTutor payment.\nAccount email: ' + ((user && user.email) || '') + '\nCountry and payment method I tried: '), ev: 'nyra_contact' }
     ], backBtn());
   }
