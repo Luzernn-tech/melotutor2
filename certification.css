@@ -380,3 +380,46 @@ p { margin: 0; }
   color: var(--gold-light);
   font-size: 18px;
 }
+
+/* ---- Pay-first certification page ---- */
+body[data-page="cert"] .px-hero{background:#161616;color:#fff;border-radius:24px;padding:24px 20px 20px;margin-bottom:8px}
+body[data-page="cert"] .px-eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;border:1px solid #444;border-radius:99px;padding:6px 12px;color:#ddd}
+body[data-page="cert"] .px-eyebrow i{width:7px;height:7px;border-radius:50%;background:#f08a4b}
+body[data-page="cert"] .px-title{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(30px,6vw,40px);line-height:1.08;margin:16px 0 10px;color:#fff}
+body[data-page="cert"] .px-title em{color:#f08a4b}
+body[data-page="cert"] .px-lead{color:#cfc8ba;font-size:15px;line-height:1.5;margin:0}
+body[data-page="cert"] .px-price{display:flex;align-items:baseline;gap:10px;margin:18px 0 4px}
+body[data-page="cert"] .px-price .fee{font-size:44px;font-weight:700;letter-spacing:-.02em;color:#fff}
+body[data-page="cert"] .px-price small{color:#cfc8ba;font-size:14px}
+body[data-page="cert"] .px-sel{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#242424;border:1px solid #3a3a3a;border-radius:14px;padding:10px 14px;margin-top:14px;font-size:14px;color:#ddd}
+body[data-page="cert"] .px-sel label{margin:0;color:#ddd}
+body[data-page="cert"] .px-sel select{background:transparent;border:0;color:#fff;font-weight:700;font-size:14px;width:auto;padding:4px;outline:0}
+body[data-page="cert"] .px-sel select option{color:#161616}
+body[data-page="cert"] .px-pay{display:block;width:100%;text-align:center;background:#d9541e;color:#fff;font-weight:700;font-size:17px;padding:17px;border:0;border-radius:16px;margin-top:14px;box-shadow:0 8px 22px rgba(217,84,30,.4);cursor:pointer;font-family:inherit}
+body[data-page="cert"] .px-pay:disabled{opacity:.6}
+body[data-page="cert"] .px-hero .dmsg{color:#f0e6d4}
+body[data-page="cert"] .px-note{margin-top:12px;font-size:13px;color:#cfc8ba}
+body[data-page="cert"] .px-note summary{cursor:pointer}
+body[data-page="cert"] .px-note textarea{width:100%;margin-top:8px;background:#242424;border:1px solid #3a3a3a;border-radius:12px;color:#fff;padding:10px;font-family:inherit}
+body[data-page="cert"] .px-trust{display:flex;gap:8px;align-items:flex-start;margin:14px 0 0;font-size:12.5px;color:#cfc8ba;line-height:1.45}
+body[data-page="cert"] .px-trust b{color:#fff;word-break:break-all}
+body[data-page="cert"] .px-sec{margin-top:26px}
+body[data-page="cert"] .px-sec h2{margin:0 0 12px}
+body[data-page="cert"] .px-card{background:var(--surface,#faf7f0);border:1px solid var(--line,#e2dccd);border-radius:20px;padding:6px 18px}
+body[data-page="cert"] .px-row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line,#e2dccd)}
+body[data-page="cert"] .px-row:last-child{border:0}
+body[data-page="cert"] .px-ic{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(217,84,30,.14);color:#d9541e;display:grid;place-items:center;font-size:18px;font-weight:700}
+body[data-page="cert"] .px-row b,body[data-page="cert"] .px-st b{display:block;font-size:15px;margin-bottom:2px}
+body[data-page="cert"] .px-row p,body[data-page="cert"] .px-st p{margin:0;font-size:13.5px;color:var(--muted,#6b6457);line-height:1.45}
+body[data-page="cert"] .px-st{display:flex;gap:14px;padding:14px 0}
+body[data-page="cert"] .px-st>span{flex:none;width:30px;height:30px;border-radius:50%;background:#161616;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+body[data-page="cert"] .px-small{margin:12px 4px 0;font-size:13px;color:var(--muted,#6b6457);line-height:1.5}
+body[data-page="cert"] .px-faq details{padding:14px 0;border-bottom:1px solid var(--line,#e2dccd)}
+body[data-page="cert"] .px-faq details:last-child{border:0}
+body[data-page="cert"] .px-faq summary{font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;cursor:pointer}
+body[data-page="cert"] .px-faq summary::-webkit-details-marker{display:none}
+body[data-page="cert"] .px-faq summary:after{content:'+';color:#d9541e;font-size:20px;line-height:1}
+body[data-page="cert"] .px-faq details[open] summary:after{content:'\2212'}
+body[data-page="cert"] .px-faq p{font-size:13.5px;color:var(--muted,#6b6457);margin:8px 0 0;line-height:1.5}
+body[data-page="cert"] .px-help{display:flex;align-items:center;gap:12px;background:#e7f4ea;border:1px solid #bfe0c6;border-radius:16px;padding:14px 16px;margin-top:16px;font-size:14px;color:#161616;text-decoration:none}
+body[data-page="cert"] .px-help i{flex:none;width:36px;height:36px;border-radius:50%;background:#25a244;color:#fff;display:grid;place-items:center;font-style:normal}

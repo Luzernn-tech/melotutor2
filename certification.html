@@ -13,11 +13,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="certification.css?v=20261222b">
-<script src="urls.js?v=20261222b"></script>
-<script src="theme.js?v=20261222b"></script>
-<link rel="stylesheet" href="theme.css?v=20261222b">
-<link rel="stylesheet" href="nyra.css?v=20261222b">
+<link rel="stylesheet" href="certification.css?v=20261223a">
+<script src="urls.js?v=20261223a"></script>
+<script src="theme.js?v=20261223a"></script>
+<link rel="stylesheet" href="theme.css?v=20261223a">
+<link rel="stylesheet" href="nyra.css?v=20261223a">
 </head>
 <body data-page="cert">
 
@@ -55,6 +55,70 @@
 
   <!-- MAIN -->
   <main class="main">
+
+    <!-- CERTIFICATES: pay-first hero -->
+    <section id="certificates" class="px-hero">
+      <span class="px-eyebrow"><i></i> One step left</span>
+      <h1 class="px-title">Unlock your <em>tutor dashboard</em></h1>
+      <p class="px-lead">One small payment opens your tasks, sessions and withdrawals. It takes about a minute.</p>
+
+      <!-- hidden: one simple path -->
+      <div hidden>
+        <button id="courseBtn" type="button"></button><div id="courseMsg"></div>
+      </div>
+
+      <div class="px-price"><span class="fee" id="certificateFee">$1.00</span><small>one time &middot; no subscription</small></div>
+
+      <form class="form" id="readyForm" novalidate>
+        <div class="px-sel">
+          <label for="readyCountry">Paying from</label>
+          <select id="readyCountry">
+            <option value="KE">Kenya</option>
+            <option value="TZ">Tanzania</option>
+          </select>
+        </div>
+
+        <button class="px-pay" id="readyBtn" type="submit">Pay <span id="readyFee">$1.00</span> securely</button>
+        <div class="dmsg" id="readyMsg" role="status" aria-live="polite"></div>
+
+        <details class="px-note">
+          <summary>Add a note about your Swahili background (optional)</summary>
+          <textarea id="readyExperience" rows="3" maxlength="1000" placeholder="Native speaker, informal tutoring, helping friends, or conversational practice..."></textarea>
+        </details>
+      </form>
+
+      <p class="px-trust"><span aria-hidden="true">&#128274;</span><span>Checkout is handled by Chariow, our secure payment partner. MeloTutor never sees your card or mobile money details. Use the email <b id="payEmail">you signed up with</b> so your dashboard opens automatically.</span></p>
+    </section>
+
+    <section class="px-sec">
+      <h2>What you unlock</h2>
+      <div class="px-card">
+        <div class="px-row"><div class="px-ic">&#10003;</div><div><b>Up to 4 paid tasks a day</b><p>Short Swahili tasks that build your balance.</p></div></div>
+        <div class="px-row"><div class="px-ic">&#9719;</div><div><b>Tutor sessions from $4 an hour</b><p>Reserve learner requests and teach 1-on-1.</p></div></div>
+        <div class="px-row"><div class="px-ic">&#8599;</div><div><b>Withdraw to mobile money</b><p>Payouts are processed within 24 hours.</p></div></div>
+        <div class="px-row"><div class="px-ic">&#9733;</div><div><b>Your certificate</b><p>Issued instantly and yours to keep.</p></div></div>
+      </div>
+    </section>
+
+    <section class="px-sec">
+      <h2>What happens next</h2>
+      <div class="px-card px-steps">
+        <div class="px-st"><span>1</span><div><b>Pay $1.00</b><p>Checkout opens in a new tab. Approve the prompt on your phone.</p></div></div>
+        <div class="px-st"><span>2</span><div><b>Your dashboard opens</b><p>Your certificate is issued automatically. No waiting for approval.</p></div></div>
+        <div class="px-st"><span>3</span><div><b>Earn and withdraw</b><p>Do daily tasks, then choose Referrals or the Creator Programme to unlock withdrawals.</p></div></div>
+      </div>
+      <p class="px-small">Earnings depend on the work you complete. Withdrawals are unlocked through Referrals or the Creator Programme.</p>
+    </section>
+
+    <section class="px-sec">
+      <h2>Questions</h2>
+      <div class="px-card px-faq">
+        <details><summary>Is the $1.00 safe to pay?</summary><p>Yes. Payment is processed by Chariow. MeloTutor never sees your payment details.</p></details>
+        <details><summary>I paid but my dashboard has not opened</summary><p>Confirmation can take a few minutes. Make sure you used the same email as your account, then message us on WhatsApp.</p></details>
+        <details><summary>Do I pay again later?</summary><p>No. It is a one-time payment and your certificate stays valid.</p></details>
+      </div>
+      <a class="px-help" href="https://wa.me/254105961022?text=Hi%20MeloTutor%2C%20I%20need%20help%20with%20my%20payment." target="_blank" rel="noopener noreferrer"><i>&#9990;</i><span><b>Need help paying?</b><br>Chat with us on WhatsApp</span></a>
+    </section>
 
     <!-- OVERVIEW -->
     <section id="overview" class="card">
@@ -116,56 +180,6 @@
       </div>
     </section>
 
-    <!-- CERTIFICATES -->
-    <section id="certificates">
-      <h2>Start earning today</h2>
-      <p class="sub">One $1 payment opens your tutor dashboard.</p>
-
-      <div class="paths">
-
-        <!-- 1. Free course (hidden: one simple path) -->
-        <div class="path" hidden>
-          <span class="tag">Free option</span>
-          <h3>Earn a MeloTutor certificate — free</h3>
-          <p class="sub">The standard MeloTutor Swahili Tutor Certification Programme is free and takes two months or longer. Enrolment is not open yet.</p>
-
-          <button class="btn btn-ghost" id="courseBtn" type="button" style="margin-top:16px">Start the free course — coming soon</button>
-          <div class="dmsg" id="courseMsg" role="status" aria-live="polite" style="margin-top:10px"></div>
-        </div>
-
-        <!-- 2. Expedited assessment -->
-        <div class="path">
-          <span class="tag">One-time fee</span>
-          <h3>Tutor certification</h3>
-          <div class="fee" id="certificateFee">$1.00</div>
-          <ul class="mini"><li>Up to 4 paid tasks a day</li><li>Learner sessions from $4 an hour</li><li>Withdraw to mobile money within 24 hours</li></ul>
-
-          <form class="form" id="readyForm" novalidate>
-            <div class="field">
-              <label for="readyCountry">Country</label>
-              <select id="readyCountry">
-                <option value="KE">Kenya</option>
-                <option value="TZ">Tanzania</option>
-              </select>
-            </div>
-
-            <details class="opt-note">
-              <summary>Add a note about your Swahili background (optional)</summary>
-              <textarea id="readyExperience" rows="3" maxlength="1000" placeholder="Native speaker, informal tutoring, helping friends, or conversational practice..."></textarea>
-            </details>
-
-            <button class="btn btn-primary" id="readyBtn" type="submit">Pay <span id="readyFee">$1.00</span> now</button>
-            <div class="dmsg" id="readyMsg" role="status" aria-live="polite"></div>
-
-            <div class="hint" style="margin-top:12px">
-              Secure checkout opens in a new tab. Use the <strong>same email you signed up with</strong>. Your dashboard opens automatically after payment.
-            </div>
-          </form>
-        </div>
-
-      </div>
-    </section>
-
     <!-- ACTIVITY -->
     <section id="activity" class="card">
       <h2>Recent activity</h2>
@@ -176,12 +190,13 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=20261222b"></script>
-<script src="track.js?v=20261222b"></script>
-<script src="countries.js?v=20261222b"></script>
-<script src="referral.js?v=20261222b"></script>
-<script src="certification.js?v=20261222b"></script>
-<script src="chariow-pay.js?v=20261222b"></script>
-<script src="nyra.js?v=20261222b"></script>
+<script src="config.js?v=20261223a"></script>
+<script src="track.js?v=20261223a"></script>
+<script src="countries.js?v=20261223a"></script>
+<script src="referral.js?v=20261223a"></script>
+<script src="certification.js?v=20261223a"></script>
+<script src="chariow-pay.js?v=20261223a"></script>
+<script src="cert-ui.js?v=20261223a"></script>
+<script src="nyra.js?v=20261223a"></script>
 </body>
 </html>
