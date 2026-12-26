@@ -60,7 +60,8 @@
   });
 
   /* scroll spy: highlights nav and updates the breadcrumb */
-  var names = { top: 'Overview', learners: 'Learner requests', earn: 'Ways to earn', certSection: 'Certificate', process: 'How it works', standards: 'Standards', onboarding: 'Certification', advantages: 'Why MeloTutor' };
+  var SWL = document.documentElement.lang === 'sw';
+  var names = SWL ? { top: 'Mwanzo', learners: 'Maombi ya wanafunzi', earn: 'Kipato', certSection: 'Cheti', process: 'Jinsi inavyofanya kazi', standards: 'Viwango', onboarding: 'Usajili', advantages: 'Kwa nini MeloTutor' } : { top: 'Overview', learners: 'Learner requests', earn: 'Ways to earn', certSection: 'Certificate', process: 'How it works', standards: 'Standards', onboarding: 'Certification', advantages: 'Why MeloTutor' };
   var crumb = $('#crumbNow');
   var ids = ['learners', 'earn', 'certSection', 'process', 'standards', 'onboarding', 'advantages'];
   if ('IntersectionObserver' in window) {

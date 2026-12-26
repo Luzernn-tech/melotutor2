@@ -9,15 +9,49 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css?v=20261226a">
-<script src="urls.js?v=20261226a"></script>
+<link rel="stylesheet" href="style.css?v=20261226b">
+<script src="urls.js?v=20261226b"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<script src="theme.js?v=20261226a"></script>
-<link rel="stylesheet" href="theme.css?v=20261226a">
+<script src="theme.js?v=20261226b"></script>
+<link rel="stylesheet" href="theme.css?v=20261226b">
+<link rel="stylesheet" href="ui.css?v=20261226b">
+<link rel="stylesheet" href="app.css?v=20261226b">
 </head>
 <body data-page="home">
+
+<!-- APP NAV (desktop) -->
+<aside class="app-nav" id="appNav" aria-label="Main navigation">
+  <div class="an-head">
+    <a class="an-brand" href="#top"><span class="brand-mark">M</span><span class="an-label">Melo<span class="accent">Tutor</span></span></a>
+    <button type="button" class="an-collapse" id="navCollapse" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  </div>
+  <nav class="an-groups">
+    <div class="an-group"><div class="an-title">Eneo la kazi</div>
+      <a href="dashboard" data-tip="Dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="an-label">Dashibodi</span></a>
+      <a href="#learners" data-tip="Maombi" data-spy="learners"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="an-label">Maombi ya wanafunzi</span></a>
+      <button type="button" data-tip="Zilizohifadhiwa" data-proxy="openDrawerBtn"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span class="an-label">Zilizohifadhiwa</span><b class="an-pill" id="navSavedCount">0</b></button>
+    </div>
+    <div class="an-group"><div class="an-title">Kipato</div>
+      <a href="#earn" data-tip="Teach" data-spy="earn" data-earn="teach"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg><span class="an-label">Fundisha 1-kwa-1</span></a>
+      <a href="#earn" data-tip="Kazi za lugha" data-earn="tasks"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg><span class="an-label">Kazi za lugha</span></a>
+      <a href="#earn" data-tip="Mpango wa Wabunifu" data-earn="create"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span class="an-label">Mpango wa Wabunifu</span></a>
+    </div>
+    <div class="an-group"><div class="an-title">Vyeti</div>
+      <a href="#certSection" data-tip="Hakiki cheti" data-spy="certSection"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="an-label">Hakiki cheti</span></a>
+      <a href="verify" data-tip="Thibitisha cheti"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span class="an-label">Thibitisha cheti</span></a>
+    </div>
+    <div class="an-group"><div class="an-title">Akaunti na msaada</div>
+      <a href="#process" data-tip="Jinsi inavyofanya kazi" data-spy="process"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg><span class="an-label">Jinsi inavyofanya kazi</span></a>
+      <a href="#standards" data-tip="Viwango vya mwalimu" data-spy="standards"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><span class="an-label">Viwango vya mwalimu</span></a>
+      <button type="button" data-tip="FAQs" data-proxy="footerFaqBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg><span class="an-label">Maswali</span></button>
+      <button type="button" data-tip="Terms" data-proxy="footerTermsBtn"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg><span class="an-label">Masharti</span></button>
+      <button type="button" data-tip="Msaada" data-proxy="footerSupportBtn"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="an-label">Msaada</span></button>
+    </div>
+  </nav>
+  <div class="an-foot"><a class="btn sm an-cta" href="signup"><span class="an-label">Kuwa mwalimu</span><span class="an-ico">+</span></a><a class="an-login" href="login" data-tip="Ingia"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg><span class="an-label">Ingia</span></a></div>
+</aside>
 
 <!-- TOP BAR -->
 <header class="top">
@@ -27,6 +61,8 @@
       <span>Melo<span class="accent">Tutor</span></span>
     </a>
 
+    <div class="crumb"><span>MeloTutor</span><i>/</i><b id="crumbNow">Mwanzo</b></div>
+    <button type="button" class="kbar" id="kbarBtn" aria-label="Tafuta maombi"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Tafuta maombi</span><kbd>/</kbd></button>
     <div class="nav-right">
       <div class="currency-dropdown-wrap" id="currencyDropdownWrap" hidden style="display:none">
         <button type="button" class="currency-trigger" id="currencyTrigger" aria-expanded="false" aria-label="Change currency">
@@ -152,9 +188,14 @@
 
     <div class="status-bar">
       <span id="resultCount">Maombi ya wanafunzi</span>
-      <button type="button" id="resetBtn" class="btn ghost sm" hidden>Futa vichujio</button>
+      <div class="view-tools">
+        <div class="seg sm" id="viewSeg" role="group" aria-label="Mpangilio"><button type="button" data-v="grid" class="on" title="Kadi">Kadi</button><button type="button" data-v="table" title="Jedwali">Jedwali</button></div>
+        <div class="seg sm" id="denSeg" role="group" aria-label="Msongamano"><button type="button" data-d="comfy" class="on">Kawaida</button><button type="button" data-d="compact">Fupi</button></div>
+        <button type="button" id="resetBtn" class="btn ghost sm" hidden>Futa vichujio</button>
+      </div>
     </div>
 
+    <div class="ledger-head" aria-hidden="true"><span>Mwanafunzi</span><span>Kiwango</span><span>ID</span><span>Nafasi</span><span>Kiwango / dak 60</span><span></span><span></span></div>
     <div class="learner-grid" id="learnerGrid"></div>
     <div class="card empty" id="learnerEmpty" hidden>Hakuna ombi linalolingana. Jaribu kubadilisha utafutaji au vichujio.</div>
 
@@ -548,14 +589,23 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<nav class="bnav" aria-label="Quick navigation">
+  <a href="#learners"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Maombi</a>
+  <a href="#earn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.7c0 2.3-5 1.2-5 3.6 0 1.1 1 1.7 2.5 1.7s2.5-.6 2.5-1.5"/></svg>Kipato</a>
+  <button type="button" data-proxy="openDrawerBtn"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Zilizohifadhiwa<b class="an-pill" id="bnavZilizohifadhiwa">0</b></button>
+  <a href="dashboard"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>Akaunti</a>
+</nav>
+
 <!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=20261226a"></script>
-<script src="track.js?v=20261226a"></script>
-<script src="countries.js?v=20261226a"></script>
-<script src="qr.js?v=20261226a"></script>
-<script src="certificate.js?v=20261226a"></script>
-<script src="alive.js?v=20261226a"></script>
-<script src="main.js?v=20261226a"></script>
+<script src="config.js?v=20261226b"></script>
+<script src="track.js?v=20261226b"></script>
+<script src="countries.js?v=20261226b"></script>
+<script src="qr.js?v=20261226b"></script>
+<script src="certificate.js?v=20261226b"></script>
+<script src="alive.js?v=20261226b"></script>
+<script src="main.js?v=20261226b"></script>
+<script src="app.js?v=20261226b"></script>
+<script src="ui.js?v=20261226b"></script>
 </body>
 </html>

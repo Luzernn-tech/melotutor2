@@ -1,0 +1,63 @@
+/* MeloTutor UI layer: shared fintech-grade polish for every page. Loaded after theme.css. */
+:root { --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; --hair: 1px solid var(--line); --r: 12px; }
+body { font-variant-numeric: tabular-nums; font-feature-settings: 'cv11', 'ss01', 'tnum' 1 !important; }
+/* one sans voice: no serif italic accents */
+h1 em, h2 em, h3 em, .serif, #pageTitle em { font-family: inherit !important; font-style: normal !important; font-weight: inherit !important; font-size: 1em !important; letter-spacing: inherit !important; }
+/* surfaces: hairline borders, 12px radii, no heavy shadows */
+.card, .stat, .gate-card, .acct, .acct-form, .rev, .sess, .req, .panel, .box, .mcp-card, .kpi, .modal-card, .drawer-card, .task-bar { border-radius: var(--r) !important; border: var(--hair) !important; box-shadow: none !important; }
+.stat strong, .big, .kpi strong, .amount, .rate-big, .fee-price { font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+code, kbd, .mono, .ref, .code, .code-tag, [class*="mt-code"] { font-family: var(--mono) !important; letter-spacing: 0; }
+/* controls */
+.btn, button.btn, .btn-gold, .btn-ghost, .btn-primary { border-radius: 10px !important; font-weight: 600; transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease; }
+.btn:active { transform: translateY(1px); }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { border-radius: 10px !important; transition: border-color .15s ease, box-shadow .15s ease; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus, select:focus, textarea:focus { border-color: var(--pri) !important; box-shadow: 0 0 0 3px rgba(var(--pri-rgb), .15) !important; outline: none; }
+.chip, .pill-tag, .tag, .status, .badge { border-radius: 6px !important; font-weight: 600; }
+/* tables look like a ledger */
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+table th { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 9px 12px; background: var(--surface2); border-bottom: var(--hair); }
+table td { padding: 11px 12px; border-bottom: var(--hair); font-size: 13.5px; }
+table tbody tr { transition: background-color .15s ease; } table tbody tr:hover { background: var(--surface2); }
+/* loading skeleton + empty states */
+.skel { background: linear-gradient(90deg, var(--surface2) 25%, var(--line) 50%, var(--surface2) 75%); background-size: 200% 100%; animation: skel 1.2s linear infinite; border-radius: 8px; min-height: 14px; }
+@keyframes skel { to { background-position: -200% 0; } }
+.empty { border: 1px dashed var(--line-strong) !important; background: transparent !important; color: var(--muted); }
+::selection { background: rgba(var(--pri-rgb), .25); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- member dashboard + certification: flat collapsible sidebar ---------- */
+@media (min-width: 960px) {
+  body[data-page="app"] { --sw: 248px; }
+  body[data-page="app"].nav-collapsed { --sw: 72px; }
+  body[data-page="app"] .app { max-width: 1480px; grid-template-columns: var(--sw) minmax(0, 1fr); gap: 20px; padding: 16px 20px; transition: grid-template-columns .2s ease; }
+  body[data-page="app"] .side { top: 16px; min-height: calc(100vh - 32px); background: var(--surface) !important; border: var(--hair) !important; border-radius: var(--r) !important; padding: 14px 10px; gap: 16px; overflow: hidden; }
+  body[data-page="app"] .side .brand { padding: 4px 6px; justify-content: space-between; }
+  body[data-page="app"] .nav a { border-radius: 9px; padding: 9px 12px; font-size: 13.5px; }
+  body[data-page="app"] .nav a.active { background: rgba(var(--pri-rgb), .12); color: var(--pri-text); }
+  body[data-page="app"] .help { background: var(--surface2); border: var(--hair); border-radius: 10px; padding: 12px; }
+  .nav-toggle { width: 28px; height: 28px; border: var(--hair); border-radius: 8px; background: transparent; color: var(--muted); display: grid; place-items: center; cursor: pointer; flex: none; }
+  .nav-toggle:hover { background: var(--surface2); color: var(--text); }
+  .nav-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+  .nav-collapsed .nav-toggle svg { transform: rotate(180deg); }
+  body[data-page="app"].nav-collapsed .brand-name, body[data-page="app"].nav-collapsed .nav a span, body[data-page="app"].nav-collapsed .side-foot { display: none; }
+  body[data-page="app"].nav-collapsed .side .brand { flex-direction: column; gap: 8px; }
+  body[data-page="app"].nav-collapsed .nav a { justify-content: center; padding: 11px 0; }
+  .main .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent) !important; backdrop-filter: blur(10px); padding: 10px 0 !important; border-bottom: var(--hair) !important; border-radius: 0 !important; }
+  .main .top h1, #pageTitle { font-size: 22px !important; letter-spacing: -.02em; }
+  .main .top .sub { font-size: 13px; }
+}
+/* admin sidebar polish */
+body[data-page="admin"] .sidebar { background: var(--surface) !important; border-right: var(--hair) !important; }
+body[data-page="admin"] .topbar { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px); border-bottom: var(--hair); }
+@media (min-width: 900px) {
+  body[data-page="admin"] .shell { transition: grid-template-columns .2s ease; }
+  body[data-page="admin"].nav-collapsed .shell { grid-template-columns: 68px minmax(0, 1fr) !important; }
+  body[data-page="admin"].nav-collapsed .sidebar .sb-brand span:last-child, body[data-page="admin"].nav-collapsed .sb-nav a span, body[data-page="admin"].nav-collapsed .sb-foot { display: none; }
+  body[data-page="admin"].nav-collapsed .sb-nav a { justify-content: center; }
+}
+/* standalone pages (tasks, creator, payment, verify): clean centered column */
+body[data-page="app"] .task-wrap, body[data-page="app"] .mcp-wrap { max-width: 920px; }
+body[data-page="pay"], body[data-page="verify"] { font-size: 14.5px; }
+.mcp-h1 em, .mcp-h2 em, [class*="-h1"] em, [class*="-h2"] em { font-family: inherit !important; font-style: normal !important; font-weight: inherit !important; font-size: 1em !important; letter-spacing: inherit !important; color: var(--pri-text) !important; }
+.sb-brand, .sb-brand b { color: var(--text) !important; text-decoration: none; }
