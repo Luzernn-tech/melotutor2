@@ -1009,7 +1009,8 @@
     const visibleItems = filtered;
 
     if (resultCount) {
-      resultCount.textContent = SW ? `Maombi ${totalMatching} ya wanafunzi yaliyo wazi` : `${totalMatching} open learner request${totalMatching === 1 ? '' : 's'}`;
+      const narrowed = totalMatching !== learnersData.length;
+      resultCount.textContent = narrow(narrowed, totalMatching);
     }
 
     if (resetBtn) {
@@ -1099,11 +1100,16 @@
     });
   }
 
+  function narrow(narrowed, n) {
+    if (!narrowed) return SW ? 'Maombi ya wanafunzi yaliyo wazi' : 'Open learner requests';
+    return SW ? `Yanayolingana: ${n}` : `${n} matching`;
+  }
+
   function ctaTile(last, total) {
     const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
     const head = SW
-      ? (last ? `Umeona maombi yote ${total} yaliyo wazi` : 'Umeona ombi linalokufaa?')
-      : (last ? `You have seen all ${total} open requests` : 'Found one you like?');
+      ? (last ? 'Umeona maombi ya hivi karibuni' : 'Umeona ombi linalokufaa?')
+      : (last ? 'You have seen the latest requests' : 'Found one you like?');
     const sub = SW ? 'Fungua akaunti bila malipo kuhifadhi maombi na kuomba nafasi.' : 'Create a free account to save requests and reserve your slot.';
     const btn = SW ? 'Fungua akaunti' : 'Create free account';
     const alt = SW ? 'Ingia' : 'Log in';
