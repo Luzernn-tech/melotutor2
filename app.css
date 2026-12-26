@@ -195,3 +195,15 @@ body[data-page="home"] #currencyHintArea { display: inline !important; }
 @media (max-width: 1023px) { body[data-page="home"] #currencyDropdownWrap, body[data-page="home"] .currency-dropdown-wrap { display: block !important; } }
 /* the long requests list must never wait for the scroll-reveal */
 body[data-page="home"] #learners.rv { opacity: 1 !important; transform: none !important; }
+
+/* sign-up cards inside the requests list */
+.cta-tile { position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 18px 22px; border: 1px solid var(--line-strong); border-radius: 14px; background: linear-gradient(135deg, rgba(var(--pri-rgb), .16), rgba(var(--pri-rgb), .04) 60%), var(--surface); }
+.cta-tile::after { content: ''; position: absolute; right: -40px; top: -60px; width: 160px; height: 160px; border-radius: 50%; border: 22px solid rgba(var(--pri-rgb), .08); pointer-events: none; }
+.cta-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--pri); color: #fff; }
+.cta-ic svg { width: 20px; height: 20px; fill: currentColor; stroke: none; }
+.cta-tx strong { display: block; font-size: 16px; letter-spacing: -.01em; margin-bottom: 2px; }
+.cta-tx span { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.cta-act { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
+.cta-alt { font-size: 13px; font-weight: 600; color: var(--muted2); text-decoration: none; } .cta-alt:hover { color: var(--text); text-decoration: underline; }
+@media (max-width: 720px) { .cta-tile { grid-template-columns: auto 1fr; } .cta-act { grid-column: 1 / -1; justify-content: space-between; } }
+.v-table .cta-tile { border-radius: 0; border-width: 0 0 1px; }

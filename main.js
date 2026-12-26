@@ -1079,9 +1079,9 @@
             </button>
           </div>
         </article>
-        ${(idx + 1) % 9 === 0 ? ctaTile() : ''}
+        ${idx === 11 ? ctaTile(false, totalMatching) : ''}
       `;
-    }).join('') + ctaTile(true);
+    }).join('') + ctaTile(true, totalMatching);
 
     { const old = $('#lockWallWrap'); if (old) old.remove(); }
 
@@ -1099,8 +1099,15 @@
     });
   }
 
-  function ctaTile(last) {
-    return `<div class="cta-tile"><div><strong>${SW ? 'Umeona ombi linalokufaa?' : (last ? 'That is the full list for now' : 'Want to teach one of these?')}</strong><span>${SW ? 'Fungua akaunti kuhifadhi na kuomba nafasi.' : 'Create a free account to save briefs and reserve a slot.'}</span></div><a class="btn sm" href="signup${SW ? '?c=tz' : ''}">${SW ? 'Fungua akaunti →' : 'Become a tutor →'}</a></div>`;
+  function ctaTile(last, total) {
+    const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
+    const head = SW
+      ? (last ? `Umeona maombi yote ${total} yaliyo wazi` : 'Umeona ombi linalokufaa?')
+      : (last ? `You have seen all ${total} open requests` : 'Found one you like?');
+    const sub = SW ? 'Fungua akaunti bila malipo kuhifadhi maombi na kuomba nafasi.' : 'Create a free account to save requests and reserve your slot.';
+    const btn = SW ? 'Fungua akaunti' : 'Create free account';
+    const alt = SW ? 'Ingia' : 'Log in';
+    return `<div class="cta-tile"><span class="cta-ic">${star}</span><div class="cta-tx"><strong>${head}</strong><span>${sub}</span></div><div class="cta-act"><a class="btn sm" href="signup${SW ? '?c=tz' : ''}">${btn} →</a><a class="cta-alt" href="login">${alt}</a></div></div>`;
   }
 
   /* =========================================================
