@@ -103,3 +103,22 @@ body[data-page="verify"] .btn, body[data-page="verify"] button { min-height: 46p
   body[data-page="auth"] .panel-left > small, body[data-page="pay"] .panel-left > small, body[data-page="auth"] .panel-left > p, body[data-page="pay"] .panel-left > p { display: none !important; }
   body[data-page="auth"] .shell, body[data-page="pay"] .shell { margin: 0 !important; border-radius: 0 !important; min-height: 100vh; }
 }
+
+/* batch 4: creator (MCP) and task pages */
+.mcp-top .lg { margin-left: .3em; }
+.mcp-h1 { font-size: clamp(26px, 4.6vw, 34px) !important; font-weight: 700 !important; letter-spacing: -.03em !important; line-height: 1.1 !important; }
+.mcp-sub { font-size: 14px !important; }
+.mcp-top { position: sticky; top: 0; z-index: 20; padding: 8px 0; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); }
+.mcp-top a.back { border-radius: 10px !important; min-height: 38px !important; font-weight: 600; }
+.mcp-card { padding: 18px !important; }
+.mcp-card h2 { font-size: 15px !important; letter-spacing: -.01em; }
+.mcp-table th { background: var(--surface2); padding: 9px 10px !important; }
+.mcp-table td { padding: 10px !important; font-variant-numeric: tabular-nums; }
+.mcp-table tbody tr:hover { background: var(--surface2); }
+.mcp-stats b, .mcp-card b { font-variant-numeric: tabular-nums; }
+@media (min-width: 960px) { body[data-page="app"] .mcp-wrap { max-width: 960px; } }
+.timer, #tTimer { font-family: var(--mono) !important; font-variant-numeric: tabular-nums; letter-spacing: 0; font-weight: 600; }
+.task-bar { position: sticky; top: 8px; z-index: 20; background: color-mix(in srgb, var(--surface) 94%, transparent) !important; backdrop-filter: blur(10px); }
+.task-rules ul { font-size: 13.5px; line-height: 1.55; }
+.task-wrap textarea { min-height: 150px; font-size: 15px; line-height: 1.55; }
+.task-wrap .btn-block, #tStart { min-height: 48px; font-size: 15px; }
