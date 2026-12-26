@@ -9,7 +9,7 @@
     document.documentElement.classList.add('alive');
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0.01, rootMargin: '0px 0px -6% 0px' });
     targets.forEach(function (el, i) {
       el.classList.add('rv');
       if (el.parentElement && /earn-grid|task-types/.test(el.parentElement.className)) el.style.transitionDelay = ([].indexOf.call(el.parentElement.children, el) * 70) + 'ms';

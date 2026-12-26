@@ -853,7 +853,7 @@
     if (!trigger || !menu) return;
 
     function applyCurrency(curr) {
-      if (!currencyConfig[curr] || curr !== 'USD') return;
+      if (!currencyConfig[curr]) return;
 
       currentCurrency = curr;
       refreshCurrencyDisplays();
@@ -1005,11 +1005,11 @@
     }
 
     const totalMatching = filtered.length;
-    // Show the first 15 items on the public landing page
-    const visibleItems = filtered.slice(0, 15);
+    // Everyone can browse every request. Sign-up tiles sit between the cards.
+    const visibleItems = filtered;
 
     if (resultCount) {
-      resultCount.textContent = SW ? `Inaonyesha ${visibleItems.length} kati ya ${totalMatching} maombi mapya ya wanafunzi leo` : `Showing ${visibleItems.length} of ${totalMatching} new learner requests today`;
+      resultCount.textContent = SW ? `Maombi ${totalMatching} ya wanafunzi yaliyo wazi` : `${totalMatching} open learner request${totalMatching === 1 ? '' : 's'}`;
     }
 
     if (resetBtn) {
@@ -1035,7 +1035,7 @@
 
     if (emptyBox) emptyBox.hidden = true;
 
-    grid.innerHTML = visibleItems.map(item => {
+    grid.innerHTML = visibleItems.map((item, idx) => {
       const isSaved = shortlist.includes(item.id);
 
       return `
@@ -1079,30 +1079,11 @@
             </button>
           </div>
         </article>
+        ${(idx + 1) % 9 === 0 ? ctaTile() : ''}
       `;
-    }).join('');
+    }).join('') + ctaTile(true);
 
-    // Handle gate banner for remaining hidden requests
-    let lockWallWrap = $('#lockWallWrap');
-    if (totalMatching > 15) {
-      if (!lockWallWrap) {
-        lockWallWrap = document.createElement('div');
-        lockWallWrap.id = 'lockWallWrap';
-        lockWallWrap.style.cssText = 'grid-column: 1 / -1; text-align: center; background: var(--input); border: 1px solid var(--line2); padding: 32px 20px; border-radius: 16px; margin-top: 10px;';
-        grid.parentNode.insertBefore(lockWallWrap, grid.nextSibling);
-      }
-      lockWallWrap.innerHTML = `
-        <div style="font-size: 24px; margin-bottom: 8px;">🔒</div>
-        <h3 style="font-size: 18px; margin-bottom: 6px; color: var(--text);">${SW ? 'Unataka kufungua maombi yote ' + totalMatching + '?' : 'Want to unlock all ' + totalMatching + ' learner requests?'}</h3>
-        <p style="font-size: 13.5px; color: var(--muted); max-width: 460px; margin: 0 auto 16px;">${SW ? 'Fungua akaunti au ingia ili kuona maombi yote, kuhifadhi na kuomba nafasi za kufundisha.' : 'Create a tutor account or sign in to browse the full directory, bookmark briefs, and reserve your teaching slots.'}</p>
-        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-          <a class="btn sm" href="signup${SW ? '?c=tz' : ''}">${SW ? 'Fungua akaunti →' : 'Create a tutor account →'}</a>
-          <a class="btn ghost sm" href="login">${SW ? 'Ingia' : 'Sign in'}</a>
-        </div>
-      `;
-    } else {
-      if (lockWallWrap) lockWallWrap.remove();
-    }
+    { const old = $('#lockWallWrap'); if (old) old.remove(); }
 
     grid.querySelectorAll('.save-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -1116,6 +1097,10 @@
         openBriefModal(btn.getAttribute('data-id'));
       });
     });
+  }
+
+  function ctaTile(last) {
+    return `<div class="cta-tile"><div><strong>${SW ? 'Umeona ombi linalokufaa?' : (last ? 'That is the full list for now' : 'Want to teach one of these?')}</strong><span>${SW ? 'Fungua akaunti kuhifadhi na kuomba nafasi.' : 'Create a free account to save briefs and reserve a slot.'}</span></div><a class="btn sm" href="signup${SW ? '?c=tz' : ''}">${SW ? 'Fungua akaunti →' : 'Become a tutor →'}</a></div>`;
   }
 
   /* =========================================================
