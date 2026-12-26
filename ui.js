@@ -7,6 +7,7 @@
   function setNav(c) { body.classList.toggle('nav-collapsed', c); set('mt_nav', c ? '1' : '0'); }
   if (page !== 'app' && page !== 'admin') return;
   setNav(get('mt_nav') === '1');
+  if (window.matchMedia && window.matchMedia('(max-width: 720px)').matches) Array.prototype.forEach.call(document.querySelectorAll('details.fold'), function (d) { d.removeAttribute('open'); });
   var ICON = '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>';
   function mk() {
     var host = document.querySelector('.side .brand') || document.querySelector('.sidebar .sb-brand');

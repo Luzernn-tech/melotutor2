@@ -10,12 +10,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Cormorant+Garamond:wght@500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="dashboard.css?v=20261226g">
-<link rel="stylesheet" href="glass.css?v=20261226g">
-<script src="urls.js?v=20261226g"></script>
-<script src="theme.js?v=20261226g"></script>
-<link rel="stylesheet" href="theme.css?v=20261226g">
-<link rel="stylesheet" href="ui.css?v=20261226g">
+<link rel="stylesheet" href="dashboard.css?v=20261226h">
+<link rel="stylesheet" href="glass.css?v=20261226h">
+<script src="urls.js?v=20261226h"></script>
+<script src="theme.js?v=20261226h"></script>
+<link rel="stylesheet" href="theme.css?v=20261226h">
+<link rel="stylesheet" href="ui.css?v=20261226h">
 </head>
 <body data-page="app">
 
@@ -146,7 +146,7 @@
       <div class="task-summary" id="taskSummary"></div>
       <div class="card">
         <div class="card-head"><h2>Available tasks</h2></div>
-        <p class="note" style="margin:0 0 14px">Complete timed tasks to earn between sessions. Every submission is reviewed and scored by the MeloTutor team, and approved work is paid into your earnings. You get one attempt per task. A new set of up to 4 tasks opens every day at 00:00 <span id="taskNext"></span></p>
+        <p class="note" style="margin:0 0 14px">Timed tasks, one attempt each. Reviewed before payment. New set of up to 4 opens daily at 00:00 <span id="taskNext"></span></p>
         <div id="taskList" class="task-grid"></div>
       </div>
       <div class="card">
@@ -160,7 +160,8 @@
       <div id="invNotice"></div>
       <div class="card cta">
         <h2>Invite a friend, earn $0.50</h2>
-        <p class="note" style="margin:0 0 14px">Totally optional. Share your link. When someone you invited gets their tutor certificate, $0.50 (KSh 65) fills your balance: it unlocks that amount of your task earnings for withdrawal, or shows in your balance directly if you have none yet. You earn it once per person.</p>
+        <p class="note" style="margin:0 0 8px">Optional. Earn $0.50 (KSh 65) when a friend you invite gets certified, once per person.</p>
+        <details class="fold-note"><summary>How it counts</summary><p class="note">The reward unlocks that amount of your task earnings for withdrawal, or shows in your balance directly if you have none yet.</p></details>
         <div class="invite-link">
           <input id="invLink" class="field" type="text" readonly aria-label="Your invite link">
           <button class="btn btn-gold" id="invCopy" type="button">Copy link</button>
@@ -183,7 +184,7 @@
       <div class="card">
         <div class="card-head"><h2>All levels</h2></div>
         <div id="progLadder" class="list"></div>
-        <p class="note">You move up when you reach BOTH the number of sessions and the number of weeks for a level. Each level adds a bonus to every session you complete from then on. Bonuses apply to new session earnings, not to money you already have.</p>
+        <details class="fold-note"><summary>How levels work</summary><p class="note">You move up when you reach both the sessions and weeks for a level. Each level adds a bonus to sessions you complete from then on, not to money you already have.</p></details>
       </div>
     </section>
 
@@ -192,13 +193,12 @@
       <div class="stats" id="sessStats"></div>
 
       <div class="card">
-        <h2>How sessions work</h2>
-        <ol class="steps">
+        <details class="fold" open><summary><h2>How sessions work</h2></summary><ol class="steps">
           <li><b>Every session is 60 minutes</b><span>One session is one full hour with the learner.</span></li>
           <li><b>Pick how it starts</b><span>Auto starts at the scheduled time. Manual lets you tap Start session from 15 minutes before.</span></li>
           <li><b>Choose transcription</b><span>Turn it on and the lesson transcript is saved to the session once it ends.</span></li>
           <li><b>MeloTutor verifies it</b><span>After verification the earning moves to your available balance.</span></li>
-        </ol>
+        </ol></details>
       </div>
 
       <div class="card">
@@ -282,13 +282,12 @@
         </div>
 
         <div class="card">
-          <h2>How earnings work</h2>
-          <ol class="steps">
+          <details class="fold" open><summary><h2>How earnings work</h2></summary><ol class="steps">
             <li><b>Teach a session</b><span>Sessions follow the learner’s brief.</span></li>
             <li><b>MeloTutor verifies it</b><span>Earnings are recorded only after a session is verified.</span></li>
             <li><b>Money clears</b><span>Verified earnings move from pending to available.</span></li>
             <li><b>You withdraw</b><span>Pick a saved payout account, enter its password and request your money.</span></li>
-          </ol>
+          </ol></details>
           <div class="callout">Payments are made only through the official MeloTutor process. Never send money to an unverified number.</div>
         </div>
       </div>
@@ -375,12 +374,12 @@
     <button class="btn" id="cmSave" type="button">Save country</button>
   </div>
 </div>
-<script src="config.js?v=20261226g"></script>
-<script src="countries.js?v=20261226g"></script>
-<script src="referral.js?v=20261226g"></script>
-<script src="qr.js?v=20261226g"></script>
-<script src="certificate.js?v=20261226g"></script>
-<script src="dashboard.js?v=20261226g"></script>
-<script src="ui.js?v=20261226g"></script>
+<script src="config.js?v=20261226h"></script>
+<script src="countries.js?v=20261226h"></script>
+<script src="referral.js?v=20261226h"></script>
+<script src="qr.js?v=20261226h"></script>
+<script src="certificate.js?v=20261226h"></script>
+<script src="dashboard.js?v=20261226h"></script>
+<script src="ui.js?v=20261226h"></script>
 </body>
 </html>
