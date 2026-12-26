@@ -61,3 +61,22 @@ body[data-page="app"] .task-wrap, body[data-page="app"] .mcp-wrap { max-width: 9
 body[data-page="pay"], body[data-page="verify"] { font-size: 14.5px; }
 .mcp-h1 em, .mcp-h2 em, [class*="-h1"] em, [class*="-h2"] em { font-family: inherit !important; font-style: normal !important; font-weight: inherit !important; font-size: 1em !important; letter-spacing: inherit !important; color: var(--pri-text) !important; }
 .sb-brand, .sb-brand b { color: var(--text) !important; text-decoration: none; }
+
+/* one sans voice for every heading, on every page */
+h1, h2, h3, h4, .mcp-h1, .mcp-h2, #pageTitle, .brand-name, .sb-brand b { font-family: 'Inter', system-ui, sans-serif !important; font-style: normal !important; letter-spacing: -.02em; }
+h1 { font-weight: 700; } h2, h3 { font-weight: 650; }
+/* the collapse button only exists on desktop */
+.nav-toggle { display: none; }
+@media (min-width: 960px) { .nav-toggle { display: grid; } }
+@media (min-width: 900px) { body[data-page="admin"] .nav-toggle { display: grid; } }
+/* calm KPI tiles: neutral surface, one accent card */
+.stats .stat:not(.gold) { background: var(--surface) !important; color: var(--text) !important; border: var(--hair) !important; }
+.stats .stat:not(.gold) .label, .stats .stat:not(.gold) small { color: var(--muted) !important; opacity: 1 !important; }
+.stats .stat:not(.gold) strong { color: var(--text) !important; font-size: 24px; }
+.stats .stat.gold strong { font-size: 24px; }
+body[data-page="app"] .stats > .stat:nth-child(n):not(.gold) { background: var(--surface) !important; color: var(--text) !important; border: var(--hair) !important; }
+body[data-page="app"] .stats > .stat:nth-child(n):not(.gold) .label, body[data-page="app"] .stats > .stat:nth-child(n):not(.gold) small { color: var(--muted) !important; opacity: 1 !important; }
+body[data-page="app"] .stats > .stat:nth-child(n):not(.gold) strong { color: var(--text) !important; }
+#v-overview .stats > .stat:nth-child(n), #v-earnings .stats > .stat:nth-child(n+2) { background: var(--surface) !important; color: var(--text) !important; border: var(--hair) !important; border-radius: var(--r) !important; }
+#v-overview .stats > .stat:nth-child(n) .label, #v-overview .stats > .stat:nth-child(n) small, #v-earnings .stats > .stat:nth-child(n+2) .label, #v-earnings .stats > .stat:nth-child(n+2) small { color: var(--muted) !important; opacity: 1 !important; }
+#v-overview .stats > .stat:nth-child(n) strong, #v-earnings .stats > .stat:nth-child(n+2) strong { color: var(--text) !important; font-size: 24px !important; letter-spacing: -.02em; }
