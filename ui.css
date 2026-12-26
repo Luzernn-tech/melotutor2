@@ -122,3 +122,15 @@ body[data-page="verify"] .btn, body[data-page="verify"] button { min-height: 46p
 .task-rules ul { font-size: 13.5px; line-height: 1.55; }
 .task-wrap textarea { min-height: 150px; font-size: 15px; line-height: 1.55; }
 .task-wrap .btn-block, #tStart { min-height: 48px; font-size: 15px; }
+
+/* batch 5: admin collapsed state */
+@media (min-width: 900px) {
+  body[data-page="admin"].nav-collapsed .sidebar .sb-brand > span:nth-child(2) { display: none !important; }
+  body[data-page="admin"].nav-collapsed .sidebar .sb-brand { flex-direction: column; gap: 8px; padding: 4px 0 12px; justify-content: center; }
+  body[data-page="admin"].nav-collapsed .sidebar { padding-left: 8px; padding-right: 8px; align-items: center; }
+  body[data-page="admin"].nav-collapsed .sb-nav { width: 100%; }
+  body[data-page="admin"] .sb-brand .nav-toggle { margin-left: auto; }
+  body[data-page="admin"].nav-collapsed .sb-brand .nav-toggle { margin-left: 0; }
+}
+body[data-page="admin"] .kpi .v { font-variant-numeric: tabular-nums; }
+body[data-page="admin"] table.t td, body[data-page="admin"] table.t th { white-space: nowrap; }
