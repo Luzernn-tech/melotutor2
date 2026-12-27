@@ -66,3 +66,28 @@ body[data-page="app"] #wdBtn { min-height: 52px; border-radius: 16px; font-size:
 body[data-page="app"] #wdCard .acct-list > * { border-radius: 16px; }
 body[data-page="app"] #v-earnings .stats .stat strong { font-size: 24px; }
 body[data-page="app"] #v-earnings .card h2, body[data-page="app"] #v-tasks .card h2 { letter-spacing: -.3px; }
+
+/* ---- Creator programme + task pages ---- */
+body[data-page="app"] .mcp-wrap .mcp-card, body[data-page="app"] .task-wrap .card { border-radius: 22px; }
+body[data-page="app"] .mcp-top a.back { border-radius: 22px; }
+body[data-page="app"] .mcp-h1 { font-weight: 800; letter-spacing: -1.2px; }
+body[data-page="app"] .mcp-stat { border-radius: 20px; }
+body[data-page="app"] .mcp-stat .v { font-family: 'Inter', system-ui, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -.8px; }
+body[data-page="app"] .mcp-rate { font-family: 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -.8px; }
+body[data-page="app"] .mcp-btn { min-height: 52px; border-radius: 16px; background: #bf4716; color: #fff; font-weight: 700; }
+body[data-page="app"] .mcp-btn.ghost { background: transparent; color: var(--text); }
+body[data-page="app"] .mcp-path { border-radius: 20px; }
+body[data-page="app"] .mcp-ring { width: 112px; height: 112px; background: conic-gradient(#d9541e calc(var(--v)*1%), var(--line) 0); }
+body[data-page="app"] .mcp-ring i { width: 88px; height: 88px; font-weight: 800; font-size: 22px; letter-spacing: -.5px; }
+body[data-page="app"] .mcp-bar { height: 8px; }
+body[data-page="app"] .mcp-bar i { background: #d9541e; }
+body[data-page="app"] .mcp-badge { background: #111; color: #f3eee3; }
+html[data-theme="dark"] body[data-page="app"] .mcp-badge { background: #d9541e; color: #fff; }
+body[data-page="app"] .mcp-form input, body[data-page="app"] .mcp-form select, body[data-page="app"] .mcp-form textarea { border-radius: 14px; }
+/* task page */
+body[data-page="app"] .task-bar { background: #111 !important; color: #f3eee3 !important; border-color: #111 !important; border-radius: 22px !important; }
+body[data-page="app"] .task-bar .m { color: #cfc8b8 !important; }
+body[data-page="app"] .task-bar .timer { color: #f3eee3 !important; font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600; font-size: 22px; background: rgba(243,238,227,.12); border-radius: 12px; padding: 6px 12px; }
+body[data-page="app"] #tStart, body[data-page="app"] #tSubmit { min-height: 52px; border-radius: 16px; font-size: 16px; font-weight: 700; background: #bf4716 !important; color: #fff !important; border: 0 !important; }
+body[data-page="app"] #tStart[disabled] { opacity: .45; }
+body[data-page="app"] .mcp-wrap #view { display: flex; flex-direction: column; gap: 16px; }
