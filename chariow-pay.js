@@ -61,7 +61,7 @@
     if (!b) { b = document.createElement('div'); b.id = 'payBar'; document.body.appendChild(b); }
     b.textContent = '';
     const t = document.createElement('span');
-    t.textContent = returned ? 'Payment not confirmed yet. If you already paid, this page updates by itself within a minute.' : 'Finish your $1.00 payment to unlock your tutor dashboard.';
+    t.textContent = returned ? 'Payment not confirmed yet. If you already paid, this page updates by itself within a minute.' : 'Finish your $1.00 certificate fee to get your certificate and open your dashboard.';
     const a = document.createElement('a');
     a.href = window.MT_PAY_URL_FOR(user && user.email); a.target = '_blank'; a.rel = 'noopener noreferrer';
     a.textContent = returned ? 'Try again' : 'Pay now';
