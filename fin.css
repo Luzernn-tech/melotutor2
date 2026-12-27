@@ -112,3 +112,26 @@ body[data-page="app"] .prog-strip { border-radius: 20px !important; }
 body[data-page="app"] .prog-strip strong, body[data-page="app"] .prog-strip h3, body[data-page="app"] .prog-strip .lvl { font-weight: 800; letter-spacing: -.5px; }
 body[data-page="app"] #v-overview .card.cta::before { top: -78px; right: -40px; }
 body[data-page="app"] #v-overview .card.cta::after { right: 40px; top: -50px; bottom: auto; width: 80px; height: 80px; }
+
+/* ---- Scale down to match the approved design (batch 5) ---- */
+body[data-page="app"] #v-overview .card.cta { padding: 20px !important; border-radius: 26px !important; }
+body[data-page="app"] #v-overview .card.cta .big { font-size: clamp(28px, 8vw, 34px) !important; letter-spacing: -1.1px; margin: 6px 0 14px; }
+body[data-page="app"] #v-overview .card.cta .label { font-size: 11.5px; }
+body[data-page="app"] #v-overview .card.cta .btn { min-height: 44px; font-size: 14px; padding: 0 16px; }
+body[data-page="app"] #v-overview .card.cta .note { font-size: 12px; margin: 10px 0 0; }
+body[data-page="app"] .stat { padding: 14px !important; }
+body[data-page="app"] .stat strong { font-size: 20px !important; letter-spacing: -.6px; }
+body[data-page="app"] .stat .label, body[data-page="app"] .stat small { font-size: 11px; }
+body[data-page="app"] #v-earnings .stats .stat strong { font-size: 20px; }
+body[data-page="app"] .qa a span.ic { width: 52px; height: 52px; border-radius: 18px; }
+body[data-page="app"] .qa svg { width: 22px; height: 22px; }
+body[data-page="app"] .qa a { font-size: 12px; gap: 6px; }
+body[data-page="app"] .prog-strip strong, body[data-page="app"] .prog-strip .lvl { font-size: 20px !important; }
+body[data-page="app"] .card h2 { font-size: 16px; }
+body[data-page="app"] .top h1 { font-size: clamp(20px, 5.5vw, 24px) !important; }
+body[data-page="app"] .top .chip { font-size: 11px; }
+body[data-page="app"] #wdAmount { font-size: 24px; min-height: 52px; }
+body[data-page="app"] .mcp-stat .v { font-size: 22px; }
+body[data-page="app"] .mcp-h1 { font-size: clamp(26px, 7vw, 34px); }
+body[data-page="app"] .mcp-ring { width: 96px; height: 96px; }
+body[data-page="app"] .mcp-ring i { width: 74px; height: 74px; font-size: 18px; }
