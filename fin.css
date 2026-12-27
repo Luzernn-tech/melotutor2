@@ -1,0 +1,55 @@
+/* MeloTutor fintech-app look for the dashboard. Scoped to the dashboard only. */
+body[data-page="app"] .card, body[data-page="app"] .stat { border-radius: 20px !important; }
+
+/* Balance hero */
+body[data-page="app"] .card.cta {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: #111111 !important; color: #f3eee3 !important;
+  border: 1px solid #111 !important; border-radius: 28px !important;
+  padding: 24px !important;
+}
+html[data-theme="dark"] body[data-page="app"] .card.cta { background: #0b0a09 !important; border-color: #2d2a26 !important; }
+body[data-page="app"] .card.cta::before { content: ""; position: absolute; z-index: -1; right: -70px; top: -80px; width: 240px; height: 240px; border-radius: 50%; background: #d9541e; }
+body[data-page="app"] .card.cta::after { content: ""; position: absolute; z-index: -1; right: 70px; bottom: -70px; width: 150px; height: 150px; border-radius: 50%; background: #bf4716; opacity: .6; }
+body[data-page="app"] .card.cta .label { color: #cfc8b8 !important; }
+body[data-page="app"] .card.cta .big { color: #f3eee3 !important; font-size: clamp(36px, 9vw, 48px); font-weight: 800; letter-spacing: -1.6px; margin: 8px 0 14px; }
+body[data-page="app"] .card.cta .note { color: #cfc8b8 !important; font-size: 12.5px; }
+body[data-page="app"] .card.cta .cta-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+body[data-page="app"] .card.cta .btn { min-height: 46px; border-radius: 14px; font-weight: 700; }
+body[data-page="app"] .card.cta .btn-gold { background: #f3eee3 !important; color: #111 !important; border: 0 !important; }
+body[data-page="app"] .card.cta .btn-ghost { background: rgba(17,17,17,.5) !important; color: #f3eee3 !important; border: 1px solid rgba(243,238,227,.32) !important; }
+
+/* Quick actions */
+.qa { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.qa a { display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-size: 12px; font-weight: 600; min-height: 44px; }
+.qa a span.ic { width: 56px; height: 56px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; color: var(--pri-text); transition: transform .15s, border-color .15s; }
+.qa a:hover span.ic { transform: translateY(-2px); border-color: var(--pri); }
+.qa svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Stat tiles */
+body[data-page="app"] .stat strong { font-weight: 800 !important; letter-spacing: -.8px; }
+
+/* Header */
+body[data-page="app"] .top { border-radius: 24px !important; }
+body[data-page="app"] .avatar { background: #111 !important; color: #f3eee3 !important; }
+
+/* Phone: floating black tab bar */
+@media (max-width: 959px) {
+  body[data-page="app"] .nav {
+    background: #111111 !important; border: 0 !important; border-radius: 26px !important;
+    left: 14px; right: 14px; padding: 8px;
+    box-shadow: 0 14px 34px rgba(17,17,17,.35);
+  }
+  body[data-page="app"] .nav a { color: #a49d8e !important; border-radius: 18px; }
+  body[data-page="app"] .nav a.active { background: transparent !important; color: #f3eee3 !important; }
+  body[data-page="app"] .nav a.active svg { color: #d9541e; fill: rgba(217,84,30,.22); }
+}
+@media (min-width: 960px) { .qa { max-width: 560px; } }
+
+body[data-page="app"] .card.cta .cta-acts a.btn.btn-ghost { background: rgba(17,17,17,.55) !important; color: #f3eee3 !important; border: 1px solid rgba(243,238,227,.35) !important; box-shadow: none !important; }
+body[data-page="app"] .card.cta::before { width: 200px; height: 200px; right: -60px; top: -70px; }
+@media (min-width: 720px) { body[data-page="app"] .top { padding: 18px 22px !important; } }
+html[data-theme="dark"] body[data-page="app"] .avatar { background: #d9541e !important; color: #fff !important; }
+@media (max-width: 959px) { html[data-theme="dark"] body[data-page="app"] .nav { border: 1px solid #2d2a26 !important; } }
+body[data-page="app"] .qa { margin: 4px 0 2px; }
+@media (min-width: 960px) { body[data-page="app"] .qa { max-width: 688px; } }
