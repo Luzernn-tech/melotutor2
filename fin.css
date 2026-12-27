@@ -135,3 +135,59 @@ body[data-page="app"] .mcp-stat .v { font-size: 22px; }
 body[data-page="app"] .mcp-h1 { font-size: clamp(26px, 7vw, 34px); }
 body[data-page="app"] .mcp-ring { width: 96px; height: 96px; }
 body[data-page="app"] .mcp-ring i { width: 74px; height: 74px; font-size: 18px; }
+
+/* ===== Phone layout that matches the approved app design ===== */
+.mob-more { display: none; }
+@media (max-width: 959px) {
+  .mob-more { display: block; }
+  .mob-more .mm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 14px; }
+  .mob-more .mm-grid a { min-height: 46px; display: flex; align-items: center; padding: 0 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface2); color: var(--text); font-weight: 600; font-size: 14px; text-decoration: none; }
+  .mob-more .mm-row { display: flex; gap: 8px; }
+  .mob-more .mm-row .btn { flex: 1; min-height: 46px; border-radius: 14px; }
+
+  /* compact app header: avatar, greeting, bell */
+  body[data-page="app"] .side .brand { display: none; }
+  body[data-page="app"] .app { padding-top: 6px; }
+  body[data-page="app"] .top { display: flex !important; flex-direction: row !important; align-items: center !important; flex-wrap: nowrap; gap: 12px; padding: 16px 4px 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+  body[data-page="app"] .top-actions { display: contents; }
+  body[data-page="app"] .top .avatar { order: -2; width: 44px; height: 44px; flex: none; font-size: 15px; }
+  body[data-page="app"] .top > div:first-child { order: -1; flex: 1; min-width: 0; display: flex; flex-direction: column-reverse; }
+  body[data-page="app"] .top .chip, body[data-page="app"] .top .country-chip, body[data-page="app"] .top .theme-toggle, body[data-page="app"] #signOutBtn { display: none !important; }
+  body[data-page="app"] .top .sub { font-size: 12.5px !important; color: var(--muted); margin: 0 0 2px; text-transform: none; letter-spacing: 0; }
+  body[data-page="app"] .top h1 { font-size: 18px !important; letter-spacing: -.3px !important; font-weight: 700 !important; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body[data-page="app"] .top h1 em { color: inherit !important; }
+  body[data-page="app"] .top .bell-wrap { order: 5; }
+  body[data-page="app"] .top .bell { width: 44px; height: 44px; border-radius: 50%; }
+
+  /* level strip: compact like the design */
+  body[data-page="app"] .prog-strip { padding: 14px 16px !important; gap: 10px; }
+  body[data-page="app"] .prog-strip .ps-name { font-size: 16px !important; font-weight: 700; }
+  body[data-page="app"] .prog-strip .ps-note { font-size: 12px; }
+
+  /* overview order: hero, quick actions, level, recent activity, then the rest */
+  body[data-page="app"] #v-overview > .grid2:has(#ovActivity) { order: 4; }
+  body[data-page="app"] #v-overview > .stats { order: 5; }
+  body[data-page="app"] #v-overview > .grid2:not(:has(#ovActivity)) { order: 6; }
+
+  /* bottom bar: Home, Tasks, + (Creator), Wallet, Profile */
+  body[data-page="app"] .nav { overflow: visible !important; justify-content: space-around; align-items: center; height: 68px; padding: 0 8px !important; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+  body[data-page="app"] .nav .nav-more, body[data-page="app"] .nav a.sec[data-view]:not([data-view="profile"]), body[data-page="app"] .nav a[data-view="sessions"], body[data-page="app"] .nav a#adminLink { display: none !important; }
+  body[data-page="app"] .nav a { flex: 1 1 0; min-width: 0; min-height: 52px; font-size: 0 !important; gap: 3px; }
+  body[data-page="app"] .nav a > span { font-size: 0; }
+  body[data-page="app"] .nav a > span::after { font-size: 11px; font-weight: 600; }
+  body[data-page="app"] .nav a[data-view="overview"] { order: 1; }
+  body[data-page="app"] .nav a[data-view="overview"] > span::after { content: "Home"; }
+  body[data-page="app"] .nav a[data-view="tasks"] { order: 2; }
+  body[data-page="app"] .nav a[data-view="tasks"] > span::after { content: "Tasks"; }
+  body[data-page="app"] .nav a#mcpLink { order: 3; display: flex !important; flex: 0 0 54px; width: 54px; height: 54px; min-height: 0; margin-top: -26px; border-radius: 50% !important; background: #d9541e !important; color: #fff !important; border: 4px solid var(--bg); justify-content: center; align-items: center; padding: 0; }
+  body[data-page="app"] .nav a#mcpLink > span { display: none; }
+  body[data-page="app"] .nav a#mcpLink svg { display: none; }
+  body[data-page="app"] .nav a#mcpLink::before { content: ""; width: 24px; height: 24px; background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E"); }
+  body[data-page="app"] .nav a[data-view="earnings"] { order: 4; }
+  body[data-page="app"] .nav a[data-view="earnings"] > span::after { content: "Wallet"; }
+  body[data-page="app"] .nav a[data-view="profile"] { order: 5; display: flex !important; }
+  body[data-page="app"] .nav a[data-view="profile"] > span::after { content: "Profile"; }
+  body[data-page="app"] .nav a.active > span::after { color: #f3eee3; }
+  body[data-page="app"] .nav a:not(.active):not(#mcpLink) > span::after { color: #a49d8e; }
+  body[data-page="app"] .nav a.active svg { color: #d9541e; fill: #d9541e; stroke: #d9541e; }
+}
