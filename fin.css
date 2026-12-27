@@ -191,3 +191,25 @@ body[data-page="app"] .mcp-ring i { width: 74px; height: 74px; font-size: 18px; 
   body[data-page="app"] .nav a:not(.active):not(#mcpLink) > span::after { color: #a49d8e; }
   body[data-page="app"] .nav a.active svg { color: #d9541e; fill: #d9541e; stroke: #d9541e; }
 }
+
+/* ===== Fixes from phone screenshots (batch 6) ===== */
+/* 1. header title: ID selector so it beats theme.css/ui.css */
+@media (max-width: 959px) {
+  html body[data-page="app"] #pageTitle { font-size: 18px !important; line-height: 1.25 !important; font-weight: 700 !important; letter-spacing: -.3px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; min-width: 0; }
+  html body[data-page="app"] .top > div:first-child { min-width: 0; }
+}
+/* 2. calm, neutral stat tiles on every dashboard view (no random orange/green/black blocks) */
+html body[data-page="app"] .view .stats > .stat:not(.gold) { background: var(--surface) !important; color: var(--text) !important; border: 1px solid var(--line) !important; box-shadow: none !important; }
+html body[data-page="app"] .view .stats > .stat:not(.gold) .label, html body[data-page="app"] .view .stats > .stat:not(.gold) small { color: var(--muted) !important; opacity: 1 !important; }
+html body[data-page="app"] .view .stats > .stat:not(.gold) strong { color: var(--text) !important; }
+html body[data-page="app"] .view .stats > .stat:not(.gold)::before { background-color: rgba(var(--pri-rgb), .12) !important; }
+/* the one highlighted tile (Earnings > Available): quiet surface with an orange figure */
+html body[data-page="app"] .view .stats > .stat.gold { background: var(--surface) !important; border: 1px solid rgba(var(--pri-rgb), .45) !important; color: var(--text) !important; }
+html body[data-page="app"] .view .stats > .stat.gold .label, html body[data-page="app"] .view .stats > .stat.gold small { color: var(--muted) !important; }
+html body[data-page="app"] .view .stats > .stat.gold strong { color: var(--pri-text) !important; }
+/* 3. Creator page: smaller path cards */
+body[data-page="app"] .mcp-rate { font-size: 20px !important; }
+body[data-page="app"] .mcp-path { padding: 14px 16px; gap: 6px; }
+body[data-page="app"] .mcp-path b { font-size: 15px; }
+body[data-page="app"] .mcp-path small { font-size: 13px; }
+body[data-page="app"] .mcp-h1 { font-size: clamp(24px, 6.4vw, 30px) !important; }

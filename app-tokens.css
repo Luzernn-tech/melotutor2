@@ -1,0 +1,52 @@
+/* =====================================================
+   MELOTUTOR — SHARED THEME (light + dark)
+   Load LAST on every page. One place to change the look of the whole site.
+   Palette: cream + ink black, with one pop colour (burnt orange). Inter + one serif italic accent.
+===================================================== */
+
+:root, :root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3eee3; --surface: #fbf8f1; --surface2: #ebe4d5; --input: #fffdf8;
+  --line: #e0d8c6; --line-strong: #cfc5ae;
+  --text: #111111; --muted: #645e52; --muted2: #3f3a31;
+  --pri: #d9541e; --pri-hover: #bf4716; --pri-text: #b5441a; --pri-rgb: 217, 84, 30; --on-pri: #ffffff;
+  --ac: #8a7a5c; --ac-rgb: 138, 122, 92;
+  --ok: #1f7a4d; --ok-rgb: 31, 122, 77; --err: #b42318; --warn: #a15c07;
+  --ov-rgb: 17, 17, 17;
+  --serif: 'Instrument Serif', 'Playfair Display', Georgia, serif;
+  --shadow: 0 1px 2px rgba(17,17,17,.05), 0 8px 24px rgba(17,17,17,.06);
+  --shadow-lg: 0 2px 4px rgba(17,17,17,.06), 0 24px 56px rgba(17,17,17,.14);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111111; --surface: #1a1917; --surface2: #242220; --input: #151412;
+  --line: #2d2a26; --line-strong: #3e3a34;
+  --text: #f3eee3; --muted: #a49d8e; --muted2: #cfc8b8;
+  --pri: #e0592a; --pri-hover: #ee6b3c; --pri-text: #f48a58; --pri-rgb: 244, 138, 88; --on-pri: #ffffff;
+  --ac: #c9b99a; --ac-rgb: 201, 185, 154;
+  --ok: #4ade80; --ok-rgb: 74, 222, 128; --err: #f87171; --warn: #fbbf24;
+  --ov-rgb: 255, 255, 255;
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 30px rgba(0,0,0,.3);
+  --shadow-lg: 0 2px 4px rgba(0,0,0,.35), 0 28px 64px rgba(0,0,0,.5);
+}
+
+/* ---- map every older variable name onto the theme ---- */
+:root, :root[data-theme] {
+  --panel: var(--surface); --panel2: var(--surface2); --panel-light: var(--surface2);
+  --card: var(--surface); --card2: var(--surface);
+  --line2: var(--line-strong); --border: var(--line);
+  --gold: var(--pri); --gold2: var(--pri-text); --goldd: var(--pri-hover);
+  --gold-light: var(--pri-text); --gold-dark: var(--pri-hover);
+  --green: var(--ok);
+  --glow-amber: var(--pri-rgb); --glow-teal: var(--ac-rgb);
+  --glass-blur: none; --glass-shadow: var(--shadow);
+  --auth-bg: var(--bg); --auth-panel: var(--surface); --auth-panel-light: var(--surface2);
+  --auth-border: var(--line); --auth-gold: var(--pri); --auth-gold-light: var(--pri-text); --auth-gold-dark: var(--pri-hover);
+  --auth-text: var(--text); --auth-muted: var(--muted); --auth-input: var(--input);
+  --r: 16px;
+}
+
+
+/* third colour: deep teal, used for money, progress and "good" states. Cream, ink and orange are unchanged. */
+:root, :root[data-theme="light"] { --teal: #0e6b63; --teal-rgb: 14, 107, 99; --teal-text: #0b5a53; --teal-tint: rgba(14,107,99,.12); --or-tint: rgba(217,84,30,.11); }
+:root[data-theme="dark"] { --teal: #2fb5a5; --teal-rgb: 47, 181, 165; --teal-text: #5fd3c5; --teal-tint: rgba(47,181,165,.15); --or-tint: rgba(244,138,88,.14); }
