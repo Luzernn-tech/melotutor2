@@ -23,3 +23,17 @@
     if (e.key === '[') setNav(!body.classList.contains('nav-collapsed'));
   });
 })();
+
+/* Skip link for keyboard users */
+(function () {
+  function init() {
+    var m = document.querySelector('main, [role="main"]');
+    if (!m || document.querySelector('.skip-link')) return;
+    if (!m.id) m.id = 'main-content';
+    var a = document.createElement('a');
+    a.className = 'skip-link'; a.href = '#' + m.id; a.textContent = 'Skip to content';
+    a.addEventListener('click', function () { m.setAttribute('tabindex', '-1'); m.focus(); });
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
