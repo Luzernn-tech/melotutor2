@@ -207,3 +207,11 @@ body[data-page="home"] #learners.rv { opacity: 1 !important; transform: none !im
 .cta-alt { font-size: 13px; font-weight: 600; color: var(--muted2); text-decoration: none; } .cta-alt:hover { color: var(--text); text-decoration: underline; }
 @media (max-width: 720px) { .cta-tile { grid-template-columns: auto 1fr; } .cta-act { grid-column: 1 / -1; justify-content: space-between; } }
 .v-table .cta-tile { border-radius: 0; border-width: 0 0 1px; }
+
+/* active filter chips + country select */
+body[data-page="home"] .active-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 10px; }
+body[data-page="home"] .achip { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 6px 0 12px; border-radius: 20px; background: rgba(var(--pri-rgb), .12); color: var(--pri-text); font-size: 13px; font-weight: 600; }
+body[data-page="home"] .achip button { width: 26px; height: 26px; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 16px; cursor: pointer; }
+body[data-page="home"] .achip button:hover { background: rgba(var(--pri-rgb), .2); }
+body[data-page="home"] #countrySelect { max-width: 190px; }
+@media (max-width: 640px) { body[data-page="home"] #countrySelect { max-width: none; width: 100%; } }

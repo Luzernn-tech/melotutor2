@@ -474,6 +474,7 @@
   let currentLevel = 'all';
   let currentSort = 'featured';
   let searchQuery = '';
+  let currentCountry = 'all';
   let shortlist = JSON.parse(localStorage.getItem('mt_shortlist') || '[]');
   let activeLearner = null;
 
@@ -917,6 +918,31 @@
     const resetBtn = $('#resetBtn');
     const levelChips = $$('#levelFilters .fchip');
 
+    /* country filter and active-filter chips (created here so both language pages share them) */
+    const topRow = $('.toolbar-top');
+    if (topRow && !$('#countrySelect')) {
+      const cs = document.createElement('select');
+      cs.id = 'countrySelect'; cs.className = 'sort-select';
+      cs.setAttribute('aria-label', SW ? 'Chuja kwa nchi' : 'Filter by country');
+      cs.innerHTML = '<option value="all">' + (SW ? 'Nchi zote' : 'All countries') + '</option>';
+      cs.addEventListener('change', e => { currentCountry = e.target.value; renderCatalogue(); });
+      topRow.insertBefore(cs, $('#sortSelect'));
+    }
+    const statusBar = $('.status-bar');
+    if (statusBar && !$('#activeChips')) {
+      const ac = document.createElement('div');
+      ac.id = 'activeChips'; ac.className = 'active-chips'; ac.hidden = true;
+      statusBar.parentNode.insertBefore(ac, statusBar);
+      ac.addEventListener('click', e => {
+        const b = e.target.closest('button[data-clear]'); if (!b) return;
+        const k = b.getAttribute('data-clear');
+        if (k === 'q') { searchQuery = ''; if (searchInput) searchInput.value = ''; }
+        if (k === 'level') { currentLevel = 'all'; levelChips.forEach(c => c.classList.toggle('on', c.getAttribute('data-level') === 'all')); }
+        if (k === 'country') { currentCountry = 'all'; const cs = $('#countrySelect'); if (cs) cs.value = 'all'; }
+        renderCatalogue();
+      });
+    }
+
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
         searchQuery = e.target.value.toLowerCase().trim();
@@ -947,6 +973,8 @@
         searchQuery = '';
         currentLevel = 'all';
         currentSort = 'featured';
+        currentCountry = 'all';
+        if ($('#countrySelect')) $('#countrySelect').value = 'all';
 
         if (searchInput) searchInput.value = '';
         if (sortSelect) sortSelect.value = 'featured';
@@ -983,6 +1011,16 @@
       return;
     }
 
+    /* fill the country list from the real requests */
+    const cSel = $('#countrySelect');
+    if (cSel) {
+      const names = Array.from(new Set(learnersData.map(i => i.country))).sort((a, b) => a.replace(/^\S+\s/, '').localeCompare(b.replace(/^\S+\s/, '')));
+      if (cSel.options.length !== names.length + 1) {
+        cSel.innerHTML = '<option value="all">' + (SW ? 'Nchi zote' : 'All countries') + '</option>' + names.map(n => '<option value="' + escHtml(n) + '">' + escHtml(n) + '</option>').join('');
+        cSel.value = currentCountry;
+      }
+    }
+
     let filtered = learnersData.filter(item => {
       const matchLevel =
         currentLevel === 'all' || item.level === currentLevel;
@@ -995,7 +1033,9 @@
         item.levelName.toLowerCase().includes(searchQuery) ||
         item.code.toLowerCase().includes(searchQuery);
 
-      return matchLevel && matchSearch;
+      const matchCountry = currentCountry === 'all' || item.country === currentCountry;
+
+      return matchLevel && matchSearch && matchCountry;
     });
 
     if (currentSort === 'payout-desc') {
@@ -1016,8 +1056,19 @@
     if (resetBtn) {
       resetBtn.hidden =
         currentLevel === 'all' &&
+        currentCountry === 'all' &&
         !searchQuery &&
         currentSort === 'featured';
+    }
+
+    const chipBox = $('#activeChips');
+    if (chipBox) {
+      const chips = [];
+      if (searchQuery) chips.push(['q', '“' + searchQuery + '”']);
+      if (currentLevel !== 'all') { const lc = document.querySelector('#levelFilters .fchip[data-level="' + currentLevel + '"]'); chips.push(['level', lc ? lc.textContent : currentLevel]); }
+      if (currentCountry !== 'all') chips.push(['country', currentCountry]);
+      chipBox.hidden = chips.length === 0;
+      chipBox.innerHTML = chips.map(c => '<span class="achip">' + escHtml(c[1]) + '<button type="button" data-clear="' + c[0] + '" aria-label="' + (SW ? 'Ondoa kichujio' : 'Remove filter') + '">×</button></span>').join('');
     }
 
     if (totalMatching === 0) {
