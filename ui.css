@@ -149,3 +149,25 @@ details.fold-note .note { margin: 8px 0 0; }
 .skip-link { position: fixed; left: 12px; top: -60px; z-index: 1000; padding: 12px 16px; border-radius: 12px; background: #111; color: #f3eee3; font-weight: 600; font-size: 14px; text-decoration: none; transition: top .18s ease; }
 .skip-link:focus { top: 12px; outline: 2px solid var(--pri); outline-offset: 2px; }
 main:focus { outline: none; }
+
+/* inline validation + password strength (auth pages) */
+.field.invalid input, .field.invalid select { border-color: var(--err) !important; box-shadow: 0 0 0 3px rgba(180,35,24,.12); }
+.field-err { margin-top: 6px; color: var(--err); font-size: 12.5px; font-weight: 600; }
+.pw-meter { display: none; align-items: center; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.pw-meter:not([data-s=""]) { display: flex; }
+.pw-meter .pw-bars { display: flex; gap: 4px; flex: 1; max-width: 140px; }
+.pw-meter .pw-bars i { height: 5px; flex: 1; border-radius: 5px; background: var(--line-strong); }
+.pw-meter[data-s="0"] .pw-bars i:nth-child(1) { background: var(--err); }
+.pw-meter[data-s="1"] .pw-bars i:nth-child(1) { background: var(--warn); }
+.pw-meter[data-s="2"] .pw-bars i:nth-child(-n+2) { background: var(--pri); }
+.pw-meter[data-s="3"] .pw-bars i { background: var(--ok); }
+.pw-meter .pw-lbl { font-weight: 600; color: var(--muted); }
+.field .pw-meter { display: none; flex-direction: row; align-items: center; }
+.field .pw-meter:not([data-s=""]) { display: flex; }
+.field .pw-meter > span { display: block; width: auto; margin: 0; text-align: left; position: static; }
+.field .pw-meter .pw-bars { display: flex; flex: none; width: 120px; }
+.field .pw-meter .pw-bars { height: 5px; align-self: center; }
+.field .pw-meter .pw-bars i { display: block; height: 5px; min-height: 0; margin: 0; padding: 0; font-size: 0; }
+.field .pw-meter { min-height: 0 !important; height: auto !important; }
+.field .pw-meter { align-self: start; }
+.field:has(.pw-meter) { align-content: start; }
