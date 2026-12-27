@@ -2,22 +2,22 @@
 body[data-page="app"] .card, body[data-page="app"] .stat { border-radius: 20px !important; }
 
 /* Balance hero */
-body[data-page="app"] .card.cta {
+body[data-page="app"] #v-overview .card.cta {
   position: relative; overflow: hidden; isolation: isolate;
   background: #111111 !important; color: #f3eee3 !important;
   border: 1px solid #111 !important; border-radius: 28px !important;
   padding: 24px !important;
 }
-html[data-theme="dark"] body[data-page="app"] .card.cta { background: #0b0a09 !important; border-color: #2d2a26 !important; }
-body[data-page="app"] .card.cta::before { content: ""; position: absolute; z-index: -1; right: -70px; top: -80px; width: 240px; height: 240px; border-radius: 50%; background: #d9541e; }
-body[data-page="app"] .card.cta::after { content: ""; position: absolute; z-index: -1; right: 70px; bottom: -70px; width: 150px; height: 150px; border-radius: 50%; background: #bf4716; opacity: .6; }
-body[data-page="app"] .card.cta .label { color: #cfc8b8 !important; }
-body[data-page="app"] .card.cta .big { color: #f3eee3 !important; font-size: clamp(36px, 9vw, 48px); font-weight: 800; letter-spacing: -1.6px; margin: 8px 0 14px; }
-body[data-page="app"] .card.cta .note { color: #cfc8b8 !important; font-size: 12.5px; }
-body[data-page="app"] .card.cta .cta-acts { display: flex; flex-wrap: wrap; gap: 10px; }
-body[data-page="app"] .card.cta .btn { min-height: 46px; border-radius: 14px; font-weight: 700; }
-body[data-page="app"] .card.cta .btn-gold { background: #f3eee3 !important; color: #111 !important; border: 0 !important; }
-body[data-page="app"] .card.cta .btn-ghost { background: rgba(17,17,17,.5) !important; color: #f3eee3 !important; border: 1px solid rgba(243,238,227,.32) !important; }
+html[data-theme="dark"] body[data-page="app"] #v-overview .card.cta { background: #0b0a09 !important; border-color: #2d2a26 !important; }
+body[data-page="app"] #v-overview .card.cta::before { content: ""; position: absolute; z-index: -1; right: -70px; top: -80px; width: 240px; height: 240px; border-radius: 50%; background: #d9541e; }
+body[data-page="app"] #v-overview .card.cta::after { content: ""; position: absolute; z-index: -1; right: 70px; bottom: -70px; width: 150px; height: 150px; border-radius: 50%; background: #bf4716; opacity: .6; }
+body[data-page="app"] #v-overview .card.cta .label { color: #cfc8b8 !important; }
+body[data-page="app"] #v-overview .card.cta .big { color: #f3eee3 !important; font-size: clamp(36px, 9vw, 48px); font-weight: 800; letter-spacing: -1.6px; margin: 8px 0 14px; }
+body[data-page="app"] #v-overview .card.cta .note { color: #cfc8b8 !important; font-size: 12.5px; }
+body[data-page="app"] #v-overview .card.cta .cta-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+body[data-page="app"] #v-overview .card.cta .btn { min-height: 46px; border-radius: 14px; font-weight: 700; }
+body[data-page="app"] #v-overview .card.cta .btn-gold { background: #f3eee3 !important; color: #111 !important; border: 0 !important; }
+body[data-page="app"] #v-overview .card.cta .btn-ghost { background: rgba(17,17,17,.5) !important; color: #f3eee3 !important; border: 1px solid rgba(243,238,227,.32) !important; }
 
 /* Quick actions */
 .qa { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
@@ -46,10 +46,23 @@ body[data-page="app"] .avatar { background: #111 !important; color: #f3eee3 !imp
 }
 @media (min-width: 960px) { .qa { max-width: 560px; } }
 
-body[data-page="app"] .card.cta .cta-acts a.btn.btn-ghost { background: rgba(17,17,17,.55) !important; color: #f3eee3 !important; border: 1px solid rgba(243,238,227,.35) !important; box-shadow: none !important; }
-body[data-page="app"] .card.cta::before { width: 200px; height: 200px; right: -60px; top: -70px; }
+body[data-page="app"] #v-overview .card.cta .cta-acts a.btn.btn-ghost { background: rgba(17,17,17,.55) !important; color: #f3eee3 !important; border: 1px solid rgba(243,238,227,.35) !important; box-shadow: none !important; }
+body[data-page="app"] #v-overview .card.cta::before { width: 200px; height: 200px; right: -60px; top: -70px; }
 @media (min-width: 720px) { body[data-page="app"] .top { padding: 18px 22px !important; } }
 html[data-theme="dark"] body[data-page="app"] .avatar { background: #d9541e !important; color: #fff !important; }
 @media (max-width: 959px) { html[data-theme="dark"] body[data-page="app"] .nav { border: 1px solid #2d2a26 !important; } }
 body[data-page="app"] .qa { margin: 4px 0 2px; }
 @media (min-width: 960px) { body[data-page="app"] .qa { max-width: 688px; } }
+
+/* Withdraw card (Earnings): wallet style */
+body[data-page="app"] #wdCard { border-radius: 24px !important; }
+body[data-page="app"] #wdCard h2 { font-size: 18px; letter-spacing: -.3px; }
+body[data-page="app"] #wdAmount { font-size: 30px; font-weight: 800; letter-spacing: -1px; min-height: 60px; border-radius: 16px; }
+body[data-page="app"] #wdCard .quick { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
+body[data-page="app"] #wdCard .quick button { flex: 1 1 0; min-height: 44px; border-radius: 22px; font-weight: 600; }
+body[data-page="app"] #wdCard .quick button.gold { background: #111; color: #f3eee3; border-color: #111; }
+html[data-theme="dark"] body[data-page="app"] #wdCard .quick button.gold { background: #f3eee3; color: #111; border-color: #f3eee3; }
+body[data-page="app"] #wdBtn { min-height: 52px; border-radius: 16px; font-size: 16px; font-weight: 700; background: #bf4716 !important; color: #fff !important; border: 0 !important; }
+body[data-page="app"] #wdCard .acct-list > * { border-radius: 16px; }
+body[data-page="app"] #v-earnings .stats .stat strong { font-size: 24px; }
+body[data-page="app"] #v-earnings .card h2, body[data-page="app"] #v-tasks .card h2 { letter-spacing: -.3px; }
