@@ -111,3 +111,20 @@ body[data-page="home"] .earn-tabs button[aria-selected="true"] { background: var
   .hx-chip.live strong::before { margin-right: 5px; width: 7px; height: 7px; }
   .hx-visual { min-height: 300px; } .hx-float { font-size: 12px; padding: 8px 12px; } .hx-float.a { top: 0; }
 }
+
+/* ---------- no sideways stretching ---------- */
+html, body[data-page="home"] { overflow-x: clip; max-width: 100%; }
+.hx::before, .hx::after, .hx-bg { max-width: 60vw; }
+.hx-bg { left: 30%; }
+body[data-page="home"] .fchips, body[data-page="home"] .fchip-row { max-width: 100%; overflow-x: auto; }
+
+/* ---------- pinned hero, glass sheet slides over it ---------- */
+.hx { position: sticky; top: 64px; z-index: 0; }
+.sheet { position: relative; z-index: 2; margin: 18px -6px 0; padding: 22px 14px 8px; border-radius: 30px 30px 0 0; background: rgba(251,248,241,.78); border: 1px solid var(--glass-line); border-bottom: 0; -webkit-backdrop-filter: blur(26px) saturate(170%); backdrop-filter: blur(26px) saturate(170%); box-shadow: 0 -24px 60px rgba(60,40,20,.16); }
+[data-theme="dark"] .sheet { background: rgba(24,22,20,.74); }
+.sheet::before { content: ""; display: block; width: 44px; height: 5px; margin: -8px auto 14px; border-radius: 99px; background: var(--line-strong, #d3c9b2); }
+.sheet > section:first-child { margin-top: 0; }
+@media (min-width: 900px) { .sheet { margin: 26px -14px 0; padding: 30px 28px 8px; } }
+@media (max-width: 380px) { body[data-page="home"] .nav-right { gap: 6px; } body[data-page="home"] #currBtn, body[data-page="home"] .curr { padding: 0 8px; } }
+.sheet > #learners { padding-top: 0; margin-top: 0; }
+@media (max-width: 400px) { .top-in { gap: 8px; } .nav-right { gap: 6px !important; } .menu-toggle { width: 40px !important; } }

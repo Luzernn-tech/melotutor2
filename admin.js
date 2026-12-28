@@ -481,19 +481,29 @@
   }
   function vEmail(alive) {
     var SEG = [['all', 'All users'], ['unpaid_cert', 'Unpaid certificate leads'], ['certified', 'Certified tutors'], ['no_task', 'Never done a task']];
-    return Promise.all([q(sb.from('email_broadcasts').select('*').order('created_at', { ascending: false }).limit(8)), q(sb.from('email_queue').select('broadcast_id,status').limit(10000))]).then(function (r) {
-      if (!alive()) return; var bcs = r[0] || [], qs = r[1] || [], st = {};
-      qs.forEach(function (x) { var s = st[x.broadcast_id] = st[x.broadcast_id] || { queued: 0, sent: 0, failed: 0, skipped: 0 }; s[x.status] = (s[x.status] || 0) + 1; });
-      var waiting = qs.filter(function (x) { return x.status === 'queued'; }).length;
-      render('<div class="card p" style="max-width:720px"><h2>Message users by email</h2><p class="sub">Sent from hello@melotutor.site. Replies go to your Gmail. Up to 290 emails go out per day; anything left sends automatically every 15 minutes.</p><div class="form">' +
+    return sb.rpc('admin_email_stats').then(function (r) {
+      if (!alive()) return;
+      if (r.error) return render('<div class="card p" style="max-width:720px"><h2>Email</h2><p class="sub">Could not load the email figures: ' + esc(r.error.message) + '</p></div>');
+      var S = r.data || {}, bcs = S.broadcasts || [], waiting = S.queued || 0, cap = S.cap || 290, used = S.sent_24h || 0, room = Math.max(0, cap - used);
+      var fmtT = function (t) { return t ? new Date(t).toLocaleString('en-GB', { timeZone: 'Africa/Nairobi', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'none yet'; };
+      var tile = function (l, v, n) { return '<div style="padding:14px;border-radius:14px;background:var(--surface2,#ebe4d5)"><div class="muted" style="font-size:12px">' + l + '</div><div style="font-size:24px;font-weight:800;letter-spacing:-.02em">' + Number(v).toLocaleString('en-US') + '</div>' + (n ? '<div class="muted" style="font-size:12px">' + n + '</div>' : '') + '</div>'; };
+      var dayRows = (S.days || []).map(function (d) { return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line,#e0d8c6)"><span>' + new Date(d.d + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) + '</span><b>' + d.n + ' sent</b></div>'; }).join('');
+      var pct = Math.min(100, Math.round(used / cap * 100));
+      var stats = '<div class="card p" style="max-width:720px"><div class="card-head"><div><h2>Email sending</h2><p class="sub">Exact figures. The limit is ' + cap + ' emails in any rolling 24 hours, not per calendar day.</p></div></div>' +
+        '<div style="display:flex;justify-content:space-between;gap:10px;margin-top:6px"><b>' + used + ' of ' + cap + ' used in the last 24 hours</b><span class="muted">' + room + ' available now</span></div>' +
+        '<div style="height:12px;border-radius:99px;background:var(--surface2,#ebe4d5);margin:8px 0;overflow:hidden"><div style="height:100%;width:' + pct + '%;border-radius:99px;background:' + (pct >= 100 ? '#b42318' : '#0e6b63') + '"></div></div>' +
+        '<p class="muted" style="margin:0 0 14px;font-size:13px">' + (room === 0 && S.next_free_at ? 'Full. The next slot opens at ' + fmtT(S.next_free_at) + ' (Nairobi time). ' : '') + 'Last email sent: ' + fmtT(S.last_sent_at) + '.</p>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">' + tile('Sent today (Nairobi)', S.sent_today || 0, 'since midnight') + tile('Waiting to send', waiting, 'sends automatically') + tile('Sent in total', S.sent_total || 0, '') + tile('Failed', S.failed || 0, 'will not retry') + tile('Skipped', S.skipped || 0, 'unsubscribed or not needed') + '</div>' +
+        (dayRows ? '<h3 style="margin:18px 0 4px;font-size:14px">Last 7 days</h3>' + dayRows : '') + '</div>';
+      render(stats + '<div class="card p" style="max-width:720px;margin-top:14px"><h2>Message users by email</h2><p class="sub">Sent from hello@melotutor.site. Replies go to your Gmail. Up to 290 emails go out in any 24 hours; anything left sends automatically every 15 minutes.</p><div class="form">' +
         '<div class="two"><label>Who gets it<select class="select" id="eSeg">' + SEG.map(function (s) { return '<option value="' + s[0] + '">' + s[1] + '</option>'; }).join('') + '</select></label><label>Country code <span class="hint">(optional, e.g. KE)</span><input class="input" id="eCty" maxlength="2"></label></div>' +
         '<p class="muted" id="eCnt" style="margin:0">Counting\u2026</p>' +
         '<label>Subject<input class="input" id="eSub" maxlength="120"></label>' +
         '<label>Message <span class="hint">(use {{name}} for their first name; leave a blank line between paragraphs)</span><textarea class="textarea" id="eBody" rows="9"></textarea></label>' +
         '<div class="two"><label>Button text <span class="hint">(optional)</span><input class="input" id="eCl" maxlength="40" placeholder="Finish my certification"></label><label>Button link <span class="hint">(https://)</span><input class="input" id="eCu" placeholder="https://melotutor.site/certification"></label></div>' +
         '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-ghost" id="eTest">Send me a test</button><button class="btn btn-primary" id="eGo">Queue and send</button></div><div class="muted" id="eMsg"></div></div></div>' +
-        '<div class="card p" style="max-width:720px;margin-top:14px"><div class="card-head"><div><h2>Sending status</h2><p class="sub">' + waiting + ' waiting to send</p></div><button class="btn btn-ghost sm" id="eNext">Send next batch now</button></div>' +
-        (bcs.length ? table(['Subject', 'Sent', 'Waiting', 'Failed', 'Date'], bcs.map(function (b) { var s = st[b.id] || {}; return '<tr><td><b>' + esc(b.subject) + '</b><br><span class="muted">' + esc(b.segment) + (b.country ? ' \u00b7 ' + esc(b.country) : '') + '</span></td><td class="num">' + (s.sent || 0) + '</td><td class="num">' + (s.queued || 0) + '</td><td class="num">' + (s.failed || 0) + '</td><td class="nowrap">' + U.date(b.created_at) + '</td></tr>'; }), 'Nothing sent yet') : '<div class="empty">Nothing sent yet.</div>') + '</div>');
+        '<div class="card p" style="max-width:720px;margin-top:14px"><div class="card-head"><div><h2>Every message</h2><p class="sub">' + waiting + ' waiting to send. Automatic follow-ups are included.</p></div><button class="btn btn-ghost sm" id="eNext">Send next batch now</button></div>' +
+        (bcs.length ? table(['Message', 'Sent', 'Waiting', 'Failed', 'Date'], bcs.map(function (b) { var s = b; return '<tr><td><b>' + esc(b.subject) + '</b><br><span class="muted">' + esc(b.segment) + (b.country ? ' \u00b7 ' + esc(b.country) : '') + '</span></td><td class="num">' + (s.sent || 0) + '</td><td class="num">' + (s.queued || 0) + '</td><td class="num">' + (s.failed || 0) + '</td><td class="nowrap">' + U.date(b.created_at) + '</td></tr>'; }), 'Nothing sent yet') : '<div class="empty">Nothing sent yet.</div>') + '</div>');
       function seg() { return $('#eSeg').value; }
       function cty() { return $('#eCty').value.trim().toUpperCase() || null; }
       function say(t, bad) { var m = $('#eMsg'); m.textContent = t; m.style.color = bad ? 'var(--err)' : ''; }
