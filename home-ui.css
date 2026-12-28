@@ -135,3 +135,24 @@ body[data-page="home"] .fchips, body[data-page="home"] .fchip-row { max-width: 1
   body[data-page="home"] .shortlist-btn { padding: 0 8px; }
   body[data-page="home"] .nav-right { gap: 5px !important; min-width: 0; }
 }
+
+/* ---------- photo banners ---------- */
+.hx-ring { overflow: hidden; }
+.hx-ring img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; mix-blend-mode: multiply; opacity: .75; }
+.hx-ring::after { z-index: 1; }
+.pic-banner { position: relative; isolation: isolate; display: grid; min-height: 260px; margin: 30px 0; border-radius: 28px; overflow: hidden; background: linear-gradient(135deg, #d9541e, #0e6b63); color: #fff; box-shadow: var(--glass-shadow); }
+.pic-banner img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.pic-banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20,17,14,.82) 0%, rgba(20,17,14,.55) 55%, rgba(20,17,14,.15) 100%); }
+.pb-b::before { background: linear-gradient(90deg, rgba(6,52,48,.85) 0%, rgba(6,52,48,.55) 55%, rgba(6,52,48,.12) 100%); }
+.pb-copy { align-self: end; display: grid; gap: 10px; justify-items: start; padding: 24px 22px; max-width: 520px; }
+.pb-tag { padding: 5px 12px; border-radius: 99px; background: rgba(255,255,255,.18); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.3); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.pb-copy h3 { margin: 0; font-size: clamp(22px, 5.6vw, 32px); line-height: 1.12; letter-spacing: -.03em; font-weight: 800; }
+.pb-copy p { margin: 0; color: rgba(255,255,255,.85); font-size: 14.5px; line-height: 1.55; }
+.pb-copy .btn { margin-top: 4px; min-height: 48px; border-radius: 14px !important; background: #fff !important; color: #141311 !important; border: 0 !important; font-weight: 800; }
+.pb-copy .btn.ghost { background: rgba(255,255,255,.16) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.4) !important; }
+@media (min-width: 900px) { .pic-banner { min-height: 320px; } .pb-copy { padding: 36px; } }
+.expand-banner { background: linear-gradient(135deg, var(--or-tint), var(--teal-tint)) !important; border: 1px solid var(--glass-line) !important; }
+body[data-page="home"] .pic-banner .pb-copy h3 { color: #fff !important; }
+body[data-page="home"] .pic-banner .pb-copy p { color: rgba(255,255,255,.88) !important; }
+body[data-page="home"] .pic-banner .pb-copy .btn { background: #fff !important; color: #141311 !important; }
+body[data-page="home"] .pic-banner .pb-copy .btn.ghost { background: rgba(255,255,255,.16) !important; color: #fff !important; }
