@@ -359,6 +359,7 @@
     renderProgress();
     renderAccounts();
     renderNotifs();
+    helpHint(lifetime);
   }
 
   function renderBars() {
@@ -612,13 +613,11 @@
         : 'You can withdraw up to ' + kes(d.withdrawable) + ' right now.';
     }).catch(function () {});
     $('wdRules').innerHTML = [
-      'Minimum withdrawal: ' + kes(CONFIG.minWithdrawal) + '.',
+      'Minimum withdrawal: ' + kes(CONFIG.minWithdrawal) + '. Fee: KSh 45 per withdrawal.',
       'Payouts are processed ' + CONFIG.processingText + '.',
-      'Fees: ' + CONFIG.feesText + '.',
-      'Get paid by M-Pesa, Airtel Money, Mixx by Yas, HaloPesa or bank transfer, in Kenya or Tanzania.',
-      'Each payout account has its own password, which you enter every time you withdraw to it.',
-      'You can only withdraw your available balance. Pending earnings clear after MeloTutor verifies the session.'
-    ].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+      'Each payout account has its own password.',
+      'More answers are in the <a class="link" href="help#wd-limits">help &amp; guide</a>.'
+    ].map(function (t) { return '<li>' + (t.indexOf('<a ') > -1 ? t : esc(t)) + '</li>'; }).join('');
     $('wdPolicy').textContent = 'Minimum withdrawal: ' + kes(CONFIG.minWithdrawal) + '. Processing time: ' + CONFIG.processingText + '. Fees: ' + CONFIG.feesText + '. You will see the status of every request below.';
 
     const list = D.withdrawals.filter(function (w) { return wdFilter === 'all' || w.status === wdFilter; });
@@ -970,6 +969,7 @@
 
     const failText = res.error ? (res.error.message || 'Could not submit the request. Please try again.') : (res.data && !res.data.ok ? res.data.message : '');
     if (failText) {
+      try { sessionStorage.setItem('mt_wd_fail', String(Number(sessionStorage.getItem('mt_wd_fail') || 0) + 1)); } catch (e) {}
       /* refresh so the lock state is right, then show the reason */
       await loadAll();
       render();
@@ -978,6 +978,7 @@
     $('wdAmount').value = '';
     await loadAll();
     render();
+    try { sessionStorage.removeItem('mt_wd_fail'); } catch (e) {}
     msg('Withdrawal requested' + (res.data && res.data.reference ? ' (' + res.data.reference + ')' : '') + '. You can follow it in the history below.', 'ok');
   });
 
@@ -1037,6 +1038,26 @@
     return '<div class="pbar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div>';
   }
   function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+
+
+  /* ---------- gentle nudge to the guide when someone looks stuck ---------- */
+  function helpHint(lifetime) {
+    const box = $('helpHint'); if (!box) return;
+    let h = null;
+    let fails = 0; try { fails = Number(sessionStorage.getItem('mt_wd_fail') || 0); } catch (e) {}
+    const rej = (D.subs || []).filter(function (x) { return x.status === 'rejected'; }).length;
+    const ageDays = D.profile && D.profile.created_at ? (Date.now() - new Date(D.profile.created_at).getTime()) / 864e5 : 0;
+    if (fails > 0) h = { k: 'wd', t: 'Trouble withdrawing?', x: 'See the limits, the fee and the usual reasons a request is declined.', l: 'help#wd-why' };
+    else if (balance >= CONFIG.minWithdrawal && withdrawGated()) h = { k: 'gate', t: 'Your balance is ready', x: 'Take part in Referrals or the Creator Programme to open withdrawals. Here is how.', l: 'help#wd-why' };
+    else if (rej > 0) h = { k: 'rej', t: 'A task was not approved', x: 'Read why tasks get rejected and how to score better next time.', l: 'help#task-rej' };
+    else if (ageDays > 2 && !(lifetime > 0) && !balance) h = { k: 'new', t: 'New here? Start with the guide', x: 'A two-minute read on how earning and withdrawing work.', l: 'help#how' };
+    if (!h) { box.hidden = true; return; }
+    let key = 'mt_hh_' + h.k, off = false; try { off = localStorage.getItem(key) === new Date().toDateString(); } catch (e) {}
+    if (off) { box.hidden = true; return; }
+    $('hhTitle').textContent = h.t; $('hhText').textContent = h.x; $('hhLink').setAttribute('href', h.l);
+    $('hhX').onclick = function () { try { localStorage.setItem(key, new Date().toDateString()); } catch (e) {} box.hidden = true; };
+    box.hidden = false;
+  }
 
   function renderProgress() {
     const p = D.prog;
