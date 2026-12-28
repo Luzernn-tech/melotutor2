@@ -128,3 +128,10 @@ body[data-page="home"] .fchips, body[data-page="home"] .fchip-row { max-width: 1
 @media (max-width: 380px) { body[data-page="home"] .nav-right { gap: 6px; } body[data-page="home"] #currBtn, body[data-page="home"] .curr { padding: 0 8px; } }
 .sheet > #learners { padding-top: 0; margin-top: 0; }
 @media (max-width: 400px) { .top-in { gap: 8px; } .nav-right { gap: 6px !important; } .menu-toggle { width: 40px !important; } }
+@media (max-width: 420px) {
+  body[data-page="home"] .top-in { gap: 6px; padding-left: 10px; padding-right: 10px; }
+  body[data-page="home"] .brand { gap: 6px; font-size: 15px; } body[data-page="home"] .brand-mark { width: 32px; height: 32px; }
+  body[data-page="home"] .currency-trigger { padding: 0 8px; font-size: 12px; }
+  body[data-page="home"] .shortlist-btn { padding: 0 8px; }
+  body[data-page="home"] .nav-right { gap: 5px !important; min-width: 0; }
+}
