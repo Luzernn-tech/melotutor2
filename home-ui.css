@@ -156,3 +156,8 @@ body[data-page="home"] .pic-banner .pb-copy h3 { color: #fff !important; }
 body[data-page="home"] .pic-banner .pb-copy p { color: rgba(255,255,255,.88) !important; }
 body[data-page="home"] .pic-banner .pb-copy .btn { background: #fff !important; color: #141311 !important; }
 body[data-page="home"] .pic-banner .pb-copy .btn.ghost { background: rgba(255,255,255,.16) !important; color: #fff !important; }
+
+/* ---------- one normal scroll: no pinned hero, no sheet ---------- */
+.hx { position: relative !important; top: auto !important; }
+.sheet { margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.sheet::before { display: none !important; }
