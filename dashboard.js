@@ -581,6 +581,7 @@
     $('invLink').value = D.refCode ? inviteUrl() : 'Your link is not ready yet.';
     $('invCopy').disabled = !D.refCode;
     $('invShare').hidden = !(D.refCode && navigator.share);
+    if ($('invWa')) { $('invWa').hidden = !D.refCode; if (D.refCode) $('invWa').href = 'https://wa.me/?text=' + encodeURIComponent('Become a certified Swahili tutor and earn on MeloTutor: ' + inviteUrl()); }
     $('invStats').innerHTML = [['People invited', D.invites.length], ['Earned from invites', kes(earned)], ['Waiting on certificate', D.invites.length - rewarded.length]]
       .map(function (p) { return '<div class="stat"><div class="label">' + p[0] + '</div><strong>' + p[1] + '</strong></div>'; }).join('');
     $('invList').innerHTML = D.invites.length ? D.invites.map(function (i) {

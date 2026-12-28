@@ -465,3 +465,29 @@ details.tr pre { max-height: 220px; margin: 8px 0 0; padding: 10px; overflow: au
 @media (min-width: 760px) { .help-hint { flex-direction: row; align-items: center; justify-content: space-between; } .hh-acts .btn { flex: none; } }
 #v-overview > .help-hint { order: 3; }
 #v-overview .ov-top > .prog-strip { order: 3; }
+
+/* ---- referrals + certificate polish ---- */
+#v-invite > .card.cta { position: relative; overflow: hidden; display: grid; gap: 12px; padding: 20px; border: 0; border-radius: 26px; background: #141311; color: #f3eee3; }
+#v-invite > .card.cta::before, #v-invite > .card.cta::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+#v-invite > .card.cta::before { width: 150px; height: 150px; right: -40px; top: -50px; background: #d9541e; }
+#v-invite > .card.cta::after { width: 100px; height: 100px; right: 60px; top: -44px; background: #1f8f83; }
+#v-invite > .card.cta > * { position: relative; }
+#v-invite > .card.cta h2 { color: #f3eee3; font-size: 20px; letter-spacing: -.03em; max-width: 78%; }
+#v-invite > .card.cta .note, #v-invite > .card.cta summary { color: #c9c1b1; }
+#v-invite .invite-link { grid-template-columns: minmax(0, 1fr); }
+#v-invite .invite-link .field { background: rgba(243,238,227,.1); border: 1px solid rgba(243,238,227,.2); color: #f3eee3; border-radius: 14px; font-size: 13.5px; }
+#v-invite .invite-link .btn-gold { background: #d9541e; color: #fff; }
+#v-invite .invite-link .btn:not(.btn-gold), #v-invite .inv-wa { background: rgba(243,238,227,.14); border: 1px solid rgba(243,238,227,.22); color: #f3eee3; }
+.inv-wa { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 14px; font-weight: 700; }
+#v-invite .dmsg { color: #8be0d4; }
+.inv-steps { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.inv-steps li { display: grid; gap: 6px; justify-items: start; padding: 10px; border-radius: 14px; background: rgba(243,238,227,.08); font-size: 12px; line-height: 1.35; color: #c9c1b1; }
+.inv-steps b { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #1f8f83; color: #fff; font-size: 12px; }
+@media (min-width: 760px) { #v-invite .invite-link { grid-template-columns: minmax(0, 1fr) auto auto; } }
+.cert-card { background: linear-gradient(160deg, var(--or-tint), var(--teal-tint) 70%, var(--surface)); }
+.cert-frame { border: 6px solid #fff; border-radius: 14px; box-shadow: 0 24px 50px rgba(60,40,20,.22); }
+.cert-actions .btn { flex: 1 1 140px; }
+#v-invite > .card.cta::before { width: 110px; height: 110px; right: -30px; top: -40px; }
+#v-invite > .card.cta::after { width: 70px; height: 70px; right: 56px; top: -34px; }
+#v-invite > .card.cta h2 { max-width: 62%; }
+#v-invite .dmsg:empty { display: none; }
