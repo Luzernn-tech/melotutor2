@@ -10,8 +10,10 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', m === 'dark' ? '#111111' : '#f3eee3');
   }
-  apply(stored() || system());
-  if (window.matchMedia) {
+  // The public site is always light. Only the signed-in area and admin can switch.
+  var SWITCHABLE = /\/(dashboard|mcp|task|mcp-guides|merge-programmes|admin)(\.html)?\/?$/i.test(location.pathname);
+  apply(SWITCHABLE ? (stored() || system()) : 'light');
+  if (SWITCHABLE && window.matchMedia) {
     var mq = matchMedia('(prefers-color-scheme: dark)');
     var on = function () { if (!stored()) apply(system()); };
     if (mq.addEventListener) mq.addEventListener('change', on); else if (mq.addListener) mq.addListener(on);
@@ -20,6 +22,7 @@
              '<svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
   function toggle() { var n = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; try { localStorage.setItem(KEY, n); } catch (e) { /* ignore */ } apply(n); }
   function wire() {
+    if (!SWITCHABLE) { Array.prototype.forEach.call(document.querySelectorAll('[data-theme-toggle]'), function (b) { b.remove(); }); return; }
     var btns = document.querySelectorAll('[data-theme-toggle]');
     if (!btns.length) {
       var b = document.createElement('button');
