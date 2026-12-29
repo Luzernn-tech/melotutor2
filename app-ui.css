@@ -491,3 +491,12 @@ details.tr pre { max-height: 220px; margin: 8px 0 0; padding: 10px; overflow: au
 #v-invite > .card.cta::after { width: 70px; height: 70px; right: 56px; top: -34px; }
 #v-invite > .card.cta h2 { max-width: 62%; }
 #v-invite .dmsg:empty { display: none; }
+
+/* streak */
+.streak { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; background: var(--teal-tint); border-color: transparent; }
+.streak .st-txt { display: grid; gap: 2px; min-width: 0; }
+.streak .st-txt b { font-size: 16px; letter-spacing: -.02em; color: var(--teal-text); }
+.streak .st-txt span { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+.st-dots { display: flex; gap: 5px; flex: none; }
+.st-dots i { width: 11px; height: 11px; border-radius: 50%; background: rgba(var(--teal-rgb), .2); }
+.st-dots i.on { background: var(--teal); box-shadow: 0 0 0 3px rgba(var(--teal-rgb), .18); }

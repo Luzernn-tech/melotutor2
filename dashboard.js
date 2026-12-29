@@ -512,7 +512,22 @@
   const KIND = { translation: 'Translation', transcription: 'Transcription', questions: 'Questions', marking: 'Marking' };
   const wc = function (s) { const m = String(s || '').trim().match(/\S+/g); return m ? m.length : 0; };
   const mmss = function (n) { n = Math.round(n || 0); return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); };
+  function renderStreak() {
+    const el = $('streakCard'); if (!el || !window.sb) return;
+    sb.rpc('my_streak').then(function (r) {
+      const s = r && r.data; if (!s) return;
+      const cur = Number(s.current) || 0, best = Number(s.best) || 0, today = !!s.today;
+      const filled = cur ? ((cur - 1) % 7) + 1 : 0;
+      let dots = ''; for (let i = 1; i <= 7; i++) dots += '<i class="' + (i <= filled ? 'on' : '') + '"></i>';
+      const title = cur ? plural(cur, 'day') + ' in a row' : 'Start your streak';
+      const sub = today ? 'Done for today. Come back tomorrow to keep it going.' : (cur ? 'Complete a task today to keep your streak alive.' : 'Complete a task today to begin.');
+      el.innerHTML = '<div class="st-txt"><b>' + title + '</b><span>' + sub + (best > cur ? ' Best: ' + plural(best, 'day') + '.' : '') + '</span></div><div class="st-dots" aria-hidden="true">' + dots + '</div>';
+      el.hidden = false;
+    }, function () {});
+  }
+
   function renderTasks() {
+    renderStreak();
     (function () { const e = $('taskNext'); if (!e) return; const n = new Date(Date.now() + 3 * 3600e3); const ms = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1) - n.getTime(); const h = Math.floor(ms / 3600e3), m = Math.floor(ms % 3600e3 / 60000); e.textContent = '(next set in ' + (h ? h + 'h ' : '') + m + 'm).'; })();
     const taken = {};
     D.subs.forEach(function (x) { taken[x.task_id] = x; });
