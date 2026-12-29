@@ -3,7 +3,7 @@
   'use strict';
   var U = window.AUI, $ = U.$, esc = U.esc, sb = window.sb;
   var main = $('#main'), SECTIONS = [
-    ['overview', 'Overview', 'home', 'Growth, revenue and what needs you'], ['users', 'Users', 'users', 'Everyone who joined, with filters'],
+    ['today', 'Today', 'home', 'What happened today and what needs you'], ['overview', 'Overview', 'home', 'Growth, revenue and what needs you'], ['users', 'Users', 'users', 'Everyone who joined, with filters'],
     ['approvals', 'Approvals', 'check', 'Applications, certificates, orders, reservations'], ['sessions', 'Sessions', 'cal', 'Upcoming, overdue and recurring'],
     ['money', 'Payouts', 'cash', 'Withdrawals and earnings'], ['tasks', 'Tasks', 'task', 'Teaching tasks and submissions'],
     ['requests', 'Learner requests', 'req', 'Requests tutors can reserve'], ['referrals', 'Referrals', 'gift', 'Invites and rewards'],
@@ -42,7 +42,7 @@
     $('#nav').innerHTML = SECTIONS.map(function (s) { return '<a href="#' + s[0] + '" data-s="' + s[0] + '">' + U.ic(s[2]) + '<span>' + s[1] + '</span><span class="cnt" id="cnt-' + s[0] + '" hidden></span></a>'; }).join('');
   }
   function go() {
-    var h = (location.hash || '#overview').slice(1); if (!SECTIONS.some(function (s) { return s[0] === h; })) h = 'overview';
+    var h = (location.hash || '#today').slice(1); if (!SECTIONS.some(function (s) { return s[0] === h; })) h = 'overview';
     cur = h; var s = SECTIONS.filter(function (x) { return x[0] === h; })[0];
     U.$$('#nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.s === h); });
     $('#pageTitle').textContent = s[1]; $('#pageSub').textContent = s[3]; document.title = s[1] + ' | MeloTutor Admin';
@@ -51,7 +51,7 @@
   }
   function load() {
     var my = ++tok; loading();
-    var fn = { overview: vOverview, users: vUsers, approvals: vApprovals, sessions: vSessions, money: vMoney, tasks: vTasks, requests: vRequests, referrals: vReferrals, announce: vAnnounce, funnel: vFunnel, email: vEmail, mcp: vMcp, flags: vFlags, audit: vAudit }[cur];
+    var fn = { today: vToday, overview: vOverview, users: vUsers, approvals: vApprovals, sessions: vSessions, money: vMoney, tasks: vTasks, requests: vRequests, referrals: vReferrals, announce: vAnnounce, funnel: vFunnel, email: vEmail, mcp: vMcp, flags: vFlags, audit: vAudit }[cur];
     Promise.resolve().then(function () { return fn(function () { return my === tok; }); }).catch(function (e) { render('<div class="card p"><div class="empty">Could not load: ' + esc(e.message || e) + '</div></div>'); });
   }
   function setBadge(id, n) { var b = $('#cnt-' + id); if (!b) return; b.hidden = !n; b.textContent = n > 99 ? '99+' : n; }
@@ -67,6 +67,32 @@
     });
   }
 
+  /* ---------- TODAY ---------- */
+  function vToday(alive) {
+    return sb.rpc('admin_today').then(function (r) {
+      if (!alive()) return; if (r.error || !r.data) throw new Error(r.error ? r.error.message : 'No data');
+      var d = r.data, n = U.n;
+      var cmp = function (a, b) { var t = a - b; return '<span class="d ' + (t >= 0 ? 'up' : 'down') + '">' + (t >= 0 ? '\u25b2 ' : '\u25bc ') + Math.abs(t) + ' vs yesterday (' + b + ')</span>'; };
+      var kpi = function (label, v, sub) { return '<div class="card kpi"><div class="k">' + label + '</div><div class="v">' + v + '</div><div class="sub">' + (sub || '') + '</div></div>'; };
+      var conv = d.pay_clicks_today ? Math.round(d.sales_today / d.pay_clicks_today * 100) + '% of pay taps' : 'no pay taps yet';
+      var todo = function (label, count, hash, extra) { return '<a class="card p todo' + (count ? ' on' : '') + '" href="#' + hash + '" style="display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:inherit"><span><b>' + label + '</b>' + (extra ? '<br><span class="muted">' + extra + '</span>' : '') + '</span><span class="tag ' + (count ? 'warn' : 'ok') + '">' + (count ? count + ' waiting' : 'All clear') + '</span></a>'; };
+      var max = Math.max.apply(null, (d.week || []).map(function (x) { return Math.max(x.signups, x.sales * 5, 1); }));
+      var bars = (d.week || []).map(function (x) { var dt = new Date(x.day + 'T00:00:00'); return '<div style="flex:1;display:grid;gap:4px;justify-items:center"><div style="display:flex;align-items:flex-end;gap:3px;height:90px"><i title="' + x.signups + ' signups" style="width:11px;border-radius:5px 5px 0 0;background:#0e6b63;height:' + Math.max(4, x.signups / max * 100) + '%"></i><i title="' + x.sales + ' sales" style="width:11px;border-radius:5px 5px 0 0;background:#d9541e;height:' + Math.max(4, x.sales * 5 / max * 100) + '%"></i></div><small class="muted">' + dt.toLocaleDateString('en-GB', { weekday: 'short' }) + '</small><small><b>' + x.sales + '</b></small></div>'; }).join('');
+      render('<div class="kpis">' + kpi('Sales today', n(d.sales_today), cmp(d.sales_today, d.sales_yesterday) + ' \u00b7 ' + conv) + kpi('Signups today', n(d.signups_today), cmp(d.signups_today, d.signups_yesterday)) + kpi('Pay taps today', n(d.pay_clicks_today), cmp(d.pay_clicks_today, d.pay_clicks_yesterday)) + kpi('Certificate views', n(d.views_cert_today), 'Emails sent today: ' + n(d.emails_sent_today) + ' \u00b7 waiting: ' + n(d.emails_waiting)) + '</div>' +
+        '<div class="card p"><div class="card-head"><div><h2>Needs you</h2><p class="sub">Tap a row to open it.</p></div></div><div style="display:grid;gap:10px">' +
+        todo('Tasks to review', d.tasks_to_review, 'tasks') + todo('Withdrawals waiting', d.withdrawals_waiting, 'money', d.withdrawals_waiting ? U.kes(d.withdrawals_waiting_kes) + ' to send' : '') + todo('Creator posts to review', d.creator_posts, 'mcp') + todo('Certificates pending', d.certs_pending, 'approvals') + '</div></div>' +
+        '<div class="card p" style="margin-top:14px"><div class="card-head"><div><h2>Last 7 days</h2><p class="sub"><span style="color:#0e6b63">\u25a0</span> signups &nbsp; <span style="color:#d9541e">\u25a0</span> sales (bar is 5\u00d7 scale, number below is sales)</p></div></div><div style="display:flex;gap:6px;align-items:flex-end">' + bars + '</div></div>');
+    });
+  }
+  function subChecks(s, t) {
+    var out = [], sec = s.submitted_at && s.started_at ? (new Date(s.submitted_at) - new Date(s.started_at)) / 1000 : null, lim = (t.time_limit_min || 0) * 60;
+    if (sec != null) { var m = Math.floor(sec / 60), ss = Math.round(sec % 60); out.push('<span class="muted">Took ' + m + 'm ' + ss + 's of ' + t.time_limit_min + 'm</span>'); if (lim && sec < lim * 0.25) out.push('<span class="tag bad">Very fast</span>'); else if (lim && sec < lim * 0.4) out.push('<span class="tag warn">Fast</span>'); }
+    var chars = 0, parts = 0; if (s.answers && typeof s.answers === 'object') Object.keys(s.answers).forEach(function (k) { chars += String(s.answers[k] == null ? '' : s.answers[k]).length; parts++; });
+    if (t.kind === 'translation' || t.kind === 'questions') { out.push('<span class="muted">' + chars + ' characters</span>'); var need = t.kind === 'translation' ? (t.source_text || '').length * 0.6 : 90 * Math.max(parts, 1); if (need && chars < need) out.push('<span class="tag bad">Short</span>'); }
+    var g = s.integrity || {}; if (g.pasteAttempts > 0) out.push('<span class="tag warn">Paste tried \u00d7' + g.pasteAttempts + '</span>'); if (g.copyAttempts > 0) out.push('<span class="tag warn">Copy tried \u00d7' + g.copyAttempts + '</span>');
+    if (g.keystrokes != null && g.keystrokes < 20 && t.kind !== 'marking') out.push('<span class="tag bad">Barely typed</span>');
+    return out.join('<br>');
+  }
   /* ---------- OVERVIEW ---------- */
   function vOverview(alive) {
     return fetchStats().then(function (S) {
@@ -296,7 +322,7 @@
         if (!alive()) return; var pend = subs.filter(function (s) { return s.status === 'submitted' || s.status === 'pending' || s.status === 'review'; });
         var rv = TK.tab === 'review';
         render('<div class="card p"><div class="card-head"><div class="tabs" style="border:0"><button data-tab="review" class="' + (rv ? 'on' : '') + '">To review<span class="cnt">' + pend.length + '</span></button><button data-tab="all" class="' + (!rv ? 'on' : '') + '">Task library<span class="cnt">' + tasks.length + '</span></button></div>' + (rv ? (pend.length ? '<button class="btn btn-primary sm" id="tAll">Approve all (' + pend.length + ')</button>' : '') : '<button class="btn btn-primary sm" id="tNew">New task</button>') + '</div>' +
-          (rv ? table(['Tutor', 'Task', 'Auto score', 'Submitted', ''], pend.map(function (s) { var t = tm[s.task_id] || {}; return '<tr><td>' + userCell(pm[s.user_id], s.user_id) + '</td><td>' + esc(t.title || '-') + '<br><span class="muted">' + esc(t.kind || '') + ' · pays ' + U.kes(t.payout_kes) + '</span></td><td>' + esc(s.score == null ? '-' : s.score + '/' + (t.max_score || '')) + '</td><td class="nowrap">' + U.dt(s.submitted_at) + '</td><td><div class="row-actions"><button class="btn btn-ghost sm" data-act="view" data-id="' + s.id + '">View</button><button class="btn ok sm" data-act="ap" data-id="' + s.id + '" data-pay="' + (t.payout_kes || 0) + '">Approve</button><button class="btn no sm" data-act="rj" data-id="' + s.id + '">Reject</button></div></td></tr>'; }), 'Nothing waiting for review') :
+          (rv ? table(['Tutor', 'Task', 'Auto score', 'Checks', 'Submitted', ''], pend.map(function (s) { var t = tm[s.task_id] || {}; return '<tr><td>' + userCell(pm[s.user_id], s.user_id) + '</td><td>' + esc(t.title || '-') + '<br><span class="muted">' + esc(t.kind || '') + ' · pays ' + U.kes(t.payout_kes) + '</span></td><td>' + esc(s.score == null ? '-' : s.score + '/' + (t.max_score || '')) + '</td><td style="font-size:12.5px">' + subChecks(s, t) + '</td><td class="nowrap">' + U.dt(s.submitted_at) + '</td><td><div class="row-actions"><button class="btn btn-ghost sm" data-act="view" data-id="' + s.id + '">View</button><button class="btn ok sm" data-act="ap" data-id="' + s.id + '" data-pay="' + (t.payout_kes || 0) + '">Approve</button><button class="btn no sm" data-act="rj" data-id="' + s.id + '">Reject</button></div></td></tr>'; }), 'Nothing waiting for review') :
             table(['Task', 'Kind', '#Max', '#Pays KSh', 'Active', ''], tasks.map(function (t) { return '<tr><td><b>' + esc(t.title) + '</b></td><td>' + esc(t.kind) + '</td><td class="num">' + t.max_score + '</td><td class="num">' + U.n(t.payout_kes) + '</td><td>' + U.tag(t.is_active ? 'active' : 'paused') + '</td><td><div class="row-actions"><button class="btn btn-ghost sm" data-act="edit" data-id="' + t.id + '">Edit</button><button class="btn btn-ghost sm" data-act="tog" data-id="' + t.id + '" data-on="' + (t.is_active ? 0 : 1) + '">' + (t.is_active ? 'Pause' : 'Activate') + '</button></div></td></tr>'; }), 'No tasks')) + '</div>');
         U.$$('[data-tab]').forEach(function (b) { b.onclick = function () { TK.tab = b.dataset.tab; load(); }; });
         if (!rv) {
