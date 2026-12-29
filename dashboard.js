@@ -1059,10 +1059,11 @@
     else if (balance >= CONFIG.minWithdrawal && withdrawGated()) h = { k: 'gate', t: 'Your balance is ready', x: 'Take part in Referrals or the Creator Programme to open withdrawals. Here is how.', l: 'help#wd-why' };
     else if (rej > 0) h = { k: 'rej', t: 'A task was not approved', x: 'Read why tasks get rejected and how to score better next time.', l: 'help#task-rej' };
     else if (ageDays > 2 && !(lifetime > 0) && !balance) h = { k: 'new', t: 'New here? Start with the guide', x: 'A two-minute read on how earning and withdrawing work.', l: 'help#how' };
+    else if (D.refCode && !(D.mcp && D.mcp.joined) && (D.subs || []).some(function (x) { return x.status === 'approved'; })) h = { k: 'share', t: 'Earn KSh 65 for every friend you invite', x: 'Your first task is approved. Send your link to a friend who wants to learn or teach Swahili.', l: 'https://wa.me/?text=' + encodeURIComponent('Become a certified Swahili tutor and earn on MeloTutor: ' + inviteUrl()), b: 'Share on WhatsApp', ext: true };
     if (!h) { box.hidden = true; return; }
     let key = 'mt_hh_' + h.k, off = false; try { off = localStorage.getItem(key) === new Date().toDateString(); } catch (e) {}
     if (off) { box.hidden = true; return; }
-    $('hhTitle').textContent = h.t; $('hhText').textContent = h.x; $('hhLink').setAttribute('href', h.l);
+    $('hhTitle').textContent = h.t; $('hhText').textContent = h.x; $('hhLink').setAttribute('href', h.l); $('hhLink').textContent = h.b || 'Open the guide'; if (h.ext) { $('hhLink').setAttribute('target', '_blank'); $('hhLink').setAttribute('rel', 'noopener noreferrer'); } else { $('hhLink').removeAttribute('target'); }
     $('hhX').onclick = function () { try { localStorage.setItem(key, new Date().toDateString()); } catch (e) {} box.hidden = true; };
     box.hidden = false;
   }

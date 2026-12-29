@@ -82,7 +82,7 @@
   }
 
   function submitForm() {
-    return '<form class="mcp-form" id="pf" novalidate><p class="mcp-sub" style="margin:0 0 6px">Post your videos first. Then, <b>24 or more hours later</b>, paste the links to <b>3 to 5 video posts</b> and send them together. Submitting 1 or 2 is not accepted.</p>' +
+    return '<form class="mcp-form" id="pf" novalidate><p class="mcp-sub" style="margin:0 0 6px">Post your videos first. Then, <b>24 or more hours later</b>, paste the links to <b>3 to 5 video posts</b> (Reels, TikToks or Shorts, <b>never Stories</b>) and send them together. Submitting 1 or 2 is not accepted.</p>' +
       '<label>Platform<select id="pfPlat">' + PLAT.map(function (p) { return '<option>' + p + '</option>'; }).join('') + '</select></label>' +
       [1, 2, 3, 4, 5].map(function (i) { return '<label>Post link ' + i + (i > 3 ? ' (optional)' : '') + '<input class="pfUrl" type="url" inputmode="url" placeholder="https://"></label>'; }).join('') +
       '<label class="agree"><input type="checkbox" id="pfOk"> All of these are <b>videos</b> (not photos or screenshots), each caption has at least two hashtags including <b>#melotutor</b> and <b>#mcp</b>, and each was posted 24 or more hours ago. I understand that posts breaking the rules are rejected and not paid</label>' +
@@ -98,6 +98,7 @@
       var urls = Array.prototype.map.call(document.querySelectorAll('.pfUrl'), function (i) { return i.value.trim(); }).filter(Boolean);
       if (urls.length < 3) return say('Submit at least 3 posts at a time. 1 or 2 are not accepted.', 'err');
       if (urls.some(function (u) { return !/^https?:\/\/\S{8,}$/i.test(u); })) return say('Each link must be the full post link, starting with https://', 'err');
+      if (urls.some(function (u) { return /\/(stories|story)(\/|\?|$)/i.test(u) || /instagram\.com\/s\//i.test(u); })) return say('That looks like a Story link. Stories vanish after 24 hours and cannot be approved. Post a Reel, TikTok or Short and paste that link.', 'err');
       if (!$('pfOk').checked) return say('Tick the box to confirm your posts are videos with the required hashtags, posted 24+ hours ago.', 'err');
       $('pfGo').disabled = true; say('Sending…');
       sb.rpc('mcp_submit_batch', { p_platform: $('pfPlat').value, p_urls: urls, p_note: $('pfNote').value.trim() }).then(function (r) {
