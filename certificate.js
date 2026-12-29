@@ -6,7 +6,7 @@
 ===================================================== */
 (function () {
   'use strict';
-  var NAVY = '#1a1816', GOLD = '#a8832a', GOLD2 = '#d8bb6a', INK = '#344054', MUTE = '#667085';
+  var NAVY = '#0b4f49', GOLD = '#a8832a', GOLD2 = '#d8bb6a', INK = '#344054', MUTE = '#667085';
   var SERIF = "'Cormorant Garamond', Georgia, 'Times New Roman', serif";
   var SCRIPT = "'Pinyon Script', 'Brush Script MT', cursive";
   var SANS = "Inter, system-ui, sans-serif";
@@ -74,7 +74,7 @@
     c.save();
     [[-1, -0.18], [1, 0.18]].forEach(function (s) {
       c.save(); c.translate(cx, cy + 40); c.rotate(s[1]);
-      var g = c.createLinearGradient(0, 0, 0, 104); g.addColorStop(0, '#2b2723'); g.addColorStop(1, '#141210');
+      var g = c.createLinearGradient(0, 0, 0, 104); g.addColorStop(0, '#0e6b63'); g.addColorStop(1, '#093f3a');
       c.fillStyle = g; c.beginPath(); c.moveTo(s[0] * 6, 0); c.lineTo(s[0] * 62, 0); c.lineTo(s[0] * 62, 104); c.lineTo(s[0] * 34, 86); c.lineTo(s[0] * 6, 104); c.closePath(); c.fill();
       c.strokeStyle = GOLD2; c.lineWidth = 2; c.stroke(); c.restore();
     });
@@ -207,7 +207,7 @@
     c.textAlign = 'right'; c.fillStyle = MUTE; c.font = '600 12px ' + SANS; if ('letterSpacing' in c) c.letterSpacing = '3px';
     c.fillText('STATUS', W - 150, 806);
     if ('letterSpacing' in c) c.letterSpacing = '0px';
-    c.fillStyle = '#047857'; c.font = '700 20px ' + SANS; c.fillText(o.sample ? 'Sample' : '\u2713 Verified tutor', W - 150, 834);
+    c.fillStyle = '#0e6b63'; c.font = '700 20px ' + SANS; c.fillText(o.sample ? 'Sample' : '\u2713 Verified tutor', W - 150, 834);
     c.fillStyle = MUTE; c.font = '400 12px ' + SANS; c.fillText('Valid while in good standing', W - 150, 854);
   }
 
