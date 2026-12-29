@@ -154,3 +154,11 @@ body[data-page="home"] .pic-banner .pb-copy .btn.ghost { background: rgba(255,25
 .hx { position: relative !important; top: auto !important; }
 .sheet { margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .sheet::before { display: none !important; }
+
+/* request modal: glass + teal accent */
+body[data-page="home"] .modal { background: rgba(251,248,241,.9) !important; -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%); border: 1px solid rgba(255,255,255,.8) !important; border-radius: 26px !important; box-shadow: 0 30px 80px rgba(40,25,10,.3) !important; }
+body[data-page="home"] .backdrop { background: rgba(30,22,14,.45) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+body[data-page="home"] .m-tab.on { color: var(--teal-text) !important; border-color: var(--teal) !important; }
+body[data-page="home"] .modal .eyebrow { color: var(--teal-text); }
+body[data-page="home"] .modal input:focus, body[data-page="home"] .modal select:focus, body[data-page="home"] .modal textarea:focus { border-color: var(--teal) !important; box-shadow: 0 0 0 4px rgba(var(--teal-rgb), .14) !important; outline: 0; }
+body[data-page="home"] .modal .btn:not(.ghost):not(.sec) { background: linear-gradient(135deg, #e8602a, #bf4716) !important; color: #fff !important; border: 0 !important; border-radius: 14px !important; box-shadow: 0 10px 22px rgba(217,84,30,.28); }
