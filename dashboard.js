@@ -187,7 +187,14 @@
       q(sb.from('withdrawals').select('id,amount_kes,method,status,reference,created_at').eq('tutor_id', uid).order('created_at', { ascending: false })),
       q(sb.from('learner_requests').select('id,learner_display_name,country,level,goal,schedule_text,duration_minutes,payout_kes,slots_available,avatar_url').eq('status', 'open').order('posted_at', { ascending: false }).limit(12)),
       q(sb.from('certificates').select('status,certificate_title,created_at').eq('user_id', uid).order('created_at', { ascending: false })),
-      quiet(sb.from('tasks').select('id,kind,title,instructions,payout_kes,time_limit_min,source_text,audio_seconds').eq('is_active', true).order('created_at', { ascending: false })),
+      quiet(sb.rpc('my_daily_tasks').then(function (r) {
+        const ids = (r.data || []).map(function (x) { return typeof x === 'object' && x ? Object.values(x)[0] : x; });
+        if (r.error || !ids.length) return { data: [], error: r.error };
+        return sb.from('tasks').select('id,kind,title,instructions,payout_kes,time_limit_min,source_text,audio_seconds').in('id', ids).then(function (t) {
+          if (t.data) t.data.sort(function (a, b) { return ids.indexOf(a.id) - ids.indexOf(b.id); });
+          return t;
+        });
+      })),
       quiet(sb.from('submissions').select('id,task_id,status,score,review_note,payout_kes,submitted_at,tasks(title,kind,max_score)').eq('user_id', uid).order('started_at', { ascending: false })),
       quiet(sb.rpc('my_invites')),
       quiet(sb.rpc('my_referral_code')),
@@ -525,7 +532,7 @@
         '<h3>' + esc(t.title) + '</h3>' +
         '<p>' + esc(t.instructions || '') + '</p>' +
         '<div class="task-meta"><span>' + esc(t.time_limit_min) + ' min</span>' + (t.kind === 'translation' && t.source_text ? '<span>' + wc(t.source_text) + ' words \u00b7 EN \u2192 SW</span>' : '') + (t.kind === 'transcription' ? '<span>Audio' + (t.audio_seconds ? ' \u00b7 ' + mmss(t.audio_seconds) : '') + '</span>' : '') + (t.max_score ? '<span>Max ' + esc(t.max_score) + ' pts</span>' : '') + '</div>' + action + '</div>';
-    }).join('') : '<div class="empty">No tasks open right now. Check back soon.</div>';
+    }).join('') : '<div class="empty">You have completed every task we have for now. New tasks are added regularly, so check back soon.</div>';
 
     $('subList').innerHTML = D.subs.length ? D.subs.map(function (x) {
       const t = x.tasks || D.tasks.find(function (q) { return q.id === x.task_id; }) || {};
