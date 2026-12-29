@@ -521,7 +521,7 @@
       let dots = ''; for (let i = 1; i <= 7; i++) dots += '<i class="' + (i <= filled ? 'on' : '') + '"></i>';
       const title = cur ? plural(cur, 'day') + ' in a row' : 'Start your streak';
       const sub = today ? 'Done for today. Come back tomorrow to keep it going.' : (cur ? 'Complete a task today to keep your streak alive.' : 'Complete a task today to begin.');
-      el.innerHTML = '<div class="st-txt"><b>' + title + '</b><span>' + sub + (best > cur ? ' Best: ' + plural(best, 'day') + '.' : '') + '</span></div><div class="st-dots" aria-hidden="true">' + dots + '</div>';
+      el.innerHTML = '<div class="st-txt"><b>' + title + '</b><span>' + sub + (best > cur ? ' Best: ' + plural(best, 'day') + '.' : '') + ' Every 7 approved days in a row earns KSh 50.' + '</span></div><div class="st-dots" aria-hidden="true">' + dots + '</div>';
       el.hidden = false;
     }, function () {});
   }
