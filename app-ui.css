@@ -500,3 +500,14 @@ details.tr pre { max-height: 220px; margin: 8px 0 0; padding: 10px; overflow: au
 .st-dots { display: flex; gap: 5px; flex: none; }
 .st-dots i { width: 11px; height: 11px; border-radius: 50%; background: rgba(var(--teal-rgb), .2); }
 .st-dots i.on { background: var(--teal); box-shadow: 0 0 0 3px rgba(var(--teal-rgb), .18); }
+
+/* polish pass */
+@media (max-width: 959px) { .main { padding-bottom: calc(112px + env(safe-area-inset-bottom)); } }
+#v-overview .card.cta::before { top: -52px; right: -30px; width: 136px; height: 136px; }
+#v-overview .card.cta::after { top: -34px; right: 84px; width: 76px; height: 76px; }
+.qa a:nth-child(3) .ic { background: rgba(224,160,40,.18); color: #8a5a00; }
+.qa a:nth-child(4) .ic { background: rgba(17,17,17,.08); color: var(--text); }
+:root[data-theme="dark"] .qa a:nth-child(3) .ic { color: #f0c060; }
+.prog-strip { padding: 12px 14px; gap: 8px; border-radius: 20px; }
+.ps-note { font-size: 12px; line-height: 1.35; }
+#v-overview { gap: 14px; }
