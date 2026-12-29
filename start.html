@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3eee3">
+<title>Beginner's guide | MeloTutor</title>
+<meta name="description" content="New to MeloTutor? A simple step-by-step guide: create your account, get certified, do tasks, choose a programme and withdraw.">
+<link rel="canonical" href="https://melotutor.site/start">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app-tokens.css?v=20261228k">
+<script src="theme.js?v=20261228k"></script>
+<style>
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg,#f3eee3);color:var(--text,#111);font-family:Inter,system-ui,sans-serif;line-height:1.55;position:relative}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(80px);pointer-events:none}
+body::before{width:340px;height:340px;right:-110px;top:-90px;background:rgba(217,84,30,.3)}
+body::after{width:300px;height:300px;left:-110px;bottom:-90px;background:rgba(14,107,99,.26)}
+.sg{max-width:760px;margin:0 auto;padding:18px 16px 70px}
+.sg-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.sg-brand{display:flex;align-items:center;gap:9px;font-weight:800;text-decoration:none;color:inherit}
+.sg-brand i{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#d9541e;color:#fff;font-style:normal}
+.sg-top a.l{font-weight:700;font-size:14px;color:#bf4716;text-decoration:none}
+.sg-hero{padding:26px 20px;border-radius:26px;color:#fff;background:radial-gradient(circle at 90% 8%,rgba(255,255,255,.22),transparent 40%),linear-gradient(150deg,#e8602a,#c2410c 58%,#0e6b63 135%);box-shadow:0 20px 44px rgba(194,65,12,.28)}
+.sg-hero small{display:inline-block;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);font-weight:700;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.sg-hero h1{margin:14px 0 8px;font-size:clamp(28px,7.5vw,40px);line-height:1.08;letter-spacing:-.035em;font-weight:800}
+.sg-hero p{margin:0;max-width:520px;opacity:.92;font-size:15.5px}
+.sg-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:15px;font-weight:800;font-size:14.5px;text-decoration:none}
+.btn.w{background:#fff;color:#7a2e0f}.btn.g{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45)}
+.btn.o{background:linear-gradient(135deg,#e8602a,#bf4716);color:#fff;box-shadow:0 10px 22px rgba(217,84,30,.3)}
+h2{margin:34px 0 12px;font-size:22px;letter-spacing:-.03em}
+.steps{display:grid;gap:12px;counter-reset:s}
+.st{position:relative;padding:18px 16px 16px 66px;border-radius:22px;background:rgba(251,248,241,.78);border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 28px rgba(60,40,20,.08);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.st::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:37px;height:37px;border-radius:13px;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#e8602a,#bf4716)}
+.st:nth-child(even)::before{background:linear-gradient(135deg,#14877d,#0e6b63)}
+.st h3{margin:0 0 4px;font-size:17px;letter-spacing:-.02em}
+.st p{margin:0 0 8px;color:var(--muted2,#4b463d);font-size:14.5px}
+.st ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--muted2,#4b463d)}
+.st .tag{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;background:rgba(14,107,99,.12);color:#0b5a53}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fact{padding:14px;border-radius:18px;background:rgba(251,248,241,.78);border:1px solid rgba(255,255,255,.85)}
+.fact span{display:block;font-size:11.5px;color:var(--muted,#6b655a);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.fact b{display:block;margin-top:3px;font-size:21px;letter-spacing:-.03em}
+.fact small{color:var(--muted,#6b655a);font-size:12px}
+.tips{display:grid;gap:10px}
+.tip{padding:14px 16px;border-radius:18px;background:rgba(14,107,99,.1);color:#0b4f49;font-size:14.5px}
+.tip b.h{display:block;margin-bottom:2px}
+.warn{background:rgba(217,84,30,.1);color:#7a2e0f}
+dl{margin:0;display:grid;gap:8px}
+dl div{padding:12px 14px;border-radius:16px;background:rgba(251,248,241,.78);border:1px solid rgba(255,255,255,.85)}
+dt{font-weight:800;font-size:14.5px}dd{margin:2px 0 0;font-size:14px;color:var(--muted2,#4b463d)}
+.end{margin-top:34px;padding:22px 18px;border-radius:24px;text-align:center;background:rgba(251,248,241,.85);border:1px solid rgba(255,255,255,.9)}
+.end h2{margin:0 0 6px}.end p{margin:0 0 14px;color:var(--muted2,#4b463d)}
+.end .btn{margin:4px}
+.end .btn.t{background:rgba(14,107,99,.12);color:#0b5a53}
+@media(min-width:640px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.st{padding-left:74px}}
+</style>
+</head>
+<body data-page="start">
+<main class="sg" id="main">
+  <div class="sg-top"><a class="sg-brand" href="/"><i>M</i>MeloTutor</a><a class="l" href="login">Log in</a></div>
+
+  <section class="sg-hero">
+    <small>Beginner's guide</small>
+    <h1>New here? Start in 6 simple steps.</h1>
+    <p>No experience needed. This guide shows exactly how to join, get certified, start earning and take your money out. It takes about 5 minutes to read.</p>
+    <div class="sg-acts"><a class="btn w" href="signup">Create free account</a><a class="btn g" href="#steps">Read the steps</a></div>
+  </section>
+
+  <h2>The key numbers</h2>
+  <div class="grid">
+    <div class="fact"><span>Sign up</span><b>Free</b><small>no card needed</small></div>
+    <div class="fact"><span>Certificate</span><b>$1.00</b><small>one time</small></div>
+    <div class="fact"><span>Withdraw from</span><b>KSh 645</b><small>fee KSh 45</small></div>
+    <div class="fact"><span>Payout time</span><b>24 hours</b><small>or less</small></div>
+  </div>
+
+  <h2 id="steps">Step by step</h2>
+  <div class="steps">
+    <article class="st"><h3>Create your account</h3>
+      <p>Tap <b>Create free account</b>. Enter your full legal name, pick a username, choose your country and add your email and a password.</p>
+      <ul><li>Use an email you can open. It is how we match your payment and send updates.</li><li>Your full name appears on your certificate, so spell it correctly.</li></ul>
+      <span class="tag">Takes 1 minute</span></article>
+
+    <article class="st"><h3>Get your Tutor Certificate</h3>
+      <p>Pay the one-time <b>$1.00</b> certificate fee on the certification page. Payment opens on our secure partner, Chariow, in a new tab. Choose mobile money and approve the prompt on your phone.</p>
+      <ul><li>Use the <b>same email</b> you signed up with.</li><li>Keep the MeloTutor page open. It updates by itself within a minute and your dashboard opens.</li><li>Paid but nothing happened? Tap <b>Check my payment</b>, or message us on WhatsApp.</li></ul>
+      <span class="tag">One time only</span></article>
+
+    <article class="st"><h3>Do your daily tasks</h3>
+      <p>Open <b>Tasks</b> on your dashboard. You get up to 4 new tasks every day: translating a passage into Swahili, marking a learner's paragraph, or answering teaching questions.</p>
+      <ul><li>Each task is timed and you get one attempt, so read everything first.</li><li>Take your time and write full answers. Rushed or very short answers are not accepted.</li><li>We review every task before it is paid. Approved tasks add money to your balance.</li><li>Do a task every day for a streak. Seven approved days in a row earn a KSh 50 bonus.</li></ul>
+      <span class="tag">Up to 4 a day</span></article>
+
+    <article class="st"><h3>Choose how to grow: Referrals or Creator</h3>
+      <p>To open withdrawals you take part in one programme. You pick <b>one</b>. They do not combine.</p>
+      <ul><li><b>Referrals:</b> share your link. You earn <b>KSh 65</b> for every friend who joins and qualifies.</li><li><b>Creator Programme:</b> post short videos about MeloTutor. Faceless videos (Path A) pay $0.27 each. Face-to-camera videos (Path B) pay $0.50 and rise to $2.00 as you level up, with up to $10 a day at the top level.</li></ul>
+      <span class="tag">Pick the one that suits you</span></article>
+
+    <article class="st"><h3>Teach live sessions (optional)</h3>
+      <p>Learners post requests on the site. When you are ready, open a request, read the brief and ask for a slot. Sessions pay between $4 and $6 each.</p>
+      <span class="tag">Extra income</span></article>
+
+    <article class="st"><h3>Withdraw your money</h3>
+      <p>Go to <b>Earnings</b>, add your mobile money account once and request a withdrawal. The minimum is <b>KSh 645</b> and the fee is <b>KSh 45</b>. Requests are processed within 24 hours.</p>
+      <ul><li>Each payout account has its own password, so only you can send money to it.</li><li>If a request is declined, the reason is shown. Open the Help page for the usual causes.</li></ul>
+      <span class="tag">Within 24 hours</span></article>
+  </div>
+
+  <h2>If you choose the Creator Programme</h2>
+  <div class="tips">
+    <div class="tip warn"><b class="h">Post Reels, not Stories.</b>Stories disappear after 24 hours, so they cannot be checked and are always rejected. Post a normal video (Instagram Reel, TikTok, Facebook Reel or YouTube Short) and paste that link.</div>
+    <div class="tip"><b class="h">Every video needs</b>at least two hashtags including <b>#melotutor</b> and <b>#mcp</b>, and you must say in the video that it is for the Creator Programme.</div>
+    <div class="tip"><b class="h">Submit 3 to 5 videos together</b>and only after each video has been public for 24 hours. No AI voices, faces or video.</div>
+  </div>
+
+  <h2>Tips from day one</h2>
+  <div class="tips">
+    <div class="tip"><b class="h">Quality beats speed.</b>One careful, complete answer is worth more than four rushed ones.</div>
+    <div class="tip"><b class="h">Check every day.</b>New tasks open at 00:00 Nairobi time, and your streak grows with each approved day.</div>
+    <div class="tip"><b class="h">Never share your password</b>or your payout password with anyone. MeloTutor will never ask for it.</div>
+  </div>
+
+  <h2>Words you will see</h2>
+  <dl>
+    <div><dt>Balance</dt><dd>Money you have earned and can request to withdraw.</dd></div>
+    <div><dt>Pending</dt><dd>Work we are still reviewing. It moves to your balance once approved.</dd></div>
+    <div><dt>Level</dt><dd>Your rank. Higher levels earn more, for example on Creator posts and sessions.</dd></div>
+    <div><dt>Streak</dt><dd>Days in a row with an approved task.</dd></div>
+    <div><dt>Payout account</dt><dd>The mobile money number where your withdrawals are sent.</dd></div>
+  </dl>
+
+  <section class="end">
+    <h2>Ready to begin?</h2>
+    <p>Creating an account is free. Get certified when you are ready.</p>
+    <a class="btn o" href="signup">Create free account</a>
+    <a class="btn t" href="help">More answers in Help</a>
+  </section>
+</main>
+</body>
+</html>
