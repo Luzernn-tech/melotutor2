@@ -1,0 +1,55 @@
+/* MeloTutor — login & signup v2: matches homepage (glass, mesh, teal third colour). Always light. Loaded last. */
+body[data-page="auth"] {
+  --teal: #0e6b63; --teal-rgb: 14,107,99; --teal-text: #0b5a53;
+  --glass: rgba(251,248,241,.66); --glass-line: rgba(255,255,255,.75);
+  position: relative; overflow-x: clip; background: var(--bg) !important;
+}
+body[data-page="auth"]::before, body[data-page="auth"]::after { content: ""; position: fixed; z-index: 0; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+body[data-page="auth"]::before { width: 420px; height: 420px; right: -120px; top: -100px; background: rgba(217,84,30,.34); }
+body[data-page="auth"]::after { width: 360px; height: 360px; left: -120px; bottom: -110px; background: rgba(var(--teal-rgb),.28); }
+body[data-page="auth"] .shell {
+  position: relative; z-index: 1; background: var(--glass) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--glass-line) !important; border-radius: 28px !important;
+  box-shadow: 0 24px 70px rgba(60,40,20,.16) !important;
+}
+/* left: gradient panel with glass bits */
+body[data-page="auth"] .panel-left {
+  background:
+    radial-gradient(circle at 85% 12%, rgba(255,255,255,.22), transparent 38%),
+    radial-gradient(circle at 10% 95%, rgba(var(--teal-rgb),.75), transparent 55%),
+    linear-gradient(150deg, #e8602a 0%, #c2410c 55%, #0e6b63 130%) !important;
+  border: 0 !important; color: #fff;
+}
+body[data-page="auth"] .panel-left::after { border-color: rgba(255,255,255,.22) !important; box-shadow: 0 0 0 35px rgba(255,255,255,.05), 0 0 0 70px rgba(255,255,255,.035) !important; }
+body[data-page="auth"] .brand-name, body[data-page="auth"] .panel-left h1, body[data-page="auth"] .panel-left p, body[data-page="auth"] .panel-footer { color: #fff !important; }
+body[data-page="auth"] .panel-left .panel-footer, body[data-page="auth"] .panel-left .hero p { opacity: .88; }
+body[data-page="auth"] .brand-mark { background: rgba(255,255,255,.22) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+body[data-page="auth"] .panel-left h1 em { color: #fff !important; text-decoration: underline; text-decoration-color: rgba(255,255,255,.5); text-underline-offset: 6px; text-decoration-thickness: 3px; }
+body[data-page="auth"] .panel-left .pill { background: rgba(255,255,255,.18) !important; border: 1px solid rgba(255,255,255,.4) !important; color: #fff !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+body[data-page="auth"] .panel-left .pill i { background: #fff !important; box-shadow: 0 0 0 4px rgba(255,255,255,.25) !important; }
+body[data-page="auth"] .step { background: rgba(255,255,255,.14) !important; border: 1px solid rgba(255,255,255,.3) !important; color: #fff !important; border-radius: 16px !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 20px rgba(0,0,0,.1); }
+body[data-page="auth"] .step b { background: rgba(255,255,255,.25) !important; color: #fff !important; border-color: transparent !important; }
+body[data-page="auth"] .step.on { background: rgba(255,255,255,.95) !important; color: #7a2e0f !important; }
+body[data-page="auth"] .step.on b { background: var(--teal) !important; color: #fff !important; }
+/* right: form side */
+body[data-page="auth"] .panel-right { background: transparent !important; }
+body[data-page="auth"] .form-head h2 { letter-spacing: -.03em; font-weight: 800; }
+body[data-page="auth"] .panel-right .pill { background: rgba(var(--teal-rgb),.1) !important; border: 1px solid rgba(var(--teal-rgb),.28) !important; color: var(--teal-text) !important; }
+body[data-page="auth"] .panel-right .pill i { background: var(--teal) !important; box-shadow: 0 0 0 4px rgba(var(--teal-rgb),.2) !important; }
+body[data-page="auth"] .field input { background: rgba(255,253,248,.9) !important; border: 1px solid var(--line) !important; border-radius: 14px !important; height: 48px; }
+body[data-page="auth"] .field input:focus { border-color: var(--teal) !important; box-shadow: 0 0 0 4px rgba(var(--teal-rgb),.15) !important; outline: 0; }
+body[data-page="auth"] .btn-primary, body[data-page="auth"] button[type="submit"].btn {
+  background: linear-gradient(135deg, #e8602a, #bf4716) !important; color: #fff !important; border: 0 !important;
+  border-radius: 16px !important; font-weight: 800 !important; min-height: 52px; box-shadow: 0 12px 26px rgba(217,84,30,.32);
+}
+body[data-page="auth"] .toggle-pw, body[data-page="auth"] .text-link, body[data-page="auth"] .alt a { color: var(--teal-text) !important; }
+body[data-page="auth"] .msg { border-radius: 12px; }
+@media (max-width: 800px) {
+  body[data-page="auth"] .shell { border-radius: 0 !important; background: var(--bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none !important; border: 0 !important; }
+  body[data-page="auth"] .panel-left { border-radius: 0 0 26px 26px !important; }
+  body[data-page="auth"] .panel-right { padding: 26px 20px 36px !important; }
+  body[data-page="auth"]::before { width: 260px; height: 260px; } body[data-page="auth"]::after { width: 240px; height: 240px; }
+}
+body[data-page="auth"] select { height: 48px; border-radius: 14px !important; border: 1px solid var(--line) !important; background-color: rgba(255,253,248,.9) !important; font: inherit; font-size: 15px; padding: 0 14px; color: var(--text); }
+body[data-page="auth"] select:focus { border-color: var(--teal) !important; box-shadow: 0 0 0 4px rgba(var(--teal-rgb),.15) !important; outline: 0; }
