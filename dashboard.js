@@ -139,21 +139,15 @@
     }
 
     if (!isAdmin && (!certRes.data || !certRes.data.length)) {
-      gate('One step to unlock your dashboard', [
-        { label: 'Get my certificate ($1.00)', gold: true, href: 'certification' },
+      gate('Start earning today.', [
+        { label: 'Get my certificate \u00b7 $1.00', gold: true, href: 'certification' },
         { label: 'Already paid? Check again', onClick: function () { window.location.reload(); } },
         { label: 'Sign out', onClick: signOut }
       ]);
       const gc = document.querySelector('.gate-card'), first = gc.querySelector('.btn');
       const box = document.createElement('div');
       box.className = 'unlock';
-      box.innerHTML = '<p class="un-sub">Your certificate is a one-time $1.00 and opens everything below.</p><ul class="un-list">' +
-        '<li><b>Up to 4 tasks a day</b><span>Translate, mark and answer. Approved work pays your balance.</span></li>' +
-        '<li><b>Referrals: KSh 65 each</b><span>Invite friends with your personal link.</span></li>' +
-        '<li><b>Creator Programme</b><span>Post short videos and earn per approved video.</span></li>' +
-        '<li><b>Live sessions</b><span>Teach learners for $4 to $6 a session.</span></li>' +
-        '<li><b>Withdrawals</b><span>From KSh 645, processed within 24 hours.</span></li></ul>' +
-        '<p class="un-note">Pay with mobile money using the same email you signed up with. It opens by itself in about a minute. <a href="start">Read the beginner\'s guide</a></p>';
+      box.innerHTML = '<p class="un-sub">One $1.00 certificate opens your tasks, referrals, creator videos and withdrawals.</p><p class="un-note">Pay with mobile money using the email you signed up with. It opens by itself in about a minute.</p>';
       gc.insertBefore(box, first);
       return;
     }

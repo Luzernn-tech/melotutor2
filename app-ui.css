@@ -512,16 +512,12 @@ details.tr pre { max-height: 220px; margin: 8px 0 0; padding: 10px; overflow: au
 .ps-note { font-size: 12px; line-height: 1.35; }
 #v-overview { gap: 14px; }
 
-/* locked dashboard: unlock card */
-.gate-card:has(.unlock) { max-width: 440px; text-align: left; }
-.gate-card:has(.unlock) #gateText { font-size: 21px; font-weight: 800; letter-spacing: -.03em; margin: 12px 0 6px; text-align: left; }
-.unlock .un-sub { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
-.un-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
-.un-list li { display: grid; gap: 1px; padding: 10px 12px 10px 38px; border-radius: 14px; background: var(--teal-tint); position: relative; }
-.un-list li::before { content: "\2713"; position: absolute; left: 12px; top: 10px; width: 18px; height: 18px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
-.un-list b { font-size: 14.5px; color: var(--teal-text); }
-.un-list span { font-size: 12.5px; color: var(--muted); }
-.unlock .un-note { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
-.unlock .un-note a { color: #bf4716; font-weight: 700; }
-.gate-card:has(.unlock) .btn { width: 100%; margin-top: 8px; }
-.unlock { text-align: left; justify-self: stretch; width: 100%; }
+/* locked dashboard: short and bold */
+.gate-card:has(.unlock) { max-width: 380px; text-align: center; padding: 34px 22px 26px; background: radial-gradient(circle at 92% 6%, rgba(14,107,99,.22), transparent 42%), radial-gradient(circle at 4% 100%, rgba(217,84,30,.2), transparent 45%), var(--surface); }
+.gate-card:has(.unlock) #gateText { font-size: 34px; line-height: 1.05; font-weight: 800; letter-spacing: -.04em; margin: 10px 0 0; color: var(--text); }
+.unlock { width: 100%; }
+.unlock .un-sub { margin: 0 0 8px; font-size: 16px; line-height: 1.45; color: var(--text); font-weight: 500; }
+.unlock .un-note { margin: 0 0 8px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.gate-card:has(.unlock) .btn { width: 100%; }
+.gate-card:has(.unlock) .btn:not(.btn-gold) { border: 0; background: transparent; min-height: 40px; font-weight: 700; color: var(--muted); font-size: 13.5px; }
+.gate-card:has(.unlock) .btn.btn-gold { min-height: 54px; font-size: 16px; }
