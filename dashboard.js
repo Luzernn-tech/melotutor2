@@ -147,7 +147,7 @@
       const gc = document.querySelector('.gate-card'), first = gc.querySelector('.btn');
       const box = document.createElement('div');
       box.className = 'unlock';
-      box.innerHTML = '<p class="un-sub">One $1.00 certificate opens your tasks, referrals, creator videos and withdrawals.</p><p class="un-note">Pay with mobile money using the email you signed up with. It opens by itself in about a minute.</p>';
+      box.innerHTML = '<p class="un-sub">One $1.00 certificate opens your daily tasks and one-on-one sessions with learners.</p><p class="un-note">Pay with mobile money using the email you signed up with. It opens by itself in about a minute.</p>';
       gc.insertBefore(box, first);
       return;
     }
