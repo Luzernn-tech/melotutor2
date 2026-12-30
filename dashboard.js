@@ -86,6 +86,7 @@
     const card = document.querySelector('.gate-card');
     card.querySelectorAll('.btn').forEach(function (b) { b.remove(); });
     $('gateText').textContent = text;
+    card.querySelectorAll('.unlock').forEach(function (n) { n.remove(); });
     (btn || []).forEach(function (b) {
       const a = document.createElement(b.href ? 'a' : 'button');
       a.className = 'btn ' + (b.gold ? 'btn-gold' : '');
@@ -138,10 +139,22 @@
     }
 
     if (!isAdmin && (!certRes.data || !certRes.data.length)) {
-      gate('Your dashboard opens once your certificate has been issued.', [
-        { label: 'Go to certification', gold: true, href: 'certification' },
+      gate('One step to unlock your dashboard', [
+        { label: 'Get my certificate ($1.00)', gold: true, href: 'certification' },
+        { label: 'Already paid? Check again', onClick: function () { window.location.reload(); } },
         { label: 'Sign out', onClick: signOut }
       ]);
+      const gc = document.querySelector('.gate-card'), first = gc.querySelector('.btn');
+      const box = document.createElement('div');
+      box.className = 'unlock';
+      box.innerHTML = '<p class="un-sub">Your certificate is a one-time $1.00 and opens everything below.</p><ul class="un-list">' +
+        '<li><b>Up to 4 tasks a day</b><span>Translate, mark and answer. Approved work pays your balance.</span></li>' +
+        '<li><b>Referrals: KSh 65 each</b><span>Invite friends with your personal link.</span></li>' +
+        '<li><b>Creator Programme</b><span>Post short videos and earn per approved video.</span></li>' +
+        '<li><b>Live sessions</b><span>Teach learners for $4 to $6 a session.</span></li>' +
+        '<li><b>Withdrawals</b><span>From KSh 645, processed within 24 hours.</span></li></ul>' +
+        '<p class="un-note">Pay with mobile money using the same email you signed up with. It opens by itself in about a minute. <a href="start">Read the beginner\'s guide</a></p>';
+      gc.insertBefore(box, first);
       return;
     }
 
