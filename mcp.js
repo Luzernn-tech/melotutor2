@@ -84,7 +84,7 @@
   function submitForm() {
     return '<form class="mcp-form" id="pf" novalidate><p class="mcp-sub" style="margin:0 0 6px">Post your videos first. Then, <b>24 or more hours later</b>, paste the links to <b>3 to 5 video posts</b> (Reels, TikToks or Shorts, <b>never Stories</b>) and send them together. Submitting 1 or 2 is not accepted.</p>' +
       '<label>Platform<select id="pfPlat">' + PLAT.map(function (p) { return '<option>' + p + '</option>'; }).join('') + '</select></label>' +
-      [1, 2, 3, 4, 5].map(function (i) { return '<label>Post link ' + i + (i > 3 ? ' (optional)' : '') + '<input class="pfUrl" type="url" inputmode="url" placeholder="https://"></label>'; }).join('') +
+      [1, 2, 3, 4, 5].map(function (i) { return '<label>Post link ' + i + (i > 3 ? ' (optional)' : '') + '<input class="pfUrl" type="text" inputmode="url" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="https://"></label>'; }).join('') +
       '<label class="agree"><input type="checkbox" id="pfOk"> All of these are <b>videos</b> (not photos or screenshots), each caption has at least two hashtags including <b>#melotutor</b> and <b>#mcp</b>, and each was posted 24 or more hours ago. I understand that posts breaking the rules are rejected and not paid</label>' +
       '<label>Short note (optional)<textarea id="pfNote" maxlength="300" rows="2"></textarea></label>' +
       '<div class="mcp-msg" id="pfMsg" role="alert"></div><div><button class="mcp-btn" id="pfGo" type="submit">Submit posts for review</button></div></form>';
@@ -92,10 +92,20 @@
   function say(t, c) { var m = $('pfMsg'); if (m) { m.textContent = t; m.className = 'mcp-msg ' + (c || ''); } }
   function sha256(buf) { return crypto.subtle.digest('SHA-256', buf).then(function (d) { return Array.prototype.map.call(new Uint8Array(d), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }); }
 
+  /* Share buttons (TikTok Lite etc.) paste extra words after the link. Keep only the link. */
+  function cleanLink(v) {
+    v = String(v || '').trim(); if (!v) return '';
+    var m = v.match(/https?:\/\/[^\s]+/i); if (m) v = m[0];
+    return v.replace(/\/this$/i, '').replace(/[.,;)]+$/, '');
+  }
   function wireForm() {
+    Array.prototype.forEach.call(document.querySelectorAll('.pfUrl'), function (i) {
+      i.addEventListener('change', function () { i.value = cleanLink(i.value); });
+      i.addEventListener('paste', function () { setTimeout(function () { i.value = cleanLink(i.value); }, 0); });
+    });
     $('pf').onsubmit = function (e) {
       e.preventDefault();
-      var urls = Array.prototype.map.call(document.querySelectorAll('.pfUrl'), function (i) { return i.value.trim(); }).filter(Boolean);
+      var urls = Array.prototype.map.call(document.querySelectorAll('.pfUrl'), function (i) { return cleanLink(i.value); }).filter(Boolean);
       if (urls.length < 3) return say('Submit at least 3 posts at a time. 1 or 2 are not accepted.', 'err');
       if (urls.some(function (u) { return !/^https?:\/\/\S{8,}$/i.test(u); })) return say('Each link must be the full post link, starting with https://', 'err');
       if (urls.some(function (u) { return /\/(stories|story)(\/|\?|$)/i.test(u) || /instagram\.com\/s\//i.test(u); })) return say('That looks like a Story link. Stories vanish after 24 hours and cannot be approved. Post a Reel, TikTok or Short and paste that link.', 'err');
