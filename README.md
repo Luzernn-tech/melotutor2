@@ -36,4 +36,4 @@ MIT. See [LICENSE](LICENSE).
 
 ## Author
 
-Peter Mwasighwa, Kenya.
+MeloTutor Co.

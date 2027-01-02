@@ -4,7 +4,7 @@
      went to checkout, and came back without completing payment. */
   var sb = window.sb;
   var KEY = 'mt_nyra', SNOOZE = 'mt_nyra_snooze', SHOWN = 'mt_nyra_n';
-  var SUPPORT = 'petermwasighwaa@gmail.com', WA = 'https://wa.me/254105961022';
+  var SUPPORT = 'hello@melotutor.site', WA = 'https://wa.me/254105961022';
   function waLink(t) { return WA + '?text=' + encodeURIComponent(t); }
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
