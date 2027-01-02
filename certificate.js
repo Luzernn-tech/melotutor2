@@ -186,7 +186,7 @@
 
     /* signatures */
     var sy = H - 195;
-    [[250, 'Peter Mwasighwa', 'Authorised Academic Officer', 'Academic Director'], [W - 250, 'MeloTutor', 'Certification Registrar', 'MeloTutor Certification']].forEach(function (s) {
+    [[250, 'MeloTutor Co.', 'Authorised Signatory', 'Academic Office'], [W - 250, 'MeloTutor', 'Certification Registrar', 'Tutor Certification Programme']].forEach(function (s) {
       c.fillStyle = NAVY; c.textAlign = 'center'; var fs = 58; c.font = '400 ' + fs + 'px ' + SCRIPT; while (c.measureText(s[1]).width > 300 && fs > 28) { fs -= 2; c.font = '400 ' + fs + 'px ' + SCRIPT; } c.fillText(s[1], s[0], sy);
       c.fillRect(s[0] - 150, sy + 14, 300, 1.6);
       c.font = '700 17px ' + SANS; c.fillText(s[2], s[0], sy + 44);
